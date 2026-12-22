@@ -1,5 +1,5 @@
 // Etkinlik türüne uygun yerel SVG görselleri üretir ve data/*.json adreslerini günceller
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 const read = (n) => JSON.parse(readFileSync(`server-api/data/${n}.json`, 'utf8'))
 const save = (n, d) => writeFileSync(`server-api/data/${n}.json`, JSON.stringify(d, null, 2))
 mkdirSync('public/img', { recursive: true })
@@ -15,7 +15,7 @@ function svg(file, emoji, w, h, hue) {
 
 const categories = read('categories')
 const byId = Object.fromEntries(categories.map((c, i) => {
-  const url = svg(c.id, icon(c.name), 600, 800, i * 36)
+  const url = existsSync(`public/img/${c.id}.jpg`) ? `/img/${c.id}.jpg` : svg(c.id, icon(c.name), 600, 800, i * 36)
   console.log(c.name, icon(c.name))
   return [c.id, url]
 }))

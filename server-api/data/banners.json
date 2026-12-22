@@ -1,35 +1,35 @@
 [
   {
     "id": "ban-01",
-    "title": "Banner 1",
+    "title": "Yeni Yıl Konserleri",
     "imageUrl": "/img/banners.svg",
     "linkTo": "/campaigns/yilbasi-konserleri",
     "order": 1
   },
   {
     "id": "ban-02",
-    "title": "Banner 2",
+    "title": "Sahnede Yeni Sezon",
     "imageUrl": "/img/banners.svg",
     "linkTo": "/campaigns/ogrenciye-ozel-biletler",
     "order": 2
   },
   {
     "id": "ban-03",
-    "title": "Banner 3",
+    "title": "Büyük Derbi Heyecanı",
     "imageUrl": "/img/banners.svg",
     "linkTo": "/campaigns/hafta-sonu-tiyatro-firsati",
     "order": 3
   },
   {
     "id": "ban-04",
-    "title": "Banner 4",
+    "title": "Festival Zamanı",
     "imageUrl": "/img/banners.svg",
     "linkTo": "/campaigns/aile-gunleri",
     "order": 4
   },
   {
     "id": "ban-05",
-    "title": "Banner 5",
+    "title": "Aileyle Eğlence",
     "imageUrl": "/img/banners.svg",
     "linkTo": "/event/evt-029",
     "order": 5

@@ -23,7 +23,7 @@ const status = computed(() => (props.event.status === 'on_sale' ? null : STATUS[
 <template>
   <article class="card">
     <div class="card__media">
-      <BaseImage :src="event.imageUrl" :alt="event.title" ratio="3 / 4" />
+      <BaseImage :src="event.imageUrl" :alt="event.title" ratio="16 / 10" />
       <BaseBadge v-if="status" :variant="status.variant" class="card__status">{{ status.label }}</BaseBadge>
       <FavoriteButton class="card__fav" :active="!!isFavorite" @toggle="emit('toggle-favorite', event.id)" />
     </div>
@@ -54,4 +54,9 @@ const status = computed(() => (props.event.status === 'on_sale' ? null : STATUS[
 .card__price { margin: 0; display: flex; align-items: baseline; gap: 6px; }
 .card__from { font-size: 0.75rem; color: var(--color-muted); }
 .card__quick { position: relative; z-index: 2; margin-top: auto; align-self: flex-start; }
+.card { border: 0; box-shadow: none; background: transparent; }
+.card__media { border-radius: var(--radius); overflow: hidden; }
+.card__title { font-size: 0.95rem; }
+.card__body { padding-inline: 4px; }
+.card__price { color: var(--color-primary); }
 </style>

@@ -58,7 +58,7 @@ describe('AppHeader', () => {
     expect(w.find('[aria-label="Sepet, 3 bilet"]').exists()).toBe(true)
     expect(w.text()).toContain('Elif Yalın')
   })
-  it('kategori menüsünü store\'dan doldurur', () => {
+  it('üst menüde kategori bağlantısı gösterir', () => {
     useCatalogStore().categories = [{ id: 'c1', slug: 'muzik', name: 'Müzik', icon: 'music', eventCount: 10 }]
     expect(mount(AppHeader, opts()).find('a[href="/category/muzik"]').text()).toBe('Müzik')
   })

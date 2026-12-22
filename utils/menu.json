@@ -1,0 +1,183 @@
+[
+  {
+    "label": "Futbol",
+    "slug": "spor",
+    "items": [
+      {
+        "name": "Süper Lig",
+        "image": "/img/menu/0.svg",
+        "to": "/search?q=S%C3%BCper%20Lig"
+      },
+      {
+        "name": "Kupa Maçları",
+        "image": "/img/menu/1.svg",
+        "to": "/search?q=Kupa%20Ma%C3%A7lar%C4%B1"
+      },
+      {
+        "name": "Milli Maçlar",
+        "image": "/img/menu/2.svg",
+        "to": "/search?q=Milli%20Ma%C3%A7lar"
+      }
+    ]
+  },
+  {
+    "label": "Müzik",
+    "slug": "muzik",
+    "items": [
+      {
+        "name": "Pop",
+        "image": "/img/menu/3.svg",
+        "to": "/search?q=Pop"
+      },
+      {
+        "name": "Rock",
+        "image": "/img/menu/4.svg",
+        "to": "/search?q=Rock"
+      },
+      {
+        "name": "Caz",
+        "image": "/img/menu/5.svg",
+        "to": "/search?q=Caz"
+      },
+      {
+        "name": "Klasik",
+        "image": "/img/menu/6.svg",
+        "to": "/search?q=Klasik"
+      },
+      {
+        "name": "Alternatif",
+        "image": "/img/menu/7.svg",
+        "to": "/search?q=Alternatif"
+      }
+    ]
+  },
+  {
+    "label": "Sahne",
+    "slug": "tiyatro",
+    "items": [
+      {
+        "name": "Tiyatro",
+        "image": "/img/menu/8.svg",
+        "to": "/category/tiyatro"
+      },
+      {
+        "name": "Stand-up",
+        "image": "/img/menu/9.svg",
+        "to": "/category/stand-up"
+      },
+      {
+        "name": "Opera & Bale",
+        "image": "/img/menu/10.svg",
+        "to": "/search?q=Opera%20%26%20Bale"
+      },
+      {
+        "name": "Dans",
+        "image": "/img/menu/11.svg",
+        "to": "/category/dans"
+      }
+    ]
+  },
+  {
+    "label": "Spor",
+    "slug": "spor",
+    "items": [
+      {
+        "name": "Futbol",
+        "image": "/img/menu/12.svg",
+        "to": "/search?q=Futbol"
+      },
+      {
+        "name": "Basketbol",
+        "image": "/img/menu/13.svg",
+        "to": "/search?q=Basketbol"
+      },
+      {
+        "name": "Voleybol",
+        "image": "/img/menu/14.svg",
+        "to": "/search?q=Voleybol"
+      },
+      {
+        "name": "Motor Sporları",
+        "image": "/img/menu/15.svg",
+        "to": "/search?q=Motor%20Sporlar%C4%B1"
+      }
+    ]
+  },
+  {
+    "label": "Aile",
+    "slug": "aile-ve-cocuk",
+    "items": [
+      {
+        "name": "Gösteri",
+        "image": "/img/menu/16.svg",
+        "to": "/search?q=G%C3%B6steri"
+      },
+      {
+        "name": "Sirk",
+        "image": "/img/menu/17.svg",
+        "to": "/search?q=Sirk"
+      },
+      {
+        "name": "Çocuk Tiyatrosu",
+        "image": "/img/menu/18.svg",
+        "to": "/search?q=%C3%87ocuk%20Tiyatrosu"
+      },
+      {
+        "name": "Müzikli Gösteri",
+        "image": "/img/menu/19.svg",
+        "to": "/search?q=M%C3%BCzikli%20G%C3%B6steri"
+      },
+      {
+        "name": "Hayvanat Bahçesi",
+        "image": "/img/menu/20.svg",
+        "to": "/search?q=Hayvanat%20Bah%C3%A7esi"
+      },
+      {
+        "name": "Tema Park",
+        "image": "/img/menu/21.svg",
+        "to": "/search?q=Tema%20Park"
+      },
+      {
+        "name": "Eğlence Merkezi",
+        "image": "/img/menu/22.svg",
+        "to": "/search?q=E%C4%9Flence%20Merkezi"
+      }
+    ]
+  },
+  {
+    "label": "Eğitim ve Fazlası",
+    "slug": "sanat-ve-sergi",
+    "items": [
+      {
+        "name": "Müze & Sergi",
+        "image": "/img/menu/23.svg",
+        "to": "/category/sanat-ve-sergi"
+      },
+      {
+        "name": "Kulüp",
+        "image": "/img/menu/24.svg",
+        "to": "/search?q=Kul%C3%BCp"
+      },
+      {
+        "name": "Komedi",
+        "image": "/img/menu/25.svg",
+        "to": "/category/stand-up"
+      },
+      {
+        "name": "Rap-Hiphop",
+        "image": "/img/menu/26.svg",
+        "to": "/search?q=Rap-Hiphop"
+      },
+      {
+        "name": "Açıkhava",
+        "image": "/img/menu/27.svg",
+        "to": "/search?q=A%C3%A7%C4%B1khava"
+      },
+      {
+        "name": "Festival Zamanı",
+        "image": "/img/menu/28.svg",
+        "to": "/category/festival"
+      }
+    ]
+  }
+]

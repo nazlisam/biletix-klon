@@ -2,7 +2,7 @@
   {
     "id": "evt-001",
     "slug": "mert-aksoy-turnesi-001",
-    "title": "Mert Aksoy Turnesi",
+    "title": "Pop Konseri: Mert Aksoy",
     "categoryId": "cat-01",
     "venueId": "ven-06",
     "artistIds": [
@@ -58,13 +58,14 @@
     "tags": [
       "muzik",
       "bursa",
-      "mert-aksoy"
+      "mert-aksoy",
+      "Pop"
     ]
   },
   {
     "id": "evt-002",
     "slug": "nehir-kilic-turnesi-002",
-    "title": "Nehir Kılıç Turnesi",
+    "title": "Pop Konseri: Nehir Kılıç",
     "categoryId": "cat-01",
     "venueId": "ven-05",
     "artistIds": [
@@ -160,13 +161,14 @@
     "tags": [
       "muzik",
       "i-zmir",
-      "nehir-kilic"
+      "nehir-kilic",
+      "Pop"
     ]
   },
   {
     "id": "evt-003",
     "slug": "baran-sari-konseri-003",
-    "title": "Baran Sarı Konseri",
+    "title": "Pop Konseri: Baran Sarı",
     "categoryId": "cat-01",
     "venueId": "ven-05",
     "artistIds": [
@@ -269,13 +271,14 @@
     "tags": [
       "muzik",
       "i-zmir",
-      "baran-sari"
+      "baran-sari",
+      "Pop"
     ]
   },
   {
     "id": "evt-004",
     "slug": "ece-demirci-canli-004",
-    "title": "Ece Demirci Canlı",
+    "title": "Rock Gecesi: Ece Demirci",
     "categoryId": "cat-01",
     "venueId": "ven-08",
     "artistIds": [
@@ -365,13 +368,14 @@
     "tags": [
       "muzik",
       "ankara",
-      "ece-demirci"
+      "ece-demirci",
+      "Rock"
     ]
   },
   {
     "id": "evt-005",
     "slug": "mert-aksoy-akustik-gece-005",
-    "title": "Mert Aksoy Akustik Gece",
+    "title": "Rock Gecesi: Mert Aksoy",
     "categoryId": "cat-01",
     "venueId": "ven-04",
     "artistIds": [
@@ -420,13 +424,14 @@
     "tags": [
       "muzik",
       "i-zmir",
-      "mert-aksoy"
+      "mert-aksoy",
+      "Rock"
     ]
   },
   {
     "id": "evt-006",
     "slug": "arda-kilic-akustik-gece-006",
-    "title": "Arda Kılıç Akustik Gece",
+    "title": "Caz Akşamı: Arda Kılıç",
     "categoryId": "cat-01",
     "venueId": "ven-01",
     "artistIds": [
@@ -475,13 +480,14 @@
     "tags": [
       "muzik",
       "i-stanbul",
-      "arda-kilic"
+      "arda-kilic",
+      "Caz"
     ]
   },
   {
     "id": "evt-007",
     "slug": "mert-kilic-konseri-007",
-    "title": "Mert Kılıç Konseri",
+    "title": "Caz Akşamı: Mert Kılıç",
     "categoryId": "cat-01",
     "venueId": "ven-08",
     "artistIds": [
@@ -550,13 +556,14 @@
     "tags": [
       "muzik",
       "ankara",
-      "mert-kilic"
+      "mert-kilic",
+      "Caz"
     ]
   },
   {
     "id": "evt-008",
     "slug": "baran-aksoy-konseri-008",
-    "title": "Baran Aksoy Konseri",
+    "title": "Alternatif Sahne: Baran Aksoy",
     "categoryId": "cat-01",
     "venueId": "ven-06",
     "artistIds": [
@@ -612,13 +619,14 @@
     "tags": [
       "muzik",
       "bursa",
-      "baran-aksoy"
+      "baran-aksoy",
+      "Alternatif"
     ]
   },
   {
     "id": "evt-009",
     "slug": "ece-tunc-turnesi-009",
-    "title": "Ece Tunç Turnesi",
+    "title": "Alternatif Sahne: Ece Tunç",
     "categoryId": "cat-01",
     "venueId": "ven-06",
     "artistIds": [
@@ -667,13 +675,14 @@
     "tags": [
       "muzik",
       "bursa",
-      "ece-tunc"
+      "ece-tunc",
+      "Alternatif"
     ]
   },
   {
     "id": "evt-010",
     "slug": "kaan-sari-turnesi-010",
-    "title": "Kaan Sarı Turnesi",
+    "title": "Rap-Hiphop Konseri: Kaan Sarı",
     "categoryId": "cat-01",
     "venueId": "ven-01",
     "artistIds": [
@@ -722,7 +731,8 @@
     "tags": [
       "muzik",
       "i-stanbul",
-      "kaan-sari"
+      "kaan-sari",
+      "Rap-Hiphop"
     ]
   },
   {
@@ -2444,7 +2454,7 @@
   {
     "id": "evt-031",
     "slug": "zeynep-kilic-sampiyonasi-031",
-    "title": "Zeynep Kılıç Şampiyonası",
+    "title": "Ankara Süper Lig Maçı",
     "categoryId": "cat-04",
     "venueId": "ven-08",
     "artistIds": [
@@ -2513,13 +2523,15 @@
     "tags": [
       "spor",
       "ankara",
-      "zeynep-kilic"
+      "zeynep-kilic",
+      "Süper Lig",
+      "Futbol"
     ]
   },
   {
     "id": "evt-032",
     "slug": "nehir-cetin-maci-032",
-    "title": "Nehir Çetin Maçı",
+    "title": "Bursa Süper Lig Maçı",
     "categoryId": "cat-04",
     "venueId": "ven-06",
     "artistIds": [
@@ -2615,13 +2627,15 @@
     "tags": [
       "spor",
       "bursa",
-      "nehir-cetin"
+      "nehir-cetin",
+      "Süper Lig",
+      "Futbol"
     ]
   },
   {
     "id": "evt-033",
     "slug": "baran-aksoy-sampiyonasi-033",
-    "title": "Baran Aksoy Şampiyonası",
+    "title": "Bursa Kupa Maçı",
     "categoryId": "cat-04",
     "venueId": "ven-06",
     "artistIds": [
@@ -2704,13 +2718,15 @@
     "tags": [
       "spor",
       "bursa",
-      "baran-aksoy"
+      "baran-aksoy",
+      "Kupa Maçları",
+      "Futbol"
     ]
   },
   {
     "id": "evt-034",
     "slug": "nehir-sari-sampiyonasi-034",
-    "title": "Nehir Sarı Şampiyonası",
+    "title": "Ankara Kupa Maçı",
     "categoryId": "cat-04",
     "venueId": "ven-08",
     "artistIds": [
@@ -2813,13 +2829,15 @@
     "tags": [
       "spor",
       "ankara",
-      "nehir-sari"
+      "nehir-sari",
+      "Kupa Maçları",
+      "Futbol"
     ]
   },
   {
     "id": "evt-035",
     "slug": "nehir-cetin-turnuvasi-035",
-    "title": "Nehir Çetin Turnuvası",
+    "title": "Antalya Milli Maç",
     "categoryId": "cat-04",
     "venueId": "ven-07",
     "artistIds": [
@@ -2908,13 +2926,15 @@
     "tags": [
       "spor",
       "antalya",
-      "nehir-cetin"
+      "nehir-cetin",
+      "Milli Maçlar",
+      "Futbol"
     ]
   },
   {
     "id": "evt-036",
     "slug": "ece-aksoy-sampiyonasi-036",
-    "title": "Ece Aksoy Şampiyonası",
+    "title": "Antalya Basketbol Maçı",
     "categoryId": "cat-04",
     "venueId": "ven-07",
     "artistIds": [
@@ -2997,13 +3017,14 @@
     "tags": [
       "spor",
       "antalya",
-      "ece-aksoy"
+      "ece-aksoy",
+      "Basketbol"
     ]
   },
   {
     "id": "evt-037",
     "slug": "mert-kilic-maci-037",
-    "title": "Mert Kılıç Maçı",
+    "title": "İzmir Basketbol Maçı",
     "categoryId": "cat-04",
     "venueId": "ven-05",
     "artistIds": [
@@ -3052,13 +3073,14 @@
     "tags": [
       "spor",
       "i-zmir",
-      "mert-kilic"
+      "mert-kilic",
+      "Basketbol"
     ]
   },
   {
     "id": "evt-038",
     "slug": "kaan-cetin-maci-038",
-    "title": "Kaan Çetin Maçı",
+    "title": "İzmir Voleybol Maçı",
     "categoryId": "cat-04",
     "venueId": "ven-05",
     "artistIds": [
@@ -3134,13 +3156,14 @@
     "tags": [
       "spor",
       "i-zmir",
-      "kaan-cetin"
+      "kaan-cetin",
+      "Voleybol"
     ]
   },
   {
     "id": "evt-039",
     "slug": "kaan-sari-sampiyonasi-039",
-    "title": "Kaan Sarı Şampiyonası",
+    "title": "Antalya Voleybol Maçı",
     "categoryId": "cat-04",
     "venueId": "ven-07",
     "artistIds": [
@@ -3196,13 +3219,14 @@
     "tags": [
       "spor",
       "antalya",
-      "kaan-sari"
+      "kaan-sari",
+      "Voleybol"
     ]
   },
   {
     "id": "evt-040",
     "slug": "kaan-sari-maci-040",
-    "title": "Kaan Sarı Maçı",
+    "title": "Ankara Motor Sporları Yarışı",
     "categoryId": "cat-04",
     "venueId": "ven-08",
     "artistIds": [
@@ -3278,13 +3302,14 @@
     "tags": [
       "spor",
       "ankara",
-      "kaan-sari"
+      "kaan-sari",
+      "Motor Sporları"
     ]
   },
   {
     "id": "evt-041",
     "slug": "mert-kilic-masal-atolyesi-041",
-    "title": "Mert Kılıç Masal Atölyesi",
+    "title": "Çocuk Gösterisi: Mert Kılıç",
     "categoryId": "cat-05",
     "venueId": "ven-07",
     "artistIds": [
@@ -3360,13 +3385,14 @@
     "tags": [
       "aile-ve-cocuk",
       "antalya",
-      "mert-kilic"
+      "mert-kilic",
+      "Gösteri"
     ]
   },
   {
     "id": "evt-042",
     "slug": "ece-tunc-gosterisi-042",
-    "title": "Ece Tunç Gösterisi",
+    "title": "Çocuk Gösterisi: Ece Tunç",
     "categoryId": "cat-05",
     "venueId": "ven-02",
     "artistIds": [
@@ -3442,13 +3468,14 @@
     "tags": [
       "aile-ve-cocuk",
       "i-stanbul",
-      "ece-tunc"
+      "ece-tunc",
+      "Gösteri"
     ]
   },
   {
     "id": "evt-043",
     "slug": "baran-sari-masal-atolyesi-043",
-    "title": "Baran Sarı Masal Atölyesi",
+    "title": "Sirk: Baran Sarı",
     "categoryId": "cat-05",
     "venueId": "ven-05",
     "artistIds": [
@@ -3558,13 +3585,14 @@
     "tags": [
       "aile-ve-cocuk",
       "i-zmir",
-      "baran-sari"
+      "baran-sari",
+      "Sirk"
     ]
   },
   {
     "id": "evt-044",
     "slug": "zeynep-kilic-masal-atolyesi-044",
-    "title": "Zeynep Kılıç Masal Atölyesi",
+    "title": "Sirk: Zeynep Kılıç",
     "categoryId": "cat-05",
     "venueId": "ven-06",
     "artistIds": [
@@ -3674,13 +3702,14 @@
     "tags": [
       "aile-ve-cocuk",
       "bursa",
-      "zeynep-kilic"
+      "zeynep-kilic",
+      "Sirk"
     ]
   },
   {
     "id": "evt-045",
     "slug": "nehir-kilic-masal-atolyesi-045",
-    "title": "Nehir Kılıç Masal Atölyesi",
+    "title": "Çocuk Tiyatrosu: Nehir Kılıç",
     "categoryId": "cat-05",
     "venueId": "ven-02",
     "artistIds": [
@@ -3763,13 +3792,14 @@
     "tags": [
       "aile-ve-cocuk",
       "i-stanbul",
-      "nehir-kilic"
+      "nehir-kilic",
+      "Çocuk Tiyatrosu"
     ]
   },
   {
     "id": "evt-046",
     "slug": "mert-kilic-gosterisi-046",
-    "title": "Mert Kılıç Gösterisi",
+    "title": "Çocuk Tiyatrosu: Mert Kılıç",
     "categoryId": "cat-05",
     "venueId": "ven-03",
     "artistIds": [
@@ -3818,13 +3848,14 @@
     "tags": [
       "aile-ve-cocuk",
       "ankara",
-      "mert-kilic"
+      "mert-kilic",
+      "Çocuk Tiyatrosu"
     ]
   },
   {
     "id": "evt-047",
     "slug": "nehir-kilic-cocuk-tiyatrosu-047",
-    "title": "Nehir Kılıç Çocuk Tiyatrosu",
+    "title": "Müzikli Gösteri: Nehir Kılıç",
     "categoryId": "cat-05",
     "venueId": "ven-08",
     "artistIds": [
@@ -3920,13 +3951,14 @@
     "tags": [
       "aile-ve-cocuk",
       "ankara",
-      "nehir-kilic"
+      "nehir-kilic",
+      "Müzikli Gösteri"
     ]
   },
   {
     "id": "evt-048",
     "slug": "nehir-sari-masal-atolyesi-048",
-    "title": "Nehir Sarı Masal Atölyesi",
+    "title": "Hayvanat Bahçesi Gezisi: Nehir Sarı",
     "categoryId": "cat-05",
     "venueId": "ven-06",
     "artistIds": [
@@ -4002,13 +4034,14 @@
     "tags": [
       "aile-ve-cocuk",
       "bursa",
-      "nehir-sari"
+      "nehir-sari",
+      "Hayvanat Bahçesi"
     ]
   },
   {
     "id": "evt-049",
     "slug": "baran-aksoy-cocuk-tiyatrosu-049",
-    "title": "Baran Aksoy Çocuk Tiyatrosu",
+    "title": "Tema Park Bileti: Baran Aksoy",
     "categoryId": "cat-05",
     "venueId": "ven-04",
     "artistIds": [
@@ -4084,13 +4117,14 @@
     "tags": [
       "aile-ve-cocuk",
       "i-zmir",
-      "baran-aksoy"
+      "baran-aksoy",
+      "Tema Park"
     ]
   },
   {
     "id": "evt-050",
     "slug": "zeynep-demirci-cocuk-tiyatrosu-050",
-    "title": "Zeynep Demirci Çocuk Tiyatrosu",
+    "title": "Eğlence Merkezi Bileti: Zeynep Demirci",
     "categoryId": "cat-05",
     "venueId": "ven-08",
     "artistIds": [
@@ -4173,13 +4207,14 @@
     "tags": [
       "aile-ve-cocuk",
       "ankara",
-      "zeynep-demirci"
+      "zeynep-demirci",
+      "Eğlence Merkezi"
     ]
   },
   {
     "id": "evt-051",
     "slug": "mert-aksoy-acik-hava-festivali-051",
-    "title": "Mert Aksoy Açık Hava Festivali",
+    "title": "Açıkhava Buluşması: Mert Aksoy",
     "categoryId": "cat-06",
     "venueId": "ven-08",
     "artistIds": [
@@ -4289,13 +4324,14 @@
     "tags": [
       "festival",
       "ankara",
-      "mert-aksoy"
+      "mert-aksoy",
+      "Açıkhava"
     ]
   },
   {
     "id": "evt-052",
     "slug": "baran-karaca-muzik-gunleri-052",
-    "title": "Baran Karaca Müzik Günleri",
+    "title": "Açıkhava Buluşması: Baran Karaca",
     "categoryId": "cat-06",
     "venueId": "ven-08",
     "artistIds": [
@@ -4398,13 +4434,14 @@
     "tags": [
       "festival",
       "ankara",
-      "baran-karaca"
+      "baran-karaca",
+      "Açıkhava"
     ]
   },
   {
     "id": "evt-053",
     "slug": "ece-aksoy-muzik-gunleri-053",
-    "title": "Ece Aksoy Müzik Günleri",
+    "title": "Açıkhava Buluşması: Ece Aksoy",
     "categoryId": "cat-06",
     "venueId": "ven-01",
     "artistIds": [
@@ -4487,13 +4524,14 @@
     "tags": [
       "festival",
       "i-stanbul",
-      "ece-aksoy"
+      "ece-aksoy",
+      "Açıkhava"
     ]
   },
   {
     "id": "evt-054",
     "slug": "baran-cetin-acik-hava-festivali-054",
-    "title": "Baran Çetin Açık Hava Festivali",
+    "title": "Açıkhava Buluşması: Baran Çetin",
     "categoryId": "cat-06",
     "venueId": "ven-01",
     "artistIds": [
@@ -4569,13 +4607,14 @@
     "tags": [
       "festival",
       "i-stanbul",
-      "baran-cetin"
+      "baran-cetin",
+      "Açıkhava"
     ]
   },
   {
     "id": "evt-055",
     "slug": "ece-aksoy-muzik-gunleri-055",
-    "title": "Ece Aksoy Müzik Günleri",
+    "title": "Açıkhava Buluşması: Ece Aksoy",
     "categoryId": "cat-06",
     "venueId": "ven-04",
     "artistIds": [
@@ -4644,7 +4683,8 @@
     "tags": [
       "festival",
       "i-zmir",
-      "ece-aksoy"
+      "ece-aksoy",
+      "Açıkhava"
     ]
   },
   {
@@ -6057,7 +6097,7 @@
   {
     "id": "evt-071",
     "slug": "baran-sari-opera-galasi-071",
-    "title": "Baran Sarı Opera Galası",
+    "title": "Klasik Müzik Resitali: Baran Sarı",
     "categoryId": "cat-08",
     "venueId": "ven-04",
     "artistIds": [
@@ -6146,13 +6186,14 @@
     "tags": [
       "klasik-muzik-ve-opera",
       "i-zmir",
-      "baran-sari"
+      "baran-sari",
+      "Klasik"
     ]
   },
   {
     "id": "evt-072",
     "slug": "baran-aksoy-resital-072",
-    "title": "Baran Aksoy Resital",
+    "title": "Klasik Müzik Resitali: Baran Aksoy",
     "categoryId": "cat-08",
     "venueId": "ven-05",
     "artistIds": [
@@ -6194,13 +6235,14 @@
     "tags": [
       "klasik-muzik-ve-opera",
       "i-zmir",
-      "baran-aksoy"
+      "baran-aksoy",
+      "Klasik"
     ]
   },
   {
     "id": "evt-073",
     "slug": "zeynep-erdem-senfoni-gecesi-073",
-    "title": "Zeynep Erdem Senfoni Gecesi",
+    "title": "Klasik Müzik Resitali: Zeynep Erdem",
     "categoryId": "cat-08",
     "venueId": "ven-06",
     "artistIds": [
@@ -6303,13 +6345,14 @@
     "tags": [
       "klasik-muzik-ve-opera",
       "bursa",
-      "zeynep-erdem"
+      "zeynep-erdem",
+      "Klasik"
     ]
   },
   {
     "id": "evt-074",
     "slug": "zeynep-demirci-senfoni-gecesi-074",
-    "title": "Zeynep Demirci Senfoni Gecesi",
+    "title": "Klasik Müzik Resitali: Zeynep Demirci",
     "categoryId": "cat-08",
     "venueId": "ven-04",
     "artistIds": [
@@ -6385,13 +6428,14 @@
     "tags": [
       "klasik-muzik-ve-opera",
       "i-zmir",
-      "zeynep-demirci"
+      "zeynep-demirci",
+      "Klasik"
     ]
   },
   {
     "id": "evt-075",
     "slug": "kaan-cetin-opera-galasi-075",
-    "title": "Kaan Çetin Opera Galası",
+    "title": "Klasik Müzik Resitali: Kaan Çetin",
     "categoryId": "cat-08",
     "venueId": "ven-08",
     "artistIds": [
@@ -6494,13 +6538,14 @@
     "tags": [
       "klasik-muzik-ve-opera",
       "ankara",
-      "kaan-cetin"
+      "kaan-cetin",
+      "Klasik"
     ]
   },
   {
     "id": "evt-076",
     "slug": "elif-karaca-resital-076",
-    "title": "Elif Karaca Resital",
+    "title": "Opera & Bale Galası: Elif Karaca",
     "categoryId": "cat-08",
     "venueId": "ven-08",
     "artistIds": [
@@ -6583,13 +6628,14 @@
     "tags": [
       "klasik-muzik-ve-opera",
       "ankara",
-      "elif-karaca"
+      "elif-karaca",
+      "Opera & Bale"
     ]
   },
   {
     "id": "evt-077",
     "slug": "baran-karaca-resital-077",
-    "title": "Baran Karaca Resital",
+    "title": "Opera & Bale Galası: Baran Karaca",
     "categoryId": "cat-08",
     "venueId": "ven-05",
     "artistIds": [
@@ -6658,13 +6704,14 @@
     "tags": [
       "klasik-muzik-ve-opera",
       "i-zmir",
-      "baran-karaca"
+      "baran-karaca",
+      "Opera & Bale"
     ]
   },
   {
     "id": "evt-078",
     "slug": "ece-tunc-resital-078",
-    "title": "Ece Tunç Resital",
+    "title": "Opera & Bale Galası: Ece Tunç",
     "categoryId": "cat-08",
     "venueId": "ven-06",
     "artistIds": [
@@ -6760,13 +6807,14 @@
     "tags": [
       "klasik-muzik-ve-opera",
       "bursa",
-      "ece-tunc"
+      "ece-tunc",
+      "Opera & Bale"
     ]
   },
   {
     "id": "evt-079",
     "slug": "arda-kilic-resital-079",
-    "title": "Arda Kılıç Resital",
+    "title": "Opera & Bale Galası: Arda Kılıç",
     "categoryId": "cat-08",
     "venueId": "ven-06",
     "artistIds": [
@@ -6876,13 +6924,14 @@
     "tags": [
       "klasik-muzik-ve-opera",
       "bursa",
-      "arda-kilic"
+      "arda-kilic",
+      "Opera & Bale"
     ]
   },
   {
     "id": "evt-080",
     "slug": "mert-aksoy-opera-galasi-080",
-    "title": "Mert Aksoy Opera Galası",
+    "title": "Opera & Bale Galası: Mert Aksoy",
     "categoryId": "cat-08",
     "venueId": "ven-04",
     "artistIds": [
@@ -6971,7 +7020,8 @@
     "tags": [
       "klasik-muzik-ve-opera",
       "i-zmir",
-      "mert-aksoy"
+      "mert-aksoy",
+      "Opera & Bale"
     ]
   },
   {
@@ -7790,7 +7840,7 @@
   {
     "id": "evt-091",
     "slug": "nehir-cetin-ozel-gala-091",
-    "title": "Nehir Çetin Özel Gala",
+    "title": "Kulüp Gecesi: Nehir Çetin",
     "categoryId": "cat-10",
     "venueId": "ven-07",
     "artistIds": [
@@ -7907,13 +7957,14 @@
     "tags": [
       "eglence",
       "antalya",
-      "nehir-cetin"
+      "nehir-cetin",
+      "Kulüp"
     ]
   },
   {
     "id": "evt-092",
     "slug": "ece-tunc-ozel-gala-092",
-    "title": "Ece Tunç Özel Gala",
+    "title": "Kulüp Gecesi: Ece Tunç",
     "categoryId": "cat-10",
     "venueId": "ven-07",
     "artistIds": [
@@ -7969,13 +8020,14 @@
     "tags": [
       "eglence",
       "antalya",
-      "ece-tunc"
+      "ece-tunc",
+      "Kulüp"
     ]
   },
   {
     "id": "evt-093",
     "slug": "zeynep-kilic-show-093",
-    "title": "Zeynep Kılıç Show",
+    "title": "Kulüp Gecesi: Zeynep Kılıç",
     "categoryId": "cat-10",
     "venueId": "ven-02",
     "artistIds": [
@@ -8085,13 +8137,14 @@
     "tags": [
       "eglence",
       "i-stanbul",
-      "zeynep-kilic"
+      "zeynep-kilic",
+      "Kulüp"
     ]
   },
   {
     "id": "evt-094",
     "slug": "baran-cetin-show-094",
-    "title": "Baran Çetin Show",
+    "title": "Kulüp Gecesi: Baran Çetin",
     "categoryId": "cat-10",
     "venueId": "ven-01",
     "artistIds": [
@@ -8187,13 +8240,14 @@
     "tags": [
       "eglence",
       "i-stanbul",
-      "baran-cetin"
+      "baran-cetin",
+      "Kulüp"
     ]
   },
   {
     "id": "evt-095",
     "slug": "baran-cetin-gecesi-095",
-    "title": "Baran Çetin Gecesi",
+    "title": "Kulüp Gecesi: Baran Çetin",
     "categoryId": "cat-10",
     "venueId": "ven-07",
     "artistIds": [
@@ -8296,7 +8350,8 @@
     "tags": [
       "eglence",
       "antalya",
-      "baran-cetin"
+      "baran-cetin",
+      "Kulüp"
     ]
   },
   {

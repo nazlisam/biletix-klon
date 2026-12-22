@@ -5,6 +5,7 @@ import BaseBadge from '~/components/atoms/BaseBadge.vue'
 import BaseButton from '~/components/atoms/BaseButton.vue'
 import BaseIcon from '~/components/atoms/BaseIcon.vue'
 import BaseLogo from '~/components/atoms/BaseLogo.vue'
+import MegaMenu from '~/components/organisms/MegaMenu.vue'
 import SearchBar from '~/components/molecules/SearchBar.vue'
 import { useAuth } from '~/composables/useAuth'
 import { useSearchSuggestions } from '~/composables/useSearchSuggestions'
@@ -35,6 +36,7 @@ const onSelect = (s: SearchSuggestion) => navigateTo(s.linkTo)
 
 <template>
   <header class="header">
+    <div class="header__strip"><div class="container header__striprow"><span>Dil: TR · Bölge: Türkiye</span><NuxtLink to="/faq">Yardım</NuxtLink></div></div>
     <div class="container header__top">
       <BaseButton class="header__menu" variant="ghost" aria-label="Menüyü aç" @click="ui.openDrawer('mobile-menu')">
         <BaseIcon name="menu" />
@@ -65,13 +67,7 @@ const onSelect = (s: SearchSuggestion) => navigateTo(s.linkTo)
       </nav>
     </div>
 
-    <nav class="header__cats" aria-label="Kategoriler">
-      <ul class="container header__catlist">
-        <li v-for="c in catalog.categories" :key="c.id">
-          <component :is="link" :to="`/category/${c.slug}`" class="header__cat">{{ c.name }}</component>
-        </li>
-      </ul>
-    </nav>
+    <MegaMenu />
   </header>
 </template>
 
@@ -99,4 +95,13 @@ const onSelect = (s: SearchSuggestion) => navigateTo(s.linkTo)
   .header__top { flex-wrap: wrap; }
   .header__search { order: 5; flex-basis: 100%; max-width: none; }
 }
+.header { border-bottom: 0; background: var(--color-primary); color: #fff; }
+.header__strip { background: #1f262d; font-size: 0.75rem; }
+.header__striprow { display: flex; justify-content: space-between; padding-block: 6px; }
+.header__top :deep(a), .header__top > :deep(button), .header__actions :deep(button) { color: #fff; border-color: transparent; background: transparent; }
+.header__search { color: var(--color-text); }
+.header__logo { background: #fff; border-radius: var(--radius); padding: 2px 8px; }
+.header__logo, .header__logo :deep(*) { color: var(--color-primary); }
+.header__cats { border: 0; background: transparent; }
+.header__cat:hover, .header__cat.router-link-active { color: #fff; text-decoration: underline; text-underline-offset: 6px; }
 </style>
