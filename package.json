@@ -1,0 +1,41 @@
+{
+  "name": "biletix-klon",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "harita": "node scripts/usage-map.mjs",
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "api": "tsx watch server-api/index.ts",
+    "api:start": "tsx server-api/index.ts",
+    "data": "node server-api/scripts/generate-data.mjs",
+    "typecheck": "nuxi typecheck",
+    "test": "vitest run",
+    "check:atomic": "node scripts/check-atomic.mjs"
+  },
+  "dependencies": {
+    "@pinia/nuxt": "^0.5.5",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "firebase": "^10.14.1",
+    "nuxt": "^3.14.0",
+    "pinia": "^2.2.6",
+    "vue": "^3.5.13",
+    "vue-router": "^4.5.0"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.10.0",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "@vue/test-utils": "^2.6.0",
+    "happy-dom": "^21.0.4",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3",
+    "vitest": "^5.1.2",
+    "vue-tsc": "^2.1.10"
+  }
+}
