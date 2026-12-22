@@ -1,0 +1,72 @@
+[
+  {
+    "id": "cat-01",
+    "slug": "muzik",
+    "name": "Müzik",
+    "icon": "music",
+    "eventCount": 10
+  },
+  {
+    "id": "cat-02",
+    "slug": "tiyatro",
+    "name": "Tiyatro",
+    "icon": "theatre",
+    "eventCount": 10
+  },
+  {
+    "id": "cat-03",
+    "slug": "stand-up",
+    "name": "Stand-up",
+    "icon": "mic",
+    "eventCount": 10
+  },
+  {
+    "id": "cat-04",
+    "slug": "spor",
+    "name": "Spor",
+    "icon": "trophy",
+    "eventCount": 10
+  },
+  {
+    "id": "cat-05",
+    "slug": "aile-ve-cocuk",
+    "name": "Aile & Çocuk",
+    "icon": "family",
+    "eventCount": 10
+  },
+  {
+    "id": "cat-06",
+    "slug": "festival",
+    "name": "Festival",
+    "icon": "festival",
+    "eventCount": 10
+  },
+  {
+    "id": "cat-07",
+    "slug": "sanat-ve-sergi",
+    "name": "Sanat & Sergi",
+    "icon": "palette",
+    "eventCount": 10
+  },
+  {
+    "id": "cat-08",
+    "slug": "klasik-muzik-ve-opera",
+    "name": "Klasik Müzik & Opera",
+    "icon": "violin",
+    "eventCount": 10
+  },
+  {
+    "id": "cat-09",
+    "slug": "dans",
+    "name": "Dans",
+    "icon": "dance",
+    "eventCount": 10
+  },
+  {
+    "id": "cat-10",
+    "slug": "eglence",
+    "name": "Eğlence",
+    "icon": "sparkles",
+    "eventCount": 10
+  }
+]
