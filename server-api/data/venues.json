@@ -1,0 +1,82 @@
+[
+  {
+    "id": "ven-01",
+    "slug": "aurora-sahnesi",
+    "name": "Aurora Sahnesi",
+    "city": "İstanbul",
+    "address": "Aurora Sahnesi, İstanbul",
+    "capacity": 2200,
+    "imageUrl": "/img/venues.svg",
+    "description": "Aurora Sahnesi, İstanbul şehrinin önemli sahnelerinden biridir (örnek veri)."
+  },
+  {
+    "id": "ven-02",
+    "slug": "mavi-salon",
+    "name": "Mavi Salon",
+    "city": "İstanbul",
+    "address": "Mavi Salon, İstanbul",
+    "capacity": 900,
+    "imageUrl": "/img/venues.svg",
+    "description": "Mavi Salon, İstanbul şehrinin önemli sahnelerinden biridir (örnek veri)."
+  },
+  {
+    "id": "ven-03",
+    "slug": "baskent-kultur-merkezi",
+    "name": "Başkent Kültür Merkezi",
+    "city": "Ankara",
+    "address": "Başkent Kültür Merkezi, Ankara",
+    "capacity": 1800,
+    "imageUrl": "/img/venues.svg",
+    "description": "Başkent Kültür Merkezi, Ankara şehrinin önemli sahnelerinden biridir (örnek veri)."
+  },
+  {
+    "id": "ven-04",
+    "slug": "ege-acik-hava-tiyatrosu",
+    "name": "Ege Açık Hava Tiyatrosu",
+    "city": "İzmir",
+    "address": "Ege Açık Hava Tiyatrosu, İzmir",
+    "capacity": 3000,
+    "imageUrl": "/img/venues.svg",
+    "description": "Ege Açık Hava Tiyatrosu, İzmir şehrinin önemli sahnelerinden biridir (örnek veri)."
+  },
+  {
+    "id": "ven-05",
+    "slug": "zeytin-sanat-merkezi",
+    "name": "Zeytin Sanat Merkezi",
+    "city": "İzmir",
+    "address": "Zeytin Sanat Merkezi, İzmir",
+    "capacity": 650,
+    "imageUrl": "/img/venues.svg",
+    "description": "Zeytin Sanat Merkezi, İzmir şehrinin önemli sahnelerinden biridir (örnek veri)."
+  },
+  {
+    "id": "ven-06",
+    "slug": "yesil-kent-konser-salonu",
+    "name": "Yeşil Kent Konser Salonu",
+    "city": "Bursa",
+    "address": "Yeşil Kent Konser Salonu, Bursa",
+    "capacity": 1200,
+    "imageUrl": "/img/venues.svg",
+    "description": "Yeşil Kent Konser Salonu, Bursa şehrinin önemli sahnelerinden biridir (örnek veri)."
+  },
+  {
+    "id": "ven-07",
+    "slug": "akdeniz-arena",
+    "name": "Akdeniz Arena",
+    "city": "Antalya",
+    "address": "Akdeniz Arena, Antalya",
+    "capacity": 5000,
+    "imageUrl": "/img/venues.svg",
+    "description": "Akdeniz Arena, Antalya şehrinin önemli sahnelerinden biridir (örnek veri)."
+  },
+  {
+    "id": "ven-08",
+    "slug": "cinar-kongre-ve-gosteri",
+    "name": "Çınar Kongre ve Gösteri",
+    "city": "Ankara",
+    "address": "Çınar Kongre ve Gösteri, Ankara",
+    "capacity": 1500,
+    "imageUrl": "/img/venues.svg",
+    "description": "Çınar Kongre ve Gösteri, Ankara şehrinin önemli sahnelerinden biridir (örnek veri)."
+  }
+]
