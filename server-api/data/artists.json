@@ -1,0 +1,142 @@
+[
+  {
+    "id": "art-01",
+    "slug": "nehir-kilic",
+    "name": "Nehir Kılıç",
+    "imageUrl": "/img/artists.svg",
+    "bio": "Nehir Kılıç (kurgusal sanatçı, örnek veri)."
+  },
+  {
+    "id": "art-02",
+    "slug": "baran-karaca",
+    "name": "Baran Karaca",
+    "imageUrl": "/img/artists.svg",
+    "bio": "Baran Karaca (kurgusal sanatçı, örnek veri)."
+  },
+  {
+    "id": "art-03",
+    "slug": "ece-tunc",
+    "name": "Ece Tunç",
+    "imageUrl": "/img/artists.svg",
+    "bio": "Ece Tunç (kurgusal sanatçı, örnek veri)."
+  },
+  {
+    "id": "art-04",
+    "slug": "zeynep-kilic",
+    "name": "Zeynep Kılıç",
+    "imageUrl": "/img/artists.svg",
+    "bio": "Zeynep Kılıç (kurgusal sanatçı, örnek veri)."
+  },
+  {
+    "id": "art-05",
+    "slug": "baran-aksoy",
+    "name": "Baran Aksoy",
+    "imageUrl": "/img/artists.svg",
+    "bio": "Baran Aksoy (kurgusal sanatçı, örnek veri)."
+  },
+  {
+    "id": "art-06",
+    "slug": "zeynep-erdem",
+    "name": "Zeynep Erdem",
+    "imageUrl": "/img/artists.svg",
+    "bio": "Zeynep Erdem (kurgusal sanatçı, örnek veri)."
+  },
+  {
+    "id": "art-07",
+    "slug": "zeynep-demirci",
+    "name": "Zeynep Demirci",
+    "imageUrl": "/img/artists.svg",
+    "bio": "Zeynep Demirci (kurgusal sanatçı, örnek veri)."
+  },
+  {
+    "id": "art-08",
+    "slug": "arda-kilic",
+    "name": "Arda Kılıç",
+    "imageUrl": "/img/artists.svg",
+    "bio": "Arda Kılıç (kurgusal sanatçı, örnek veri)."
+  },
+  {
+    "id": "art-09",
+    "slug": "elif-karaca",
+    "name": "Elif Karaca",
+    "imageUrl": "/img/artists.svg",
+    "bio": "Elif Karaca (kurgusal sanatçı, örnek veri)."
+  },
+  {
+    "id": "art-10",
+    "slug": "kaan-cetin",
+    "name": "Kaan Çetin",
+    "imageUrl": "/img/artists.svg",
+    "bio": "Kaan Çetin (kurgusal sanatçı, örnek veri)."
+  },
+  {
+    "id": "art-11",
+    "slug": "ece-aksoy",
+    "name": "Ece Aksoy",
+    "imageUrl": "/img/artists.svg",
+    "bio": "Ece Aksoy (kurgusal sanatçı, örnek veri)."
+  },
+  {
+    "id": "art-12",
+    "slug": "baran-sari",
+    "name": "Baran Sarı",
+    "imageUrl": "/img/artists.svg",
+    "bio": "Baran Sarı (kurgusal sanatçı, örnek veri)."
+  },
+  {
+    "id": "art-13",
+    "slug": "ece-cetin",
+    "name": "Ece Çetin",
+    "imageUrl": "/img/artists.svg",
+    "bio": "Ece Çetin (kurgusal sanatçı, örnek veri)."
+  },
+  {
+    "id": "art-14",
+    "slug": "mert-kilic",
+    "name": "Mert Kılıç",
+    "imageUrl": "/img/artists.svg",
+    "bio": "Mert Kılıç (kurgusal sanatçı, örnek veri)."
+  },
+  {
+    "id": "art-15",
+    "slug": "nehir-cetin",
+    "name": "Nehir Çetin",
+    "imageUrl": "/img/artists.svg",
+    "bio": "Nehir Çetin (kurgusal sanatçı, örnek veri)."
+  },
+  {
+    "id": "art-16",
+    "slug": "kaan-sari",
+    "name": "Kaan Sarı",
+    "imageUrl": "/img/artists.svg",
+    "bio": "Kaan Sarı (kurgusal sanatçı, örnek veri)."
+  },
+  {
+    "id": "art-17",
+    "slug": "baran-cetin",
+    "name": "Baran Çetin",
+    "imageUrl": "/img/artists.svg",
+    "bio": "Baran Çetin (kurgusal sanatçı, örnek veri)."
+  },
+  {
+    "id": "art-18",
+    "slug": "mert-aksoy",
+    "name": "Mert Aksoy",
+    "imageUrl": "/img/artists.svg",
+    "bio": "Mert Aksoy (kurgusal sanatçı, örnek veri)."
+  },
+  {
+    "id": "art-19",
+    "slug": "nehir-sari",
+    "name": "Nehir Sarı",
+    "imageUrl": "/img/artists.svg",
+    "bio": "Nehir Sarı (kurgusal sanatçı, örnek veri)."
+  },
+  {
+    "id": "art-20",
+    "slug": "ece-demirci",
+    "name": "Ece Demirci",
+    "imageUrl": "/img/artists.svg",
+    "bio": "Ece Demirci (kurgusal sanatçı, örnek veri)."
+  }
+]
