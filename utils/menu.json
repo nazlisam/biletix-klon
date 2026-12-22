@@ -2,23 +2,7 @@
   {
     "label": "Futbol",
     "slug": "spor",
-    "items": [
-      {
-        "name": "Süper Lig",
-        "image": "/img/menu/0.svg",
-        "to": "/search?q=S%C3%BCper%20Lig"
-      },
-      {
-        "name": "Kupa Maçları",
-        "image": "/img/menu/1.svg",
-        "to": "/search?q=Kupa%20Ma%C3%A7lar%C4%B1"
-      },
-      {
-        "name": "Milli Maçlar",
-        "image": "/img/menu/2.svg",
-        "to": "/search?q=Milli%20Ma%C3%A7lar"
-      }
-    ]
+    "items": []
   },
   {
     "label": "Müzik",

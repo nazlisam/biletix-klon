@@ -4,6 +4,7 @@ import DiscoverBar from '~/components/organisms/DiscoverBar.vue'
 import EventGrid from '~/components/organisms/EventGrid.vue'
 import HeroCarousel from '~/components/organisms/HeroCarousel.vue'
 import { computed, ref } from 'vue'
+import PopularCarousel from '~/components/organisms/PopularCarousel.vue'
 import type { ApiResponse, Banner } from '~/types'
 
 const { public: { apiBase } } = useRuntimeConfig()
@@ -17,7 +18,7 @@ useSeoMeta({
 
 const { data: banners } = await useFetch<ApiResponse<Banner[]>>(`${apiBase}/banners`)
 const upcoming = await useEventList({ sort: 'date', limit: 8 })
-const popular = await useEventList({ sort: 'popular', limit: 5 })
+const popular = await useEventList({ sort: 'popular', limit: 10 })
 const tabs = [{ slug: 'muzik', label: 'Müzik' }, { slug: 'tiyatro', label: 'Sahne' }, { slug: 'spor', label: 'Spor' }, { slug: 'aile-ve-cocuk', label: 'Aile' }, { slug: 'festival', label: 'Diğer' }]
 const tab = ref('muzik')
 const browse = await useEventList(computed(() => ({ category: tab.value, limit: 9 })))
@@ -28,10 +29,7 @@ const browse = await useEventList(computed(() => ({ category: tab.value, limit: 
     <DiscoverBar />
     <HeroCarousel :banners="banners?.data ?? []" />
 
-    <section aria-labelledby="popular">
-      <h2 id="popular" class="home__title">Popüler Etkinlikler</h2>
-      <EventGrid :events="popular.data.value?.data ?? []" :loading="popular.pending.value" :error="!!popular.error.value" @retry="popular.refresh()" />
-    </section>
+    <PopularCarousel title="Popüler Etkinlikler" :events="popular.data.value?.data ?? []" />
 
     <section aria-labelledby="browse">
       <h2 id="browse" class="home__title">Etkinliklere Göz Atın</h2>

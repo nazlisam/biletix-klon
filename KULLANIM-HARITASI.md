@@ -31,7 +31,7 @@
 | CartItem | stores/cart.ts |
 | EmptyState | pages/account/addresses.vue<br>pages/account/orders/[id].vue<br>pages/account/orders/index.vue<br>pages/campaigns/index.vue<br>pages/cart.vue<br>pages/checkout/index.vue<br>components/organisms/EventGrid.vue<br>components/organisms/MiniCartDrawer.vue<br>components/organisms/ReviewList.vue |
 | ErrorState | pages/campaigns/index.vue<br>pages/seat-selection/[id].vue<br>components/organisms/EventGrid.vue<br>components/organisms/QuickPreviewModal.vue |
-| EventCard | components/organisms/EventGrid.vue |
+| EventCard | components/organisms/EventGrid.vue<br>components/organisms/PopularCarousel.vue |
 | EventMeta | components/molecules/EventCard.vue<br>components/organisms/BrowseList.vue<br>components/organisms/EventHero.vue<br>components/organisms/QuickPreviewModal.vue |
 | FavoriteButton | components/molecules/EventCard.vue<br>components/organisms/EventHero.vue |
 | FormField | pages/checkout/payment.vue<br>pages/forgot-password.vue<br>pages/login.vue<br>pages/register.vue<br>components/organisms/AddressModal.vue<br>components/organisms/FilterSidebar.vue<br>components/organisms/LoginModal.vue<br>components/organisms/ReviewList.vue |
@@ -65,6 +65,7 @@
 | MegaMenu | components/organisms/AppHeader.vue |
 | MiniCartDrawer | app.vue |
 | MobileMenuDrawer | app.vue |
+| PopularCarousel | pages/index.vue |
 | QuickPreviewModal | app.vue |
 | ReviewList | pages/account/reviews.vue<br>pages/event/[id]/index.vue |
 | SeatMap | pages/seat-selection/[id].vue |
@@ -100,7 +101,7 @@
 | useEventFilters | pages/category/[slug].vue<br>pages/search/index.vue<br>components/organisms/FilterSidebar.vue |
 | useEventPreview | components/organisms/QuickPreviewModal.vue |
 | useEvents | pages/category/[slug].vue<br>pages/event/[id]/index.vue<br>pages/index.vue<br>pages/search/index.vue<br>pages/seat-selection/[id].vue |
-| useFavoriteToggle | components/organisms/EventGrid.vue<br>components/organisms/EventHero.vue |
+| useFavoriteToggle | components/organisms/EventGrid.vue<br>components/organisms/EventHero.vue<br>components/organisms/PopularCarousel.vue |
 | useFirebase | composables/useAddresses.ts<br>composables/useOrders.ts<br>composables/useReviews.ts<br>stores/auth.ts<br>stores/cart.ts<br>stores/favorites.ts |
 | useFormValidation | pages/checkout/payment.vue<br>pages/forgot-password.vue<br>pages/login.vue<br>pages/register.vue<br>components/organisms/AddressModal.vue<br>components/organisms/LoginModal.vue |
 | useOrders | pages/account/orders/[id].vue<br>pages/account/orders/index.vue<br>pages/checkout/payment.vue |

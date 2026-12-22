@@ -10,8 +10,8 @@ const open = ref('')
   <nav class="mega" aria-label="Kategoriler" @mouseleave="open = ''" @keydown.esc="open = ''">
     <ul class="container mega__bar">
       <li v-for="group in menu" :key="group.label" @mouseenter="open = group.label" @focusin="open = group.label">
-        <NuxtLink :to="`/category/${group.slug}`" class="mega__top" @click="open = ''">{{ group.label }}</NuxtLink>
-        <div v-show="open === group.label" class="mega__panel container">
+        <NuxtLink :to="group.items.length ? `/category/${group.slug}` : '/search?q=Futbol'" class="mega__top" @click="open = ''">{{ group.label }}</NuxtLink>
+        <div v-if="group.items.length" v-show="open === group.label" class="mega__panel container">
           <div class="mega__grid">
             <NuxtLink v-for="item in group.items" :key="item.name" :to="item.to" class="mega__card" @click="open = ''">
               <BaseImage :src="item.image" :alt="item.name" ratio="16 / 9" />

@@ -22,6 +22,7 @@ const out = menu.map(([label, slug, items]) => ({
     for (let i = 0; i < count; i++) {
       const e = pool[(used[cat] = (used[cat] ?? 0) + 1) - 1]
       if (!e) break
+      if (e.tags.includes(name)) continue
       const who = e.tags[2]?.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join(' ') ?? ''
       e.title = cat === 'cat-04' ? `${e.city} ${title}` : `${title}: ${e.title.split(' ').slice(0, 2).join(' ') || who}`.replace(/: .*(Maçı|Bileti)$/, '')
       e.tags = [...e.tags.slice(0, 3), name, ...(['Süper Lig', 'Kupa Maçları', 'Milli Maçlar'].includes(name) ? ['Futbol'] : [])]
@@ -32,5 +33,6 @@ const out = menu.map(([label, slug, items]) => ({
     return { name, image, to: count ? `/search?q=${encodeURIComponent(name)}` : `/category/${slugOf[cat]}` }
   })
 }))
+out[0].items = [] // Futbol'da açılır menü yok
 writeFileSync('utils/menu.json', JSON.stringify(out, null, 2))
 writeFileSync('server-api/data/events.json', JSON.stringify(events, null, 2))
