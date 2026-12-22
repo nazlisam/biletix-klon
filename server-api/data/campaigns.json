@@ -1,0 +1,94 @@
+[
+  {
+    "id": "cmp-01",
+    "slug": "yilbasi-konserleri",
+    "title": "Yılbaşı Konserleri",
+    "description": "Yılbaşı Konserleri kampanyası (örnek veri).",
+    "imageUrl": "/img/campaigns.svg",
+    "discountLabel": "%20 İndirim",
+    "eventIds": [
+      "evt-001",
+      "evt-005",
+      "evt-009",
+      "evt-013",
+      "evt-017",
+      "evt-021",
+      "evt-025",
+      "evt-029",
+      "evt-033",
+      "evt-037",
+      "evt-041",
+      "evt-045"
+    ],
+    "validUntil": "2027-06-30T23:59:59.000Z"
+  },
+  {
+    "id": "cmp-02",
+    "slug": "ogrenciye-ozel-biletler",
+    "title": "Öğrenciye Özel Biletler",
+    "description": "Öğrenciye Özel Biletler kampanyası (örnek veri).",
+    "imageUrl": "/img/campaigns.svg",
+    "discountLabel": "%15 İndirim",
+    "eventIds": [
+      "evt-002",
+      "evt-006",
+      "evt-010",
+      "evt-014",
+      "evt-018",
+      "evt-022",
+      "evt-026",
+      "evt-030",
+      "evt-034",
+      "evt-038",
+      "evt-042",
+      "evt-046"
+    ],
+    "validUntil": "2027-06-30T23:59:59.000Z"
+  },
+  {
+    "id": "cmp-03",
+    "slug": "hafta-sonu-tiyatro-firsati",
+    "title": "Hafta Sonu Tiyatro Fırsatı",
+    "description": "Hafta Sonu Tiyatro Fırsatı kampanyası (örnek veri).",
+    "imageUrl": "/img/campaigns.svg",
+    "discountLabel": "2 al 1 öde",
+    "eventIds": [
+      "evt-003",
+      "evt-007",
+      "evt-011",
+      "evt-015",
+      "evt-019",
+      "evt-023",
+      "evt-027",
+      "evt-031",
+      "evt-035",
+      "evt-039",
+      "evt-043",
+      "evt-047"
+    ],
+    "validUntil": "2027-06-30T23:59:59.000Z"
+  },
+  {
+    "id": "cmp-04",
+    "slug": "aile-gunleri",
+    "title": "Aile Günleri",
+    "description": "Aile Günleri kampanyası (örnek veri).",
+    "imageUrl": "/img/campaigns.svg",
+    "discountLabel": "Çocuklara %30",
+    "eventIds": [
+      "evt-004",
+      "evt-008",
+      "evt-012",
+      "evt-016",
+      "evt-020",
+      "evt-024",
+      "evt-028",
+      "evt-032",
+      "evt-036",
+      "evt-040",
+      "evt-044",
+      "evt-048"
+    ],
+    "validUntil": "2027-06-30T23:59:59.000Z"
+  }
+]
