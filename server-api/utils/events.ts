@@ -25,12 +25,13 @@ export function parseQuery(q: Record<string, unknown>): EventQuery {
 export function filterEvents(query: EventQuery): EventListItem[] {
   const events = loadJson<Event[]>('events')
   const categories = loadJson<Category[]>('categories')
-  const catId = query.category
-    ? categories.find((c) => c.slug === query.category || c.id === query.category)?.id ?? '__none__'
+  // Virgülle birden çok kategori verilebilir: category=muzik,tiyatro
+  const catIds = query.category
+    ? query.category.split(',').map((v) => categories.find((c) => c.slug === v || c.id === v)?.id ?? '__none__')
     : undefined
 
   const filtered = events.filter((e) => {
-    if (catId && e.categoryId !== catId) return false
+    if (catIds && !catIds.includes(e.categoryId)) return false
     if (query.city && norm(e.city) !== norm(query.city)) return false
     if (query.venue && e.venueId !== query.venue) return false
     if (query.minPrice !== undefined && e.minPrice < query.minPrice) return false

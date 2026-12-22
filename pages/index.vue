@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import BrowseList from '~/components/organisms/BrowseList.vue'
 import DiscoverBar from '~/components/organisms/DiscoverBar.vue'
-import EventGrid from '~/components/organisms/EventGrid.vue'
 import HeroCarousel from '~/components/organisms/HeroCarousel.vue'
 import { computed, ref } from 'vue'
 import PopularCarousel from '~/components/organisms/PopularCarousel.vue'
@@ -17,11 +16,14 @@ useSeoMeta({
 })
 
 const { data: banners } = await useFetch<ApiResponse<Banner[]>>(`${apiBase}/banners`)
-const upcoming = await useEventList({ sort: 'date', limit: 8 })
 const popular = await useEventList({ sort: 'popular', limit: 10 })
-const tabs = [{ slug: 'muzik', label: 'Müzik' }, { slug: 'tiyatro', label: 'Sahne' }, { slug: 'spor', label: 'Spor' }, { slug: 'aile-ve-cocuk', label: 'Aile' }, { slug: 'festival', label: 'Diğer' }]
-const tab = ref('muzik')
-const browse = await useEventList(computed(() => ({ category: tab.value, limit: 9 })))
+const fresh = await useEventList({ sort: 'popular', limit: 10, page: 2 })
+const tabs = [{ slug: 'muzik,klasik-muzik-ve-opera', label: 'Müzik' }, { slug: 'tiyatro,stand-up,dans', label: 'Sahne' }, { slug: 'spor', label: 'Spor' }, { slug: 'aile-ve-cocuk', label: 'Aile' }, { slug: 'festival,sanat-ve-sergi,eglence', label: 'Diğer' }]
+const browseTab = ref(tabs[0]!.slug)
+const soonTab = ref(tabs[0]!.slug)
+const today = new Date().toISOString().slice(0, 10)
+const browse = await useEventList(computed(() => ({ category: browseTab.value, sort: 'popular', limit: 30 })))
+const soon = await useEventList(computed(() => ({ category: soonTab.value, sort: 'date', dateFrom: today, limit: 24 })))
 </script>
 
 <template>
@@ -33,12 +35,14 @@ const browse = await useEventList(computed(() => ({ category: tab.value, limit: 
 
     <section aria-labelledby="browse">
       <h2 id="browse" class="home__title">Etkinliklere Göz Atın</h2>
-      <BrowseList :events="browse.data.value?.data ?? []" :tabs="tabs" :active="tab" @select="tab = $event" />
+      <BrowseList :events="browse.data.value?.data ?? []" :tabs="tabs" :active="browseTab" @select="browseTab = $event" />
     </section>
 
-    <section aria-labelledby="upcoming">
-      <h2 id="upcoming" class="home__title">Yaklaşan Etkinlikler</h2>
-      <EventGrid :events="upcoming.data.value?.data ?? []" :loading="upcoming.pending.value" :error="!!upcoming.error.value" @retry="upcoming.refresh()" />
+    <PopularCarousel title="Yeni Satışta" :events="fresh.data.value?.data ?? []" />
+
+    <section aria-labelledby="soon">
+      <h2 id="soon" class="home__title">24 Saat İçinde Başlayacaklar</h2>
+      <BrowseList :events="soon.data.value?.data ?? []" :tabs="tabs" :active="soonTab" :per-page="12" @select="soonTab = $event" />
     </section>
   </div>
 </template>

@@ -8716,5 +8716,1765 @@
       "i-stanbul",
       "nehir-cetin"
     ]
+  },
+  {
+    "id": "evt-101",
+    "slug": "zeynep-kilic-sampiyonasi-031-ek-101",
+    "title": "Ankara Süper Lig Maçı (2. Seans)",
+    "categoryId": "cat-04",
+    "venueId": "ven-08",
+    "artistIds": [
+      "art-04"
+    ],
+    "city": "Ankara",
+    "imageUrl": "/img/cat-04.svg",
+    "gallery": [
+      "/img/cat-04.svg"
+    ],
+    "description": "Zeynep Kılıç Şampiyonası — Çınar Kongre ve Gösteri, Ankara. Bu bir örnek etkinlik açıklamasıdır; gerçek Biletix içeriği değildir.",
+    "minPrice": 175,
+    "status": "on_sale",
+    "ageLimit": 18,
+    "rating": 4.1,
+    "reviewCount": 394,
+    "sessions": [
+      {
+        "id": "evt-101-s1",
+        "startsAt": "2027-07-24T19:00:00.000Z",
+        "ticketCategories": [
+          {
+            "id": "evt-101-s1-tc1",
+            "name": "Kategori 1",
+            "price": 330,
+            "currency": "TRY",
+            "available": 99
+          },
+          {
+            "id": "evt-101-s1-tc2",
+            "name": "Kategori 2",
+            "price": 260,
+            "currency": "TRY",
+            "available": 128
+          },
+          {
+            "id": "evt-101-s1-tc3",
+            "name": "Kategori 3",
+            "price": 175,
+            "currency": "TRY",
+            "available": 133
+          }
+        ]
+      },
+      {
+        "id": "evt-101-s2",
+        "startsAt": "2027-07-29T19:00:00.000Z",
+        "ticketCategories": [
+          {
+            "id": "evt-101-s2-tc1",
+            "name": "Kategori 1",
+            "price": 275,
+            "currency": "TRY",
+            "available": 185
+          },
+          {
+            "id": "evt-101-s2-tc2",
+            "name": "Kategori 2",
+            "price": 280,
+            "currency": "TRY",
+            "available": 104
+          }
+        ]
+      }
+    ],
+    "tags": [
+      "spor",
+      "ankara",
+      "zeynep-kilic",
+      "Süper Lig",
+      "Futbol"
+    ]
+  },
+  {
+    "id": "evt-102",
+    "slug": "nehir-cetin-maci-032-ek-102",
+    "title": "Bursa Süper Lig Maçı (2. Seans)",
+    "categoryId": "cat-04",
+    "venueId": "ven-06",
+    "artistIds": [
+      "art-15"
+    ],
+    "city": "Bursa",
+    "imageUrl": "/img/cat-04.svg",
+    "gallery": [
+      "/img/cat-04.svg"
+    ],
+    "description": "Nehir Çetin Maçı — Yeşil Kent Konser Salonu, Bursa. Bu bir örnek etkinlik açıklamasıdır; gerçek Biletix içeriği değildir.",
+    "minPrice": 135,
+    "status": "on_sale",
+    "ageLimit": 12,
+    "rating": 5,
+    "reviewCount": 315,
+    "sessions": [
+      {
+        "id": "evt-102-s1",
+        "startsAt": "2027-05-25T19:30:00.000Z",
+        "ticketCategories": [
+          {
+            "id": "evt-102-s1-tc1",
+            "name": "Kategori 1",
+            "price": 320,
+            "currency": "TRY",
+            "available": 13
+          },
+          {
+            "id": "evt-102-s1-tc2",
+            "name": "Kategori 2",
+            "price": 285,
+            "currency": "TRY",
+            "available": 1
+          }
+        ]
+      },
+      {
+        "id": "evt-102-s2",
+        "startsAt": "2027-06-01T19:00:00.000Z",
+        "ticketCategories": [
+          {
+            "id": "evt-102-s2-tc1",
+            "name": "Kategori 1",
+            "price": 335,
+            "currency": "TRY",
+            "available": 157
+          },
+          {
+            "id": "evt-102-s2-tc2",
+            "name": "Kategori 2",
+            "price": 220,
+            "currency": "TRY",
+            "available": 175
+          },
+          {
+            "id": "evt-102-s2-tc3",
+            "name": "Kategori 3",
+            "price": 160,
+            "currency": "TRY",
+            "available": 93
+          },
+          {
+            "id": "evt-102-s2-tc4",
+            "name": "Ayakta",
+            "price": 135,
+            "currency": "TRY",
+            "available": 156
+          }
+        ]
+      },
+      {
+        "id": "evt-102-s3",
+        "startsAt": "2027-05-29T21:30:00.000Z",
+        "ticketCategories": [
+          {
+            "id": "evt-102-s3-tc1",
+            "name": "Kategori 1",
+            "price": 340,
+            "currency": "TRY",
+            "available": 138
+          },
+          {
+            "id": "evt-102-s3-tc2",
+            "name": "Kategori 2",
+            "price": 270,
+            "currency": "TRY",
+            "available": 30
+          }
+        ]
+      }
+    ],
+    "tags": [
+      "spor",
+      "bursa",
+      "nehir-cetin",
+      "Süper Lig",
+      "Futbol"
+    ]
+  },
+  {
+    "id": "evt-103",
+    "slug": "baran-aksoy-sampiyonasi-033-ek-103",
+    "title": "Bursa Kupa Maçı (2. Seans)",
+    "categoryId": "cat-04",
+    "venueId": "ven-06",
+    "artistIds": [
+      "art-05"
+    ],
+    "city": "Bursa",
+    "imageUrl": "/img/cat-04.svg",
+    "gallery": [
+      "/img/cat-04.svg"
+    ],
+    "description": "Baran Aksoy Şampiyonası — Yeşil Kent Konser Salonu, Bursa. Bu bir örnek etkinlik açıklamasıdır; gerçek Biletix içeriği değildir.",
+    "minPrice": 130,
+    "status": "on_sale",
+    "ageLimit": 12,
+    "rating": 4.4,
+    "reviewCount": 344,
+    "sessions": [
+      {
+        "id": "evt-103-s1",
+        "startsAt": "2027-05-05T19:30:00.000Z",
+        "ticketCategories": [
+          {
+            "id": "evt-103-s1-tc1",
+            "name": "Kategori 1",
+            "price": 300,
+            "currency": "TRY",
+            "available": 100
+          },
+          {
+            "id": "evt-103-s1-tc2",
+            "name": "Kategori 2",
+            "price": 275,
+            "currency": "TRY",
+            "available": 120
+          },
+          {
+            "id": "evt-103-s1-tc3",
+            "name": "Kategori 3",
+            "price": 210,
+            "currency": "TRY",
+            "available": 145
+          },
+          {
+            "id": "evt-103-s1-tc4",
+            "name": "Ayakta",
+            "price": 130,
+            "currency": "TRY",
+            "available": 85
+          }
+        ]
+      },
+      {
+        "id": "evt-103-s2",
+        "startsAt": "2027-05-06T20:30:00.000Z",
+        "ticketCategories": [
+          {
+            "id": "evt-103-s2-tc1",
+            "name": "Kategori 1",
+            "price": 300,
+            "currency": "TRY",
+            "available": 55
+          },
+          {
+            "id": "evt-103-s2-tc2",
+            "name": "Kategori 2",
+            "price": 235,
+            "currency": "TRY",
+            "available": 126
+          },
+          {
+            "id": "evt-103-s2-tc3",
+            "name": "Kategori 3",
+            "price": 145,
+            "currency": "TRY",
+            "available": 181
+          }
+        ]
+      }
+    ],
+    "tags": [
+      "spor",
+      "bursa",
+      "baran-aksoy",
+      "Kupa Maçları",
+      "Futbol"
+    ]
+  },
+  {
+    "id": "evt-104",
+    "slug": "nehir-sari-sampiyonasi-034-ek-104",
+    "title": "Ankara Kupa Maçı (2. Seans)",
+    "categoryId": "cat-04",
+    "venueId": "ven-08",
+    "artistIds": [
+      "art-19"
+    ],
+    "city": "Ankara",
+    "imageUrl": "/img/cat-04.svg",
+    "gallery": [
+      "/img/cat-04.svg"
+    ],
+    "description": "Nehir Sarı Şampiyonası — Çınar Kongre ve Gösteri, Ankara. Bu bir örnek etkinlik açıklamasıdır; gerçek Biletix içeriği değildir.",
+    "minPrice": 140,
+    "status": "on_sale",
+    "ageLimit": 12,
+    "rating": 4.6,
+    "reviewCount": 63,
+    "sessions": [
+      {
+        "id": "evt-104-s1",
+        "startsAt": "2027-03-23T19:00:00.000Z",
+        "ticketCategories": [
+          {
+            "id": "evt-104-s1-tc1",
+            "name": "Kategori 1",
+            "price": 390,
+            "currency": "TRY",
+            "available": 40
+          },
+          {
+            "id": "evt-104-s1-tc2",
+            "name": "Kategori 2",
+            "price": 305,
+            "currency": "TRY",
+            "available": 105
+          },
+          {
+            "id": "evt-104-s1-tc3",
+            "name": "Kategori 3",
+            "price": 175,
+            "currency": "TRY",
+            "available": 181
+          },
+          {
+            "id": "evt-104-s1-tc4",
+            "name": "Ayakta",
+            "price": 140,
+            "currency": "TRY",
+            "available": 129
+          }
+        ]
+      },
+      {
+        "id": "evt-104-s2",
+        "startsAt": "2027-03-24T18:30:00.000Z",
+        "ticketCategories": [
+          {
+            "id": "evt-104-s2-tc1",
+            "name": "Kategori 1",
+            "price": 385,
+            "currency": "TRY",
+            "available": 165
+          },
+          {
+            "id": "evt-104-s2-tc2",
+            "name": "Kategori 2",
+            "price": 285,
+            "currency": "TRY",
+            "available": 60
+          }
+        ]
+      },
+      {
+        "id": "evt-104-s3",
+        "startsAt": "2027-04-04T19:30:00.000Z",
+        "ticketCategories": [
+          {
+            "id": "evt-104-s3-tc1",
+            "name": "Kategori 1",
+            "price": 410,
+            "currency": "TRY",
+            "available": 83
+          },
+          {
+            "id": "evt-104-s3-tc2",
+            "name": "Kategori 2",
+            "price": 320,
+            "currency": "TRY",
+            "available": 96
+          },
+          {
+            "id": "evt-104-s3-tc3",
+            "name": "Kategori 3",
+            "price": 230,
+            "currency": "TRY",
+            "available": 146
+          }
+        ]
+      }
+    ],
+    "tags": [
+      "spor",
+      "ankara",
+      "nehir-sari",
+      "Kupa Maçları",
+      "Futbol"
+    ]
+  },
+  {
+    "id": "evt-105",
+    "slug": "nehir-cetin-turnuvasi-035-ek-105",
+    "title": "Antalya Milli Maç (2. Seans)",
+    "categoryId": "cat-04",
+    "venueId": "ven-07",
+    "artistIds": [
+      "art-15"
+    ],
+    "city": "Antalya",
+    "imageUrl": "/img/cat-04.svg",
+    "gallery": [
+      "/img/cat-04.svg"
+    ],
+    "description": "Nehir Çetin Turnuvası — Akdeniz Arena, Antalya. Bu bir örnek etkinlik açıklamasıdır; gerçek Biletix içeriği değildir.",
+    "minPrice": 230,
+    "status": "on_sale",
+    "ageLimit": 18,
+    "rating": 4.2,
+    "reviewCount": 410,
+    "sessions": [
+      {
+        "id": "evt-105-s1",
+        "startsAt": "2027-03-19T18:30:00.000Z",
+        "ticketCategories": [
+          {
+            "id": "evt-105-s1-tc1",
+            "name": "Kategori 1",
+            "price": 375,
+            "currency": "TRY",
+            "available": 118
+          },
+          {
+            "id": "evt-105-s1-tc2",
+            "name": "Kategori 2",
+            "price": 245,
+            "currency": "TRY",
+            "available": 92
+          },
+          {
+            "id": "evt-105-s1-tc3",
+            "name": "Kategori 3",
+            "price": 230,
+            "currency": "TRY",
+            "available": 98
+          }
+        ]
+      },
+      {
+        "id": "evt-105-s2",
+        "startsAt": "2027-03-22T19:30:00.000Z",
+        "ticketCategories": [
+          {
+            "id": "evt-105-s2-tc1",
+            "name": "Kategori 1",
+            "price": 385,
+            "currency": "TRY",
+            "available": 30
+          },
+          {
+            "id": "evt-105-s2-tc2",
+            "name": "Kategori 2",
+            "price": 320,
+            "currency": "TRY",
+            "available": 105
+          }
+        ]
+      },
+      {
+        "id": "evt-105-s3",
+        "startsAt": "2027-03-23T21:00:00.000Z",
+        "ticketCategories": [
+          {
+            "id": "evt-105-s3-tc1",
+            "name": "Kategori 1",
+            "price": 320,
+            "currency": "TRY",
+            "available": 149
+          },
+          {
+            "id": "evt-105-s3-tc2",
+            "name": "Kategori 2",
+            "price": 230,
+            "currency": "TRY",
+            "available": 66
+          }
+        ]
+      }
+    ],
+    "tags": [
+      "spor",
+      "antalya",
+      "nehir-cetin",
+      "Milli Maçlar",
+      "Futbol"
+    ]
+  },
+  {
+    "id": "evt-106",
+    "slug": "ece-aksoy-sampiyonasi-036-ek-106",
+    "title": "Antalya Basketbol Maçı (2. Seans)",
+    "categoryId": "cat-04",
+    "venueId": "ven-07",
+    "artistIds": [
+      "art-11"
+    ],
+    "city": "Antalya",
+    "imageUrl": "/img/cat-04.svg",
+    "gallery": [
+      "/img/cat-04.svg"
+    ],
+    "description": "Ece Aksoy Şampiyonası — Akdeniz Arena, Antalya. Bu bir örnek etkinlik açıklamasıdır; gerçek Biletix içeriği değildir.",
+    "minPrice": 125,
+    "status": "on_sale",
+    "ageLimit": 0,
+    "rating": 4.9,
+    "reviewCount": 141,
+    "sessions": [
+      {
+        "id": "evt-106-s1",
+        "startsAt": "2027-03-30T21:30:00.000Z",
+        "ticketCategories": [
+          {
+            "id": "evt-106-s1-tc1",
+            "name": "Kategori 1",
+            "price": 395,
+            "currency": "TRY",
+            "available": 149
+          },
+          {
+            "id": "evt-106-s1-tc2",
+            "name": "Kategori 2",
+            "price": 285,
+            "currency": "TRY",
+            "available": 3
+          },
+          {
+            "id": "evt-106-s1-tc3",
+            "name": "Kategori 3",
+            "price": 190,
+            "currency": "TRY",
+            "available": 98
+          }
+        ]
+      },
+      {
+        "id": "evt-106-s2",
+        "startsAt": "2027-03-31T20:00:00.000Z",
+        "ticketCategories": [
+          {
+            "id": "evt-106-s2-tc1",
+            "name": "Kategori 1",
+            "price": 350,
+            "currency": "TRY",
+            "available": 153
+          },
+          {
+            "id": "evt-106-s2-tc2",
+            "name": "Kategori 2",
+            "price": 265,
+            "currency": "TRY",
+            "available": 183
+          },
+          {
+            "id": "evt-106-s2-tc3",
+            "name": "Kategori 3",
+            "price": 210,
+            "currency": "TRY",
+            "available": 110
+          },
+          {
+            "id": "evt-106-s2-tc4",
+            "name": "Ayakta",
+            "price": 125,
+            "currency": "TRY",
+            "available": 138
+          }
+        ]
+      }
+    ],
+    "tags": [
+      "spor",
+      "antalya",
+      "ece-aksoy",
+      "Basketbol"
+    ]
+  },
+  {
+    "id": "evt-107",
+    "slug": "mert-kilic-maci-037-ek-107",
+    "title": "İzmir Basketbol Maçı (2. Seans)",
+    "categoryId": "cat-04",
+    "venueId": "ven-05",
+    "artistIds": [
+      "art-14"
+    ],
+    "city": "İzmir",
+    "imageUrl": "/img/cat-04.svg",
+    "gallery": [
+      "/img/cat-04.svg"
+    ],
+    "description": "Mert Kılıç Maçı — Zeytin Sanat Merkezi, İzmir. Bu bir örnek etkinlik açıklamasıdır; gerçek Biletix içeriği değildir.",
+    "minPrice": 205,
+    "status": "on_sale",
+    "ageLimit": 0,
+    "rating": 3.9,
+    "reviewCount": 279,
+    "sessions": [
+      {
+        "id": "evt-107-s1",
+        "startsAt": "2027-03-09T21:00:00.000Z",
+        "ticketCategories": [
+          {
+            "id": "evt-107-s1-tc1",
+            "name": "Kategori 1",
+            "price": 315,
+            "currency": "TRY",
+            "available": 56
+          },
+          {
+            "id": "evt-107-s1-tc2",
+            "name": "Kategori 2",
+            "price": 300,
+            "currency": "TRY",
+            "available": 22
+          },
+          {
+            "id": "evt-107-s1-tc3",
+            "name": "Kategori 3",
+            "price": 205,
+            "currency": "TRY",
+            "available": 57
+          }
+        ]
+      }
+    ],
+    "tags": [
+      "spor",
+      "i-zmir",
+      "mert-kilic",
+      "Basketbol"
+    ]
+  },
+  {
+    "id": "evt-108",
+    "slug": "kaan-cetin-maci-038-ek-108",
+    "title": "İzmir Voleybol Maçı (2. Seans)",
+    "categoryId": "cat-04",
+    "venueId": "ven-05",
+    "artistIds": [
+      "art-10"
+    ],
+    "city": "İzmir",
+    "imageUrl": "/img/cat-04.svg",
+    "gallery": [
+      "/img/cat-04.svg"
+    ],
+    "description": "Kaan Çetin Maçı — Zeytin Sanat Merkezi, İzmir. Bu bir örnek etkinlik açıklamasıdır; gerçek Biletix içeriği değildir.",
+    "minPrice": 90,
+    "status": "sold_out",
+    "ageLimit": 12,
+    "rating": 4,
+    "reviewCount": 92,
+    "sessions": [
+      {
+        "id": "evt-108-s1",
+        "startsAt": "2027-02-07T18:30:00.000Z",
+        "ticketCategories": [
+          {
+            "id": "evt-108-s1-tc1",
+            "name": "Kategori 1",
+            "price": 310,
+            "currency": "TRY",
+            "available": 16
+          },
+          {
+            "id": "evt-108-s1-tc2",
+            "name": "Kategori 2",
+            "price": 235,
+            "currency": "TRY",
+            "available": 141
+          },
+          {
+            "id": "evt-108-s1-tc3",
+            "name": "Kategori 3",
+            "price": 230,
+            "currency": "TRY",
+            "available": 156
+          },
+          {
+            "id": "evt-108-s1-tc4",
+            "name": "Ayakta",
+            "price": 90,
+            "currency": "TRY",
+            "available": 119
+          }
+        ]
+      },
+      {
+        "id": "evt-108-s2",
+        "startsAt": "2027-02-13T20:00:00.000Z",
+        "ticketCategories": [
+          {
+            "id": "evt-108-s2-tc1",
+            "name": "Kategori 1",
+            "price": 260,
+            "currency": "TRY",
+            "available": 142
+          },
+          {
+            "id": "evt-108-s2-tc2",
+            "name": "Kategori 2",
+            "price": 270,
+            "currency": "TRY",
+            "available": 87
+          }
+        ]
+      }
+    ],
+    "tags": [
+      "spor",
+      "i-zmir",
+      "kaan-cetin",
+      "Voleybol"
+    ]
+  },
+  {
+    "id": "evt-109",
+    "slug": "kaan-sari-sampiyonasi-039-ek-109",
+    "title": "Antalya Voleybol Maçı (2. Seans)",
+    "categoryId": "cat-04",
+    "venueId": "ven-07",
+    "artistIds": [
+      "art-16"
+    ],
+    "city": "Antalya",
+    "imageUrl": "/img/cat-04.svg",
+    "gallery": [
+      "/img/cat-04.svg"
+    ],
+    "description": "Kaan Sarı Şampiyonası — Akdeniz Arena, Antalya. Bu bir örnek etkinlik açıklamasıdır; gerçek Biletix içeriği değildir.",
+    "minPrice": 105,
+    "status": "coming_soon",
+    "ageLimit": 0,
+    "rating": 3.9,
+    "reviewCount": 419,
+    "sessions": [
+      {
+        "id": "evt-109-s1",
+        "startsAt": "2027-07-18T21:00:00.000Z",
+        "ticketCategories": [
+          {
+            "id": "evt-109-s1-tc1",
+            "name": "Kategori 1",
+            "price": 380,
+            "currency": "TRY",
+            "available": 84
+          },
+          {
+            "id": "evt-109-s1-tc2",
+            "name": "Kategori 2",
+            "price": 315,
+            "currency": "TRY",
+            "available": 143
+          },
+          {
+            "id": "evt-109-s1-tc3",
+            "name": "Kategori 3",
+            "price": 170,
+            "currency": "TRY",
+            "available": 61
+          },
+          {
+            "id": "evt-109-s1-tc4",
+            "name": "Ayakta",
+            "price": 105,
+            "currency": "TRY",
+            "available": 14
+          }
+        ]
+      }
+    ],
+    "tags": [
+      "spor",
+      "antalya",
+      "kaan-sari",
+      "Voleybol"
+    ]
+  },
+  {
+    "id": "evt-110",
+    "slug": "kaan-sari-maci-040-ek-110",
+    "title": "Ankara Motor Sporları Yarışı (2. Seans)",
+    "categoryId": "cat-04",
+    "venueId": "ven-08",
+    "artistIds": [
+      "art-16"
+    ],
+    "city": "Ankara",
+    "imageUrl": "/img/cat-04.svg",
+    "gallery": [
+      "/img/cat-04.svg"
+    ],
+    "description": "Kaan Sarı Maçı — Çınar Kongre ve Gösteri, Ankara. Bu bir örnek etkinlik açıklamasıdır; gerçek Biletix içeriği değildir.",
+    "minPrice": 185,
+    "status": "sold_out",
+    "ageLimit": 18,
+    "rating": 4,
+    "reviewCount": 409,
+    "sessions": [
+      {
+        "id": "evt-110-s1",
+        "startsAt": "2027-07-17T21:00:00.000Z",
+        "ticketCategories": [
+          {
+            "id": "evt-110-s1-tc1",
+            "name": "Kategori 1",
+            "price": 280,
+            "currency": "TRY",
+            "available": 126
+          },
+          {
+            "id": "evt-110-s1-tc2",
+            "name": "Kategori 2",
+            "price": 205,
+            "currency": "TRY",
+            "available": 33
+          },
+          {
+            "id": "evt-110-s1-tc3",
+            "name": "Kategori 3",
+            "price": 185,
+            "currency": "TRY",
+            "available": 139
+          }
+        ]
+      },
+      {
+        "id": "evt-110-s2",
+        "startsAt": "2027-07-18T18:00:00.000Z",
+        "ticketCategories": [
+          {
+            "id": "evt-110-s2-tc1",
+            "name": "Kategori 1",
+            "price": 330,
+            "currency": "TRY",
+            "available": 172
+          },
+          {
+            "id": "evt-110-s2-tc2",
+            "name": "Kategori 2",
+            "price": 235,
+            "currency": "TRY",
+            "available": 115
+          },
+          {
+            "id": "evt-110-s2-tc3",
+            "name": "Kategori 3",
+            "price": 205,
+            "currency": "TRY",
+            "available": 69
+          }
+        ]
+      }
+    ],
+    "tags": [
+      "spor",
+      "ankara",
+      "kaan-sari",
+      "Motor Sporları"
+    ]
+  },
+  {
+    "id": "evt-111",
+    "slug": "mert-kilic-masal-atolyesi-041-ek-111",
+    "title": "Çocuk Gösterisi: Mert Kılıç (2. Seans)",
+    "categoryId": "cat-05",
+    "venueId": "ven-07",
+    "artistIds": [
+      "art-14"
+    ],
+    "city": "Antalya",
+    "imageUrl": "/img/cat-05.svg",
+    "gallery": [
+      "/img/cat-05.svg"
+    ],
+    "description": "Mert Kılıç Masal Atölyesi — Akdeniz Arena, Antalya. Bu bir örnek etkinlik açıklamasıdır; gerçek Biletix içeriği değildir.",
+    "minPrice": 95,
+    "status": "on_sale",
+    "ageLimit": 0,
+    "rating": 4.5,
+    "reviewCount": 28,
+    "sessions": [
+      {
+        "id": "evt-111-s1",
+        "startsAt": "2027-07-20T20:00:00.000Z",
+        "ticketCategories": [
+          {
+            "id": "evt-111-s1-tc1",
+            "name": "Kategori 1",
+            "price": 355,
+            "currency": "TRY",
+            "available": 23
+          },
+          {
+            "id": "evt-111-s1-tc2",
+            "name": "Kategori 2",
+            "price": 240,
+            "currency": "TRY",
+            "available": 159
+          }
+        ]
+      },
+      {
+        "id": "evt-111-s2",
+        "startsAt": "2027-07-22T19:30:00.000Z",
+        "ticketCategories": [
+          {
+            "id": "evt-111-s2-tc1",
+            "name": "Kategori 1",
+            "price": 295,
+            "currency": "TRY",
+            "available": 165
+          },
+          {
+            "id": "evt-111-s2-tc2",
+            "name": "Kategori 2",
+            "price": 270,
+            "currency": "TRY",
+            "available": 86
+          },
+          {
+            "id": "evt-111-s2-tc3",
+            "name": "Kategori 3",
+            "price": 135,
+            "currency": "TRY",
+            "available": 42
+          },
+          {
+            "id": "evt-111-s2-tc4",
+            "name": "Ayakta",
+            "price": 95,
+            "currency": "TRY",
+            "available": 187
+          }
+        ]
+      }
+    ],
+    "tags": [
+      "aile-ve-cocuk",
+      "antalya",
+      "mert-kilic",
+      "Gösteri"
+    ]
+  },
+  {
+    "id": "evt-112",
+    "slug": "ece-tunc-gosterisi-042-ek-112",
+    "title": "Çocuk Gösterisi: Ece Tunç (2. Seans)",
+    "categoryId": "cat-05",
+    "venueId": "ven-02",
+    "artistIds": [
+      "art-03"
+    ],
+    "city": "İstanbul",
+    "imageUrl": "/img/cat-05.svg",
+    "gallery": [
+      "/img/cat-05.svg"
+    ],
+    "description": "Ece Tunç Gösterisi — Mavi Salon, İstanbul. Bu bir örnek etkinlik açıklamasıdır; gerçek Biletix içeriği değildir.",
+    "minPrice": 120,
+    "status": "on_sale",
+    "ageLimit": 0,
+    "rating": 4.9,
+    "reviewCount": 178,
+    "sessions": [
+      {
+        "id": "evt-112-s1",
+        "startsAt": "2027-06-17T19:30:00.000Z",
+        "ticketCategories": [
+          {
+            "id": "evt-112-s1-tc1",
+            "name": "Kategori 1",
+            "price": 280,
+            "currency": "TRY",
+            "available": 200
+          },
+          {
+            "id": "evt-112-s1-tc2",
+            "name": "Kategori 2",
+            "price": 270,
+            "currency": "TRY",
+            "available": 138
+          },
+          {
+            "id": "evt-112-s1-tc3",
+            "name": "Kategori 3",
+            "price": 185,
+            "currency": "TRY",
+            "available": 148
+          },
+          {
+            "id": "evt-112-s1-tc4",
+            "name": "Ayakta",
+            "price": 120,
+            "currency": "TRY",
+            "available": 20
+          }
+        ]
+      },
+      {
+        "id": "evt-112-s2",
+        "startsAt": "2027-06-24T19:30:00.000Z",
+        "ticketCategories": [
+          {
+            "id": "evt-112-s2-tc1",
+            "name": "Kategori 1",
+            "price": 345,
+            "currency": "TRY",
+            "available": 157
+          },
+          {
+            "id": "evt-112-s2-tc2",
+            "name": "Kategori 2",
+            "price": 200,
+            "currency": "TRY",
+            "available": 45
+          }
+        ]
+      }
+    ],
+    "tags": [
+      "aile-ve-cocuk",
+      "i-stanbul",
+      "ece-tunc",
+      "Gösteri"
+    ]
+  },
+  {
+    "id": "evt-113",
+    "slug": "baran-sari-masal-atolyesi-043-ek-113",
+    "title": "Sirk: Baran Sarı (2. Seans)",
+    "categoryId": "cat-05",
+    "venueId": "ven-05",
+    "artistIds": [
+      "art-12"
+    ],
+    "city": "İzmir",
+    "imageUrl": "/img/cat-05.svg",
+    "gallery": [
+      "/img/cat-05.svg"
+    ],
+    "description": "Baran Sarı Masal Atölyesi — Zeytin Sanat Merkezi, İzmir. Bu bir örnek etkinlik açıklamasıdır; gerçek Biletix içeriği değildir.",
+    "minPrice": 85,
+    "status": "on_sale",
+    "ageLimit": 0,
+    "rating": 3.9,
+    "reviewCount": 359,
+    "sessions": [
+      {
+        "id": "evt-113-s1",
+        "startsAt": "2027-02-03T20:30:00.000Z",
+        "ticketCategories": [
+          {
+            "id": "evt-113-s1-tc1",
+            "name": "Kategori 1",
+            "price": 320,
+            "currency": "TRY",
+            "available": 130
+          },
+          {
+            "id": "evt-113-s1-tc2",
+            "name": "Kategori 2",
+            "price": 240,
+            "currency": "TRY",
+            "available": 37
+          }
+        ]
+      },
+      {
+        "id": "evt-113-s2",
+        "startsAt": "2027-02-05T18:00:00.000Z",
+        "ticketCategories": [
+          {
+            "id": "evt-113-s2-tc1",
+            "name": "Kategori 1",
+            "price": 235,
+            "currency": "TRY",
+            "available": 128
+          },
+          {
+            "id": "evt-113-s2-tc2",
+            "name": "Kategori 2",
+            "price": 245,
+            "currency": "TRY",
+            "available": 123
+          },
+          {
+            "id": "evt-113-s2-tc3",
+            "name": "Kategori 3",
+            "price": 165,
+            "currency": "TRY",
+            "available": 192
+          },
+          {
+            "id": "evt-113-s2-tc4",
+            "name": "Ayakta",
+            "price": 85,
+            "currency": "TRY",
+            "available": 158
+          }
+        ]
+      },
+      {
+        "id": "evt-113-s3",
+        "startsAt": "2027-02-09T20:00:00.000Z",
+        "ticketCategories": [
+          {
+            "id": "evt-113-s3-tc1",
+            "name": "Kategori 1",
+            "price": 260,
+            "currency": "TRY",
+            "available": 134
+          },
+          {
+            "id": "evt-113-s3-tc2",
+            "name": "Kategori 2",
+            "price": 220,
+            "currency": "TRY",
+            "available": 156
+          },
+          {
+            "id": "evt-113-s3-tc3",
+            "name": "Kategori 3",
+            "price": 145,
+            "currency": "TRY",
+            "available": 64
+          },
+          {
+            "id": "evt-113-s3-tc4",
+            "name": "Ayakta",
+            "price": 90,
+            "currency": "TRY",
+            "available": 10
+          }
+        ]
+      }
+    ],
+    "tags": [
+      "aile-ve-cocuk",
+      "i-zmir",
+      "baran-sari",
+      "Sirk"
+    ]
+  },
+  {
+    "id": "evt-114",
+    "slug": "zeynep-kilic-masal-atolyesi-044-ek-114",
+    "title": "Sirk: Zeynep Kılıç (2. Seans)",
+    "categoryId": "cat-05",
+    "venueId": "ven-06",
+    "artistIds": [
+      "art-04"
+    ],
+    "city": "Bursa",
+    "imageUrl": "/img/cat-05.svg",
+    "gallery": [
+      "/img/cat-05.svg"
+    ],
+    "description": "Zeynep Kılıç Masal Atölyesi — Yeşil Kent Konser Salonu, Bursa. Bu bir örnek etkinlik açıklamasıdır; gerçek Biletix içeriği değildir.",
+    "minPrice": 105,
+    "status": "on_sale",
+    "ageLimit": 0,
+    "rating": 4.2,
+    "reviewCount": 219,
+    "sessions": [
+      {
+        "id": "evt-114-s1",
+        "startsAt": "2027-02-17T18:00:00.000Z",
+        "ticketCategories": [
+          {
+            "id": "evt-114-s1-tc1",
+            "name": "Kategori 1",
+            "price": 330,
+            "currency": "TRY",
+            "available": 194
+          },
+          {
+            "id": "evt-114-s1-tc2",
+            "name": "Kategori 2",
+            "price": 255,
+            "currency": "TRY",
+            "available": 112
+          },
+          {
+            "id": "evt-114-s1-tc3",
+            "name": "Kategori 3",
+            "price": 130,
+            "currency": "TRY",
+            "available": 198
+          },
+          {
+            "id": "evt-114-s1-tc4",
+            "name": "Ayakta",
+            "price": 105,
+            "currency": "TRY",
+            "available": 157
+          }
+        ]
+      },
+      {
+        "id": "evt-114-s2",
+        "startsAt": "2027-02-19T20:00:00.000Z",
+        "ticketCategories": [
+          {
+            "id": "evt-114-s2-tc1",
+            "name": "Kategori 1",
+            "price": 350,
+            "currency": "TRY",
+            "available": 187
+          },
+          {
+            "id": "evt-114-s2-tc2",
+            "name": "Kategori 2",
+            "price": 185,
+            "currency": "TRY",
+            "available": 132
+          },
+          {
+            "id": "evt-114-s2-tc3",
+            "name": "Kategori 3",
+            "price": 190,
+            "currency": "TRY",
+            "available": 167
+          }
+        ]
+      },
+      {
+        "id": "evt-114-s3",
+        "startsAt": "2027-03-03T21:30:00.000Z",
+        "ticketCategories": [
+          {
+            "id": "evt-114-s3-tc1",
+            "name": "Kategori 1",
+            "price": 355,
+            "currency": "TRY",
+            "available": 138
+          },
+          {
+            "id": "evt-114-s3-tc2",
+            "name": "Kategori 2",
+            "price": 190,
+            "currency": "TRY",
+            "available": 117
+          },
+          {
+            "id": "evt-114-s3-tc3",
+            "name": "Kategori 3",
+            "price": 160,
+            "currency": "TRY",
+            "available": 77
+          }
+        ]
+      }
+    ],
+    "tags": [
+      "aile-ve-cocuk",
+      "bursa",
+      "zeynep-kilic",
+      "Sirk"
+    ]
+  },
+  {
+    "id": "evt-115",
+    "slug": "nehir-kilic-masal-atolyesi-045-ek-115",
+    "title": "Çocuk Tiyatrosu: Nehir Kılıç (2. Seans)",
+    "categoryId": "cat-05",
+    "venueId": "ven-02",
+    "artistIds": [
+      "art-01"
+    ],
+    "city": "İstanbul",
+    "imageUrl": "/img/cat-05.svg",
+    "gallery": [
+      "/img/cat-05.svg"
+    ],
+    "description": "Nehir Kılıç Masal Atölyesi — Mavi Salon, İstanbul. Bu bir örnek etkinlik açıklamasıdır; gerçek Biletix içeriği değildir.",
+    "minPrice": 80,
+    "status": "on_sale",
+    "ageLimit": 0,
+    "rating": 4.4,
+    "reviewCount": 22,
+    "sessions": [
+      {
+        "id": "evt-115-s1",
+        "startsAt": "2027-07-21T19:30:00.000Z",
+        "ticketCategories": [
+          {
+            "id": "evt-115-s1-tc1",
+            "name": "Kategori 1",
+            "price": 325,
+            "currency": "TRY",
+            "available": 26
+          },
+          {
+            "id": "evt-115-s1-tc2",
+            "name": "Kategori 2",
+            "price": 290,
+            "currency": "TRY",
+            "available": 93
+          },
+          {
+            "id": "evt-115-s1-tc3",
+            "name": "Kategori 3",
+            "price": 180,
+            "currency": "TRY",
+            "available": 96
+          }
+        ]
+      },
+      {
+        "id": "evt-115-s2",
+        "startsAt": "2027-07-23T20:30:00.000Z",
+        "ticketCategories": [
+          {
+            "id": "evt-115-s2-tc1",
+            "name": "Kategori 1",
+            "price": 325,
+            "currency": "TRY",
+            "available": 188
+          },
+          {
+            "id": "evt-115-s2-tc2",
+            "name": "Kategori 2",
+            "price": 280,
+            "currency": "TRY",
+            "available": 118
+          },
+          {
+            "id": "evt-115-s2-tc3",
+            "name": "Kategori 3",
+            "price": 170,
+            "currency": "TRY",
+            "available": 194
+          },
+          {
+            "id": "evt-115-s2-tc4",
+            "name": "Ayakta",
+            "price": 80,
+            "currency": "TRY",
+            "available": 122
+          }
+        ]
+      }
+    ],
+    "tags": [
+      "aile-ve-cocuk",
+      "i-stanbul",
+      "nehir-kilic",
+      "Çocuk Tiyatrosu"
+    ]
+  },
+  {
+    "id": "evt-116",
+    "slug": "mert-kilic-gosterisi-046-ek-116",
+    "title": "Çocuk Tiyatrosu: Mert Kılıç (2. Seans)",
+    "categoryId": "cat-05",
+    "venueId": "ven-03",
+    "artistIds": [
+      "art-14"
+    ],
+    "city": "Ankara",
+    "imageUrl": "/img/cat-05.svg",
+    "gallery": [
+      "/img/cat-05.svg"
+    ],
+    "description": "Mert Kılıç Gösterisi — Başkent Kültür Merkezi, Ankara. Bu bir örnek etkinlik açıklamasıdır; gerçek Biletix içeriği değildir.",
+    "minPrice": 190,
+    "status": "on_sale",
+    "ageLimit": 0,
+    "rating": 4.1,
+    "reviewCount": 175,
+    "sessions": [
+      {
+        "id": "evt-116-s1",
+        "startsAt": "2027-04-04T18:00:00.000Z",
+        "ticketCategories": [
+          {
+            "id": "evt-116-s1-tc1",
+            "name": "Kategori 1",
+            "price": 345,
+            "currency": "TRY",
+            "available": 8
+          },
+          {
+            "id": "evt-116-s1-tc2",
+            "name": "Kategori 2",
+            "price": 245,
+            "currency": "TRY",
+            "available": 102
+          },
+          {
+            "id": "evt-116-s1-tc3",
+            "name": "Kategori 3",
+            "price": 190,
+            "currency": "TRY",
+            "available": 49
+          }
+        ]
+      }
+    ],
+    "tags": [
+      "aile-ve-cocuk",
+      "ankara",
+      "mert-kilic",
+      "Çocuk Tiyatrosu"
+    ]
+  },
+  {
+    "id": "evt-117",
+    "slug": "nehir-kilic-cocuk-tiyatrosu-047-ek-117",
+    "title": "Müzikli Gösteri: Nehir Kılıç (2. Seans)",
+    "categoryId": "cat-05",
+    "venueId": "ven-08",
+    "artistIds": [
+      "art-01"
+    ],
+    "city": "Ankara",
+    "imageUrl": "/img/cat-05.svg",
+    "gallery": [
+      "/img/cat-05.svg"
+    ],
+    "description": "Nehir Kılıç Çocuk Tiyatrosu — Çınar Kongre ve Gösteri, Ankara. Bu bir örnek etkinlik açıklamasıdır; gerçek Biletix içeriği değildir.",
+    "minPrice": 140,
+    "status": "on_sale",
+    "ageLimit": 0,
+    "rating": 4.9,
+    "reviewCount": 180,
+    "sessions": [
+      {
+        "id": "evt-117-s1",
+        "startsAt": "2027-06-04T21:30:00.000Z",
+        "ticketCategories": [
+          {
+            "id": "evt-117-s1-tc1",
+            "name": "Kategori 1",
+            "price": 285,
+            "currency": "TRY",
+            "available": 142
+          },
+          {
+            "id": "evt-117-s1-tc2",
+            "name": "Kategori 2",
+            "price": 215,
+            "currency": "TRY",
+            "available": 176
+          },
+          {
+            "id": "evt-117-s1-tc3",
+            "name": "Kategori 3",
+            "price": 140,
+            "currency": "TRY",
+            "available": 157
+          }
+        ]
+      },
+      {
+        "id": "evt-117-s2",
+        "startsAt": "2027-06-11T19:30:00.000Z",
+        "ticketCategories": [
+          {
+            "id": "evt-117-s2-tc1",
+            "name": "Kategori 1",
+            "price": 365,
+            "currency": "TRY",
+            "available": 179
+          },
+          {
+            "id": "evt-117-s2-tc2",
+            "name": "Kategori 2",
+            "price": 210,
+            "currency": "TRY",
+            "available": 155
+          },
+          {
+            "id": "evt-117-s2-tc3",
+            "name": "Kategori 3",
+            "price": 150,
+            "currency": "TRY",
+            "available": 123
+          }
+        ]
+      },
+      {
+        "id": "evt-117-s3",
+        "startsAt": "2027-06-06T21:00:00.000Z",
+        "ticketCategories": [
+          {
+            "id": "evt-117-s3-tc1",
+            "name": "Kategori 1",
+            "price": 330,
+            "currency": "TRY",
+            "available": 23
+          },
+          {
+            "id": "evt-117-s3-tc2",
+            "name": "Kategori 2",
+            "price": 265,
+            "currency": "TRY",
+            "available": 175
+          }
+        ]
+      }
+    ],
+    "tags": [
+      "aile-ve-cocuk",
+      "ankara",
+      "nehir-kilic",
+      "Müzikli Gösteri"
+    ]
+  },
+  {
+    "id": "evt-118",
+    "slug": "nehir-sari-masal-atolyesi-048-ek-118",
+    "title": "Hayvanat Bahçesi Gezisi: Nehir Sarı (2. Seans)",
+    "categoryId": "cat-05",
+    "venueId": "ven-06",
+    "artistIds": [
+      "art-19"
+    ],
+    "city": "Bursa",
+    "imageUrl": "/img/cat-05.svg",
+    "gallery": [
+      "/img/cat-05.svg"
+    ],
+    "description": "Nehir Sarı Masal Atölyesi — Yeşil Kent Konser Salonu, Bursa. Bu bir örnek etkinlik açıklamasıdır; gerçek Biletix içeriği değildir.",
+    "minPrice": 95,
+    "status": "on_sale",
+    "ageLimit": 0,
+    "rating": 4.1,
+    "reviewCount": 80,
+    "sessions": [
+      {
+        "id": "evt-118-s1",
+        "startsAt": "2027-04-26T19:00:00.000Z",
+        "ticketCategories": [
+          {
+            "id": "evt-118-s1-tc1",
+            "name": "Kategori 1",
+            "price": 365,
+            "currency": "TRY",
+            "available": 30
+          },
+          {
+            "id": "evt-118-s1-tc2",
+            "name": "Kategori 2",
+            "price": 285,
+            "currency": "TRY",
+            "available": 110
+          }
+        ]
+      },
+      {
+        "id": "evt-118-s2",
+        "startsAt": "2027-05-02T20:00:00.000Z",
+        "ticketCategories": [
+          {
+            "id": "evt-118-s2-tc1",
+            "name": "Kategori 1",
+            "price": 355,
+            "currency": "TRY",
+            "available": 123
+          },
+          {
+            "id": "evt-118-s2-tc2",
+            "name": "Kategori 2",
+            "price": 290,
+            "currency": "TRY",
+            "available": 57
+          },
+          {
+            "id": "evt-118-s2-tc3",
+            "name": "Kategori 3",
+            "price": 195,
+            "currency": "TRY",
+            "available": 14
+          },
+          {
+            "id": "evt-118-s2-tc4",
+            "name": "Ayakta",
+            "price": 95,
+            "currency": "TRY",
+            "available": 109
+          }
+        ]
+      }
+    ],
+    "tags": [
+      "aile-ve-cocuk",
+      "bursa",
+      "nehir-sari",
+      "Hayvanat Bahçesi"
+    ]
+  },
+  {
+    "id": "evt-119",
+    "slug": "baran-aksoy-cocuk-tiyatrosu-049-ek-119",
+    "title": "Tema Park Bileti: Baran Aksoy (2. Seans)",
+    "categoryId": "cat-05",
+    "venueId": "ven-04",
+    "artistIds": [
+      "art-05"
+    ],
+    "city": "İzmir",
+    "imageUrl": "/img/cat-05.svg",
+    "gallery": [
+      "/img/cat-05.svg"
+    ],
+    "description": "Baran Aksoy Çocuk Tiyatrosu — Ege Açık Hava Tiyatrosu, İzmir. Bu bir örnek etkinlik açıklamasıdır; gerçek Biletix içeriği değildir.",
+    "minPrice": 185,
+    "status": "on_sale",
+    "ageLimit": 0,
+    "rating": 4.5,
+    "reviewCount": 225,
+    "sessions": [
+      {
+        "id": "evt-119-s1",
+        "startsAt": "2027-04-02T18:00:00.000Z",
+        "ticketCategories": [
+          {
+            "id": "evt-119-s1-tc1",
+            "name": "Kategori 1",
+            "price": 235,
+            "currency": "TRY",
+            "available": 145
+          },
+          {
+            "id": "evt-119-s1-tc2",
+            "name": "Kategori 2",
+            "price": 185,
+            "currency": "TRY",
+            "available": 61
+          },
+          {
+            "id": "evt-119-s1-tc3",
+            "name": "Kategori 3",
+            "price": 205,
+            "currency": "TRY",
+            "available": 90
+          }
+        ]
+      },
+      {
+        "id": "evt-119-s2",
+        "startsAt": "2027-04-08T21:30:00.000Z",
+        "ticketCategories": [
+          {
+            "id": "evt-119-s2-tc1",
+            "name": "Kategori 1",
+            "price": 300,
+            "currency": "TRY",
+            "available": 44
+          },
+          {
+            "id": "evt-119-s2-tc2",
+            "name": "Kategori 2",
+            "price": 190,
+            "currency": "TRY",
+            "available": 0
+          },
+          {
+            "id": "evt-119-s2-tc3",
+            "name": "Kategori 3",
+            "price": 190,
+            "currency": "TRY",
+            "available": 18
+          }
+        ]
+      }
+    ],
+    "tags": [
+      "aile-ve-cocuk",
+      "i-zmir",
+      "baran-aksoy",
+      "Tema Park"
+    ]
+  },
+  {
+    "id": "evt-120",
+    "slug": "zeynep-demirci-cocuk-tiyatrosu-050-ek-120",
+    "title": "Eğlence Merkezi Bileti: Zeynep Demirci (2. Seans)",
+    "categoryId": "cat-05",
+    "venueId": "ven-08",
+    "artistIds": [
+      "art-07"
+    ],
+    "city": "Ankara",
+    "imageUrl": "/img/cat-05.svg",
+    "gallery": [
+      "/img/cat-05.svg"
+    ],
+    "description": "Zeynep Demirci Çocuk Tiyatrosu — Çınar Kongre ve Gösteri, Ankara. Bu bir örnek etkinlik açıklamasıdır; gerçek Biletix içeriği değildir.",
+    "minPrice": 90,
+    "status": "on_sale",
+    "ageLimit": 0,
+    "rating": 3.6,
+    "reviewCount": 49,
+    "sessions": [
+      {
+        "id": "evt-120-s1",
+        "startsAt": "2027-04-23T21:30:00.000Z",
+        "ticketCategories": [
+          {
+            "id": "evt-120-s1-tc1",
+            "name": "Kategori 1",
+            "price": 260,
+            "currency": "TRY",
+            "available": 163
+          },
+          {
+            "id": "evt-120-s1-tc2",
+            "name": "Kategori 2",
+            "price": 210,
+            "currency": "TRY",
+            "available": 88
+          },
+          {
+            "id": "evt-120-s1-tc3",
+            "name": "Kategori 3",
+            "price": 195,
+            "currency": "TRY",
+            "available": 126
+          }
+        ]
+      },
+      {
+        "id": "evt-120-s2",
+        "startsAt": "2027-04-27T19:00:00.000Z",
+        "ticketCategories": [
+          {
+            "id": "evt-120-s2-tc1",
+            "name": "Kategori 1",
+            "price": 290,
+            "currency": "TRY",
+            "available": 55
+          },
+          {
+            "id": "evt-120-s2-tc2",
+            "name": "Kategori 2",
+            "price": 215,
+            "currency": "TRY",
+            "available": 190
+          },
+          {
+            "id": "evt-120-s2-tc3",
+            "name": "Kategori 3",
+            "price": 140,
+            "currency": "TRY",
+            "available": 14
+          },
+          {
+            "id": "evt-120-s2-tc4",
+            "name": "Ayakta",
+            "price": 90,
+            "currency": "TRY",
+            "available": 164
+          }
+        ]
+      }
+    ],
+    "tags": [
+      "aile-ve-cocuk",
+      "ankara",
+      "zeynep-demirci",
+      "Eğlence Merkezi"
+    ]
   }
 ]

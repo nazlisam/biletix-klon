@@ -56,7 +56,7 @@
 | BrowseList | pages/index.vue |
 | CheckoutSummary | pages/cart.vue<br>pages/checkout/delivery.vue<br>pages/checkout/payment.vue |
 | DiscoverBar | pages/index.vue |
-| EventGrid | pages/campaigns/[slug].vue<br>pages/category/[slug].vue<br>pages/event/[id]/index.vue<br>pages/favorites.vue<br>pages/index.vue<br>pages/search/index.vue<br>pages/venue/[slug].vue |
+| EventGrid | pages/campaigns/[slug].vue<br>pages/category/[slug].vue<br>pages/event/[id]/index.vue<br>pages/favorites.vue<br>pages/search/index.vue<br>pages/venue/[slug].vue |
 | EventHero | pages/event/[id]/index.vue |
 | FilterDrawer | pages/category/[slug].vue<br>pages/search/index.vue |
 | FilterSidebar | pages/category/[slug].vue<br>pages/search/index.vue<br>components/organisms/FilterDrawer.vue |
