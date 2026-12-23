@@ -5,6 +5,7 @@ import BaseButton from '~/components/atoms/BaseButton.vue'
 import BaseRadio from '~/components/atoms/BaseRadio.vue'
 import BaseSpinner from '~/components/atoms/BaseSpinner.vue'
 import EmptyState from '~/components/molecules/EmptyState.vue'
+import { useAuthStore } from '~/stores/auth'
 import type { Address } from '~/types'
 
 definePageMeta({
@@ -14,6 +15,7 @@ definePageMeta({
 })
 
 const state = useState('checkout', () => ({ addressId: '', delivery: 'eticket' }))
+const auth = useAuthStore()
 const { addresses, loading, fetchAll, add } = useAddresses()
 
 const modalOpen = ref(false)
@@ -42,26 +44,28 @@ async function handleSaveAddress(payload: AddressPayload) {
   errorMsg.value = ''
   saving.value = true
   try {
-    const created = await add({
-      title: payload.title,
-      country: payload.country,
-      city: payload.city,
-      district: payload.district,
-      line: payload.address,
-      type: payload.type,
-    } as Parameters<typeof add>[0])
+    const fullName = auth.user?.displayName?.trim() || auth.user?.email || 'Kullanıcı'
+    const phone = ''
 
-    if (payload.copyToBilling && payload.type === 'shipping') {
-      await add({
-        title: `${payload.title} (Fatura)`,
-        country: payload.country,
-        city: payload.city,
-        district: payload.district,
-        line: payload.address,
-        type: 'billing',
-      } as Parameters<typeof add>[0])
-    }
+  const created = await add({
+  title: payload.title,
+  fullName,
+  phone,
+  city: payload.city,
+  district: payload.district,
+  line: payload.address,
+})
 
+if (payload.copyToBilling && payload.type === 'shipping') {
+  await add({
+    title: `${payload.title} (Fatura)`,
+    fullName,
+    phone,
+    city: payload.city,
+    district: payload.district,
+    line: payload.address,
+  })
+}
     if (created?.id) {
       state.value.addressId = created.id
     }
