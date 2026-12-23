@@ -1,4 +1,4 @@
-// nuxt.config.ts — render modu dağılımı: SSR 6 · SSG 6 · CSR 5
+// nuxt.config.ts — render modu dağılımı: SSR 7 · SSG 6 · CSR 5
 export default defineNuxtConfig({
   compatibilityDate: '2024-11-01',
   devtools: { enabled: true },
@@ -13,7 +13,7 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     public: {
-      apiBase: 'http://localhost:3001/api',
+      apiBase: process.env.NUXT_PUBLIC_API_BASE || 'http://localhost:3001/api',
       // Değerler .env içindeki NUXT_PUBLIC_FIREBASE_* değişkenlerinden okunur
       firebase: {
         apiKey: process.env.NUXT_PUBLIC_FIREBASE_API_KEY || '',
