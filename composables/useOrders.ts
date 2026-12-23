@@ -39,7 +39,7 @@ export function useOrders() {
     }
 
     await setDoc(doc(db, 'orders', id), order)
-    cart.clear()
+    await cart.clear()
     return order
   }
 
