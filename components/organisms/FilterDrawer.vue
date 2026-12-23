@@ -6,7 +6,7 @@ import BaseOverlay from '~/components/atoms/BaseOverlay.vue'
 import FilterSidebar from '~/components/organisms/FilterSidebar.vue'
 import { useUiStore } from '~/stores/ui'
 
-defineProps<{ hideCategory?: boolean }>()
+defineProps<{ currentCategory?: string }>()
 const ui = useUiStore()
 const open = computed(() => ui.drawer === 'filter')
 </script>
@@ -18,7 +18,7 @@ const open = computed(() => ui.drawer === 'filter')
         <h2 id="filter-title" class="drawer__title">Filtreler</h2>
         <BaseButton variant="ghost" size="sm" aria-label="Kapat" @click="ui.closeDrawer()"><BaseIcon name="close" /></BaseButton>
       </header>
-      <div class="drawer__body"><FilterSidebar :hide-category="hideCategory" /></div>
+      <div class="drawer__body"><FilterSidebar :current-category="currentCategory" /></div>
       <footer class="drawer__foot"><BaseButton block @click="ui.closeDrawer()">Sonuçları göster</BaseButton></footer>
     </aside>
   </BaseOverlay>

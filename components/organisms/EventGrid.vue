@@ -14,10 +14,11 @@ withDefaults(
     error?: boolean
     venueNames?: Record<string, string>
     skeletonCount?: number
+    layout?: 'default' | 'grid' | 'list'
     emptyTitle?: string
     emptyMessage?: string
   }>(),
-  { skeletonCount: 8, emptyTitle: 'Etkinlik bulunamadı', emptyMessage: 'Filtreleri değiştirip tekrar deneyin.' }
+  { layout: 'default', skeletonCount: 8, emptyTitle: 'Etkinlik bulunamadı', emptyMessage: 'Filtreleri değiştirip tekrar deneyin.' }
 )
 const emit = defineEmits<{ retry: [] }>()
 
@@ -27,7 +28,7 @@ const quickView = (eventId: string) => ui.openModal('quick-preview', { eventId }
 </script>
 
 <template>
-  <div class="grid" :aria-busy="loading || undefined">
+  <div class="grid" :class="`grid--${layout}`" :aria-busy="loading || undefined">
     <template v-if="loading">
       <div v-for="n in skeletonCount" :key="n" class="grid__skeleton" aria-hidden="true">
         <BaseSkeleton height="260px" />
@@ -44,6 +45,7 @@ const quickView = (eventId: string) => ui.openModal('quick-preview', { eventId }
       :event="e"
       :is-favorite="isFavorite(e.id)"
       :venue-name="venueNames?.[e.venueId]"
+      :listing="layout !== 'default'"
       @toggle-favorite="toggleFavorite"
       @quick-view="quickView"
     />
@@ -54,4 +56,8 @@ const quickView = (eventId: string) => ui.openModal('quick-preview', { eventId }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; }
 .grid__skeleton { display: flex; flex-direction: column; gap: 10px; }
 .grid__state { grid-column: 1 / -1; }
+.grid--grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.grid--list { grid-template-columns: 1fr; }
+.grid--list :deep(.card--listing) { display: grid; grid-template-columns: 180px 1fr; }
+@media (max-width: 700px) { .grid--grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .grid--list :deep(.card--listing) { grid-template-columns: 110px 1fr; } }
 </style>

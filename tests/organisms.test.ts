@@ -130,7 +130,7 @@ describe('FilterSidebar', () => {
   beforeEach(() => { useCatalogStore().categories = [{ id: 'c1', slug: 'muzik', name: 'Müzik', icon: 'music', eventCount: 1 }]; useCatalogStore().cities = ['Ankara', 'Bursa'] })
   it('şehir seçince URL sorgusunu günceller', async () => {
     const w = mount(FilterSidebar, opts())
-    await w.findAll('select')[1].setValue('Bursa')
+    await w.findAll('input[type="checkbox"]')[1].setValue(true)
     expect(router.replace).toHaveBeenCalledWith({ query: { city: 'Bursa' } })
   })
   it('aktif filtreleri etiket olarak gösterir ve tek tek kaldırır', async () => {
@@ -142,8 +142,10 @@ describe('FilterSidebar', () => {
     expect(router.replace).toHaveBeenCalledWith({ query: { category: 'muzik' } })
     expect(w.text()).toContain('Filtreleri temizle (1)')
   })
-  it('hideCategory kategori alanını gizler', () => {
-    expect(mount(FilterSidebar, { ...opts(), props: { hideCategory: true } }).findAll('select')).toHaveLength(1)
+  it('kategori sayfasında mevcut kategori işaretli gelir', () => {
+    useCatalogStore().categories = [{ id: 'cat-01', slug: 'muzik', name: 'Müzik', icon: 'music', eventCount: 1 }]
+    const w = mount(FilterSidebar, { ...opts(), props: { currentCategory: 'muzik' } })
+    expect(w.text()).toContain('Müzik')
   })
 })
 
