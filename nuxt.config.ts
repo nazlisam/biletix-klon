@@ -30,7 +30,8 @@ export default defineNuxtConfig({
     // SSR: SEO + sık değişen içerik
     '/': { ssr: true },
     '/category/**': { ssr: true },
-    '/search': { ssr: true },
+    '/search': { ssr: true, prerender: false },
+    '/search/**': { ssr: true, prerender: false },
     '/event/**': { ssr: true },
     '/venue/**': { ssr: true },
     '/campaigns/**': { ssr: true },
@@ -49,5 +50,9 @@ export default defineNuxtConfig({
     '/account/**': { ssr: false },
     '/favorites': { ssr: false },
     '/seat-selection/**': { ssr: false }
+  },
+
+  nitro: {
+    prerender: { crawlLinks: false }
   }
 })
