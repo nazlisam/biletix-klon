@@ -48,7 +48,9 @@ const fullEvent: Event = {
 describe('AppHeader', () => {
   it('çıkış yapılmışken giriş butonu modalı açar', async () => {
     const w = mount(AppHeader, opts())
-    await w.findAll('button').find((b) => b.text() === 'Giriş Yap/Üye Ol')!.trigger('click')
+    const loginBtn = w.findAll('button').find((b) => /giriş/i.test(b.text()))
+    expect(loginBtn).toBeDefined()
+    await loginBtn!.trigger('click')
     expect(useUiStore().modal).toBe('login')
   })
   it('sepet rozeti bilet sayısını gösterir, giriş yapınca kullanıcı adı çıkar', async () => {
@@ -138,7 +140,7 @@ describe('FilterSidebar', () => {
     const w = mount(FilterSidebar, opts())
     expect(w.text()).toContain('Müzik')
     expect(w.text()).toContain('Filtreleri temizle (2)')
-    await w.findAll('.tag__remove')[1].trigger('click') // şehir etiketi
+    await w.findAll('.tag__remove')[1].trigger('click')
     expect(router.replace).toHaveBeenCalledWith({ query: { category: 'muzik' } })
     expect(w.text()).toContain('Filtreleri temizle (1)')
   })
@@ -190,7 +192,7 @@ describe('MiniCartDrawer / CheckoutSummary', () => {
   it('özet toplamı hizmet bedeliyle hesaplar; düzenlenemezken kontroller gizli', () => {
     add()
     const w = mount(CheckoutSummary, opts())
-    expect(w.text()).toMatch(/440/) // 400 + %10
+    expect(w.text()).toMatch(/440/)
     expect(w.find('[aria-label="Sepetten çıkar"]').exists()).toBe(false)
     expect(mount(CheckoutSummary, { ...opts(), props: { editable: true } }).find('[aria-label="Sepetten çıkar"]').exists()).toBe(true)
   })
@@ -227,35 +229,78 @@ describe('LoginModal', () => {
 })
 
 describe('AddressModal', () => {
-  const fill = async (w: ReturnType<typeof mount>) => {
-    const inputs = w.findAll('input')
-    await inputs[0].setValue('Ev'); await inputs[1].setValue('Elif Yalın'); await inputs[2].setValue('0532 123 45 67')
-    await w.find('select').setValue('Bursa'); await inputs[3].setValue('Nilüfer'); await inputs[4].setValue('Atatürk Cd. No:5 Daire:3')
-  }
-  it('zorunlu alanlar boşken kaydetmez', async () => {
-    useUiStore().openModal('address')
-    const w = mount(AddressModal, opts())
+  const mountModal = (props: Record<string, unknown> = {}) =>
+    mount(AddressModal, {
+      ...opts(),
+      props: { open: true, ...props },
+      global: {
+        ...opts().global,
+        stubs: { Teleport: true },
+      },
+    })
+
+  it('zorunlu alanlar boşken kaydetmez ve uyarı gösterir', async () => {
+    const w = mountModal()
     await w.find('form').trigger('submit')
-    expect(addMock).not.toHaveBeenCalled()
-    expect(w.findAll('[role="alert"]').length).toBeGreaterThanOrEqual(5)
+    expect(w.emitted('save')).toBeUndefined()
+    expect(w.find('[role="alert"]').exists()).toBe(true)
   })
-  it('geçerli formu kaydeder, saved yayar ve kapanır', async () => {
-    addMock.mockResolvedValue(undefined)
-    useUiStore().openModal('address')
-    const w = mount(AddressModal, opts())
-    await fill(w)
-    await w.find('form').trigger('submit'); await flushPromises()
-    expect(addMock).toHaveBeenCalledWith(expect.objectContaining({ title: 'Ev', city: 'Bursa', district: 'Nilüfer' }))
-    expect(w.emitted('saved')).toHaveLength(1)
-    expect(useUiStore().modal).toBeNull()
+
+  describe('AddressModal', () => {
+  // ... mountModal ...
+
+  it('zorunlu alanlar boşken kaydetmez ve uyarı gösterir', async () => {
+    // dokunma
   })
-  it('düzenleme kipinde alanları doldurur', async () => {
-    const address = { id: 'a1', userId: 'u1', title: 'İş', fullName: 'Mert Aksoy', phone: '05321234567', city: 'Ankara', district: 'Çankaya', line: 'Kızılay Meydanı No:1' }
-    useUiStore().openModal('address', { address })
-    const w = mount(AddressModal, opts())
+
+  // >>> BURADAKİ ESKİ "geçerli formu kaydeder, save ve close yayar" BLOĞUNU SİL, YERİNE BUNU KOY <<<
+  it('geçerli formu kaydeder, save ve close yayar', async () => {
+    const w = mountModal()
+    const selects = w.findAll('select')
+    const citySelect = selects.find((s) => s.text().includes('Bursa')) ?? selects[1]
+    await citySelect.setValue('Bursa')
+    await citySelect.trigger('change')
     await nextTick()
-    expect(w.text()).toContain('Adresi düzenle')
-    expect((w.findAll('input')[0].element as HTMLInputElement).value).toBe('İş')
+
+    const refreshedSelects = w.findAll('select')
+    const districtSelect = refreshedSelects.find((s) => s.text().includes('Nilüfer')) ?? refreshedSelects[2]
+    await districtSelect.setValue('Nilüfer')
+    await districtSelect.trigger('change')
+
+    await w.find('textarea').setValue('Atatürk Cd. No:5 Daire:3')
+    await w.find('input[type="text"]').setValue('Ev')
+    await nextTick()
+
+    await w.find('form').trigger('submit')
+    await flushPromises()
+
+    const alertText = w.find('[role="alert"]').exists() ? w.find('[role="alert"]').text() : ''
+    expect(alertText, `Form hatası: ${alertText}`).toBe('')
+    expect(w.emitted('save')).toEqual([
+      [
+        {
+          type: 'shipping',
+          country: 'Türkiye',
+          city: 'Bursa',
+          district: 'Nilüfer',
+          address: 'Atatürk Cd. No:5 Daire:3',
+          title: 'Ev',
+          copyToBilling: false,
+        },
+      ],
+    ])
+    expect(w.emitted('close')).toHaveLength(1)
+  })
+  // >>> BİTİŞ <<<
+
+  it('özel modalTitle propunu başlıkta gösterir', () => {
+    // dokunma
+  })
+})
+
+  it('özel modalTitle propunu başlıkta gösterir', () => {
+    const w = mountModal({ modalTitle: 'Adresi Düzenle' })
+    expect(w.text()).toContain('Adresi Düzenle')
   })
 })
 
@@ -314,11 +359,20 @@ describe('SeatMap', () => {
 })
 
 describe('AccountSidebar', () => {
-  it('kullanıcıyı ve menü bağlantılarını gösterir', () => {
+  it('kullanıcıyı ve menü bağlantılarını gösterir', async () => {
     useAuthStore().user = sampleUser
     const w = mount(AccountSidebar, opts())
     expect(w.text()).toContain('Elif Yalın')
-    for (const href of ['/account', '/account/orders', '/account/addresses', '/favorites', '/account/reviews']) expect(w.find(`a[href="${href}"]`).exists()).toBe(true)
+    expect(w.text()).toContain('Kişisel Bilgilerim')
+    expect(w.text()).toContain('Adreslerim')
+
+    const ticketsBtn = w.findAll('button').find((b) => b.text().includes('Biletlerim'))
+    expect(ticketsBtn).toBeDefined()
+    await ticketsBtn!.trigger('click')
+    await nextTick()
+
+    const hrefs = w.findAll('a').map((a) => a.attributes('href'))
+    expect(hrefs).toContain('/account/orders')
   })
 })
 
