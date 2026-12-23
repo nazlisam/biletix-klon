@@ -14,3 +14,7 @@ Araç: Claude
 | 9 | Kalan sayfalar | 28 sayfaya tamamlandı; build, generate ve tip kontrolü çalıştırıldı |
 | 10 | Tip kontrolü | Şablonda `readonly`/`required` otomatik içe aktarılan fonksiyonlara gidiyordu; `props.` eklendi |
 | 11 | Kayıt formu | Şifre tekrarı ve koşul onayı eksikti, eklendi |
+| 12 | Firebase `runtimeConfig` eşlemesi | `.env` değişkenleri `nuxt.config.ts` içinde `runtimeConfig.public.firebase` altına bağlandı; repoya pushlandı |
+| 13 | `BaseRadio` `label` desteği | Adres seçiminde boş radyo satırı sorunu `label` prop ve slot fallback'i eklenerek çözüldü |
+| 14 | Ödeme başarı metni | `pages/checkout/success.vue` başlığı bilet akışına uygun şekilde "Biletleriniz oluşturuldu 🎉" olarak güncellendi |
+| 15 | Prerender ve `generate` hatası | `/search` ve `/search/**` için `prerender: false` ve `nitro.prerender.crawlLinks: false` eklenerek `npm run generate` 500 hataları giderildi |
