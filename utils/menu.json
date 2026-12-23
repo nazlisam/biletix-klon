@@ -10,27 +10,27 @@
     "items": [
       {
         "name": "Pop",
-        "image": "/img/menu/3.svg",
+        "image": "/img/menu/pop.jpg",
         "to": "/search?q=Pop"
       },
       {
         "name": "Rock",
-        "image": "/img/menu/4.svg",
+        "image": "/img/menu/rock.jpg",
         "to": "/search?q=Rock"
       },
       {
         "name": "Caz",
-        "image": "/img/menu/5.svg",
+        "image": "/img/menu/jazz.jpg",
         "to": "/search?q=Caz"
       },
       {
         "name": "Klasik",
-        "image": "/img/menu/6.svg",
+        "image": "/img/menu/classical.jpg",
         "to": "/search?q=Klasik"
       },
       {
         "name": "Alternatif",
-        "image": "/img/menu/7.svg",
+        "image": "/img/menu/alternative.jpg",
         "to": "/search?q=Alternatif"
       }
     ]
@@ -41,22 +41,22 @@
     "items": [
       {
         "name": "Tiyatro",
-        "image": "/img/menu/8.svg",
+        "image": "/img/menu/theatre.jpg",
         "to": "/category/tiyatro"
       },
       {
         "name": "Stand-up",
-        "image": "/img/menu/9.svg",
+        "image": "/img/menu/standup.jpg",
         "to": "/category/stand-up"
       },
       {
-        "name": "Opera & Bale",
-        "image": "/img/menu/10.svg",
-        "to": "/search?q=Opera%20%26%20Bale"
+        "name": "Gösteri",
+        "image": "/img/menu/show.jpg",
+        "to": "/search?q=G%C3%B6steri"
       },
       {
         "name": "Dans",
-        "image": "/img/menu/11.svg",
+        "image": "/img/menu/dance.jpg",
         "to": "/category/dans"
       }
     ]
@@ -67,22 +67,22 @@
     "items": [
       {
         "name": "Futbol",
-        "image": "/img/menu/12.svg",
+        "image": "/img/menu/football.jpg",
         "to": "/search?q=Futbol"
       },
       {
         "name": "Basketbol",
-        "image": "/img/menu/13.svg",
+        "image": "/img/menu/basketball.jpg",
         "to": "/search?q=Basketbol"
       },
       {
         "name": "Voleybol",
-        "image": "/img/menu/14.svg",
+        "image": "/img/menu/volleyball.jpg",
         "to": "/search?q=Voleybol"
       },
       {
         "name": "Motor Sporları",
-        "image": "/img/menu/15.svg",
+        "image": "/img/menu/motorsports.jpg",
         "to": "/search?q=Motor%20Sporlar%C4%B1"
       }
     ]
@@ -93,38 +93,43 @@
     "items": [
       {
         "name": "Gösteri",
-        "image": "/img/menu/16.svg",
+        "image": "/img/menu/familyshow.jpg",
         "to": "/search?q=G%C3%B6steri"
       },
       {
         "name": "Sirk",
-        "image": "/img/menu/17.svg",
+        "image": "/img/menu/circus.jpg",
         "to": "/search?q=Sirk"
       },
       {
         "name": "Çocuk Tiyatrosu",
-        "image": "/img/menu/18.svg",
+        "image": "/img/menu/familytheatre.jpg",
         "to": "/search?q=%C3%87ocuk%20Tiyatrosu"
       },
       {
         "name": "Müzikli Gösteri",
-        "image": "/img/menu/19.svg",
+        "image": "/img/menu/musical.jpg",
         "to": "/search?q=M%C3%BCzikli%20G%C3%B6steri"
       },
       {
         "name": "Hayvanat Bahçesi",
-        "image": "/img/menu/20.svg",
+        "image": "/img/menu/zoo.jpg",
         "to": "/search?q=Hayvanat%20Bah%C3%A7esi"
       },
       {
         "name": "Tema Park",
-        "image": "/img/menu/21.svg",
+        "image": "/img/menu/themepark.jpg",
         "to": "/search?q=Tema%20Park"
       },
       {
         "name": "Eğlence Merkezi",
-        "image": "/img/menu/22.svg",
+        "image": "/img/menu/attractioncenter.jpg",
         "to": "/search?q=E%C4%9Flence%20Merkezi"
+      },
+      {
+        "name": "Aile & Çocuk",
+        "image": "/img/menu/family.jpg",
+        "to": "/category/aile-ve-cocuk"
       }
     ]
   },
@@ -134,32 +139,42 @@
     "items": [
       {
         "name": "Müze & Sergi",
-        "image": "/img/menu/23.svg",
+        "image": "/img/menu/museum.jpg",
         "to": "/category/sanat-ve-sergi"
       },
       {
         "name": "Kulüp",
-        "image": "/img/menu/24.svg",
+        "image": "/img/menu/kulup.jpg",
         "to": "/search?q=Kul%C3%BCp"
       },
       {
+        "name": "Tiyatrolar",
+        "image": "/img/menu/onstage.jpg",
+        "to": "/category/tiyatro"
+      },
+      {
+        "name": "Aile & Çocuk",
+        "image": "/img/menu/family.jpg",
+        "to": "/category/aile-ve-cocuk"
+      },
+      {
         "name": "Komedi",
-        "image": "/img/menu/25.svg",
+        "image": "/img/menu/comedy.jpg",
         "to": "/category/stand-up"
       },
       {
         "name": "Rap-Hiphop",
-        "image": "/img/menu/26.svg",
+        "image": "/img/menu/raphiphop.jpg",
         "to": "/search?q=Rap-Hiphop"
       },
       {
         "name": "Açıkhava",
-        "image": "/img/menu/27.svg",
+        "image": "/img/menu/acikhava.jpg",
         "to": "/search?q=A%C3%A7%C4%B1khava"
       },
       {
         "name": "Festival Zamanı",
-        "image": "/img/menu/28.svg",
+        "image": "/img/menu/festivalzamani.jpg",
         "to": "/category/festival"
       }
     ]
