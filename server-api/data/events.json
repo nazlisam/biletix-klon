@@ -282,7 +282,8 @@
       "Kenan Doğulu - Symphonity"
     ],
     "venueLabel": "Çeşitli Mekanlar",
-    "browseOrder": 6
+    "browseOrder": 6,
+    "newOrder": 1
   },
   {
     "id": "evt-006",
@@ -11078,5 +11079,213 @@
     ],
     "browseOrder": 14,
     "venueLabel": "Çeşitli Mekanlar"
+  },
+  {
+    "id": "evt-133",
+    "slug": "bebe-rexha",
+    "title": "Pozitif Vibrations: Bebe Rexha",
+    "categoryId": "cat-01",
+    "venueId": "ven-17",
+    "artistIds": [],
+    "city": "İstanbul",
+    "imageUrl": "/img/events/new-02.avif",
+    "gallery": [
+      "/img/events/new-02.avif"
+    ],
+    "description": "Pozitif Vibrations: Bebe Rexha — Bonus Parkorman, İstanbul. Örnek etkinlik açıklamasıdır.",
+    "minPrice": 3300,
+    "status": "on_sale",
+    "ageLimit": 12,
+    "rating": 4.8,
+    "reviewCount": 48,
+    "sessions": [
+      {
+        "id": "evt-133-s1",
+        "startsAt": "2027-08-14T17:00:00.000Z",
+        "ticketCategories": [
+          {
+            "id": "evt-133-s1-tc1",
+            "name": "Kategori 1",
+            "price": 6600,
+            "currency": "TRY",
+            "available": 120
+          },
+          {
+            "id": "evt-133-s1-tc2",
+            "name": "Kategori 2",
+            "price": 4950.0,
+            "currency": "TRY",
+            "available": 120
+          },
+          {
+            "id": "evt-133-s1-tc3",
+            "name": "Ayakta",
+            "price": 3300,
+            "currency": "TRY",
+            "available": 120
+          }
+        ]
+      }
+    ],
+    "tags": [
+      "Pozitif Vibrations: Bebe Rexha"
+    ],
+    "newOrder": 2
+  },
+  {
+    "id": "evt-134",
+    "slug": "yerli-yerinde-mert-demir",
+    "title": "Pozitif Yerli Yerinde: Mert Demir",
+    "categoryId": "cat-01",
+    "venueId": "ven-12",
+    "artistIds": [],
+    "city": "İstanbul",
+    "imageUrl": "/img/events/new-03.avif",
+    "gallery": [
+      "/img/events/new-03.avif"
+    ],
+    "description": "Pozitif Yerli Yerinde: Mert Demir — Volkswagen Arena, İstanbul. Örnek etkinlik açıklamasıdır.",
+    "minPrice": 2250,
+    "status": "on_sale",
+    "ageLimit": 12,
+    "rating": 4.8,
+    "reviewCount": 47,
+    "sessions": [
+      {
+        "id": "evt-134-s1",
+        "startsAt": "2027-03-27T17:00:00.000Z",
+        "ticketCategories": [
+          {
+            "id": "evt-134-s1-tc1",
+            "name": "Kategori 1",
+            "price": 4500,
+            "currency": "TRY",
+            "available": 120
+          },
+          {
+            "id": "evt-134-s1-tc2",
+            "name": "Kategori 2",
+            "price": 3375.0,
+            "currency": "TRY",
+            "available": 120
+          },
+          {
+            "id": "evt-134-s1-tc3",
+            "name": "Ayakta",
+            "price": 2250,
+            "currency": "TRY",
+            "available": 120
+          }
+        ]
+      }
+    ],
+    "tags": [
+      "Pozitif Yerli Yerinde: Mert Demir"
+    ],
+    "newOrder": 3
+  },
+  {
+    "id": "evt-135",
+    "slug": "the-stranglers",
+    "title": "The Stranglers",
+    "categoryId": "cat-01",
+    "venueId": "ven-09",
+    "artistIds": [],
+    "city": "İstanbul",
+    "imageUrl": "/img/events/new-04.avif",
+    "gallery": [
+      "/img/events/new-04.avif"
+    ],
+    "description": "The Stranglers — Zorlu PSM - Turkcell Sahnesi, İstanbul. Örnek etkinlik açıklamasıdır.",
+    "minPrice": 2700,
+    "status": "on_sale",
+    "ageLimit": 12,
+    "rating": 4.8,
+    "reviewCount": 46,
+    "sessions": [
+      {
+        "id": "evt-135-s1",
+        "startsAt": "2027-04-24T17:00:00.000Z",
+        "ticketCategories": [
+          {
+            "id": "evt-135-s1-tc1",
+            "name": "Kategori 1",
+            "price": 5400,
+            "currency": "TRY",
+            "available": 120
+          },
+          {
+            "id": "evt-135-s1-tc2",
+            "name": "Kategori 2",
+            "price": 4050.0,
+            "currency": "TRY",
+            "available": 120
+          },
+          {
+            "id": "evt-135-s1-tc3",
+            "name": "Ayakta",
+            "price": 2700,
+            "currency": "TRY",
+            "available": 120
+          }
+        ]
+      }
+    ],
+    "tags": [
+      "The Stranglers"
+    ],
+    "newOrder": 4
+  },
+  {
+    "id": "evt-136",
+    "slug": "denizli-basket-fenerbahce",
+    "title": "Yukatel Denizli Basket - Fenerbahçe Tarfin",
+    "categoryId": "cat-04",
+    "venueId": "ven-18",
+    "artistIds": [],
+    "city": "Denizli",
+    "imageUrl": "/img/events/new-05.avif",
+    "gallery": [
+      "/img/events/new-05.avif"
+    ],
+    "description": "Yukatel Denizli Basket - Fenerbahçe Tarfin — PAU Arena Spor Salonu, Denizli. Örnek etkinlik açıklamasıdır.",
+    "minPrice": 600,
+    "status": "on_sale",
+    "ageLimit": 12,
+    "rating": 4.8,
+    "reviewCount": 45,
+    "sessions": [
+      {
+        "id": "evt-136-s1",
+        "startsAt": "2026-12-26T10:00:00.000Z",
+        "ticketCategories": [
+          {
+            "id": "evt-136-s1-tc1",
+            "name": "Kategori 1",
+            "price": 1200,
+            "currency": "TRY",
+            "available": 120
+          },
+          {
+            "id": "evt-136-s1-tc2",
+            "name": "Kategori 2",
+            "price": 900.0,
+            "currency": "TRY",
+            "available": 120
+          },
+          {
+            "id": "evt-136-s1-tc3",
+            "name": "Tribün",
+            "price": 600,
+            "currency": "TRY",
+            "available": 120
+          }
+        ]
+      }
+    ],
+    "tags": [
+      "Yukatel Denizli Basket - Fenerbahçe Tarfin"
+    ],
+    "newOrder": 5
   }
 ]

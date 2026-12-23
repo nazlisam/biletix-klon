@@ -82,7 +82,7 @@
   {
     "id": "ven-09",
     "slug": "zorlu-psm-turkcell-sahnesi",
-    "name": "Zorlu PSM Turkcell Sahnesi",
+    "name": "Zorlu PSM - Turkcell Sahnesi",
     "city": "İstanbul",
     "address": "Zorlu PSM, İstanbul",
     "capacity": 2200,
@@ -158,5 +158,25 @@
     "capacity": 3000,
     "imageUrl": "/img/venues.svg",
     "description": "Ülker Spor ve Etkinlik Salonu, İstanbul (örnek veri)."
+  },
+  {
+    "id": "ven-17",
+    "slug": "mekan-17",
+    "name": "Bonus Parkorman",
+    "city": "İstanbul",
+    "address": "Bonus Parkorman, İstanbul",
+    "capacity": 3000,
+    "imageUrl": "/img/venues.svg",
+    "description": "Bonus Parkorman, İstanbul (örnek veri)."
+  },
+  {
+    "id": "ven-18",
+    "slug": "mekan-18",
+    "name": "PAU Arena Spor Salonu",
+    "city": "Denizli",
+    "address": "PAU Arena Spor Salonu, Denizli",
+    "capacity": 3000,
+    "imageUrl": "/img/venues.svg",
+    "description": "PAU Arena Spor Salonu, Denizli (örnek veri)."
   }
 ]

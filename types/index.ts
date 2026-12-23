@@ -93,6 +93,7 @@ export interface Event {
   venueLabel?: string
   hidePrice?: boolean
   browseOrder?: number
+  newOrder?: number
 }
 
 export interface EventListItem
@@ -260,7 +261,7 @@ export interface EventQuery {
   dateTo?: string
   minPrice?: number
   maxPrice?: number
-  sort?: 'date' | 'price_asc' | 'price_desc' | 'popular' | 'featured'
+  sort?: 'date' | 'price_asc' | 'price_desc' | 'popular' | 'featured' | 'new'
   page?: number
   limit?: number
 }

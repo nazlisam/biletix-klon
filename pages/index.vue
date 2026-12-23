@@ -17,7 +17,7 @@ useSeoMeta({
 
 const { data: banners } = await useFetch<ApiResponse<Banner[]>>(`${apiBase}/banners`)
 const popular = await useEventList({ sort: 'popular', limit: 10 })
-const fresh = await useEventList({ sort: 'popular', limit: 10, page: 2 })
+const fresh = await useEventList({ sort: 'new', limit: 10 })
 const tabs = [{ slug: 'muzik,klasik-muzik-ve-opera', label: 'Müzik' }, { slug: 'tiyatro,stand-up,dans', label: 'Sahne' }, { slug: 'spor', label: 'Spor' }, { slug: 'aile-ve-cocuk', label: 'Aile' }, { slug: 'festival,sanat-ve-sergi,eglence', label: 'Diğer' }]
 const browseTab = ref(tabs[0]!.slug)
 const soonTab = ref(tabs[0]!.slug)
@@ -40,7 +40,7 @@ const soon = await useEventList(computed(() => ({ category: soonTab.value, sort:
       <BrowseList :events="browse.data.value?.data ?? []" :tabs="tabs" :active="browseTab" @select="browseTab = $event" />
     </section>
 
-    <PopularCarousel title="Yeni Satışta" :events="fresh.data.value?.data ?? []" />
+    <PopularCarousel title="Biletix’te Yeni Satışta" :events="fresh.data.value?.data ?? []" />
 
     <section aria-labelledby="soon">
       <h2 id="soon" class="home__title">24 Saat İçinde Başlayacaklar</h2>

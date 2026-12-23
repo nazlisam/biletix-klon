@@ -16,7 +16,7 @@ export function toListItem(e: Event): EventListItem {
 
 export function parseQuery(q: Record<string, unknown>): EventQuery {
   const sortRaw = str(q.sort)
-  const sort = (['date', 'price_asc', 'price_desc', 'popular', 'featured'] as const).find((s) => s === sortRaw)
+  const sort = (['date', 'price_asc', 'price_desc', 'popular', 'featured', 'new'] as const).find((s) => s === sortRaw)
   return {
     q: str(q.q), category: str(q.category), city: str(q.city), venue: str(q.venue),
     dateFrom: str(q.dateFrom), dateTo: str(q.dateTo),
@@ -49,13 +49,15 @@ export function filterEvents(query: EventQuery): EventListItem[] {
     return true
   })
 
-  const items = filtered.map((e) => ({ e, item: toListItem(e) }))
+  let items = filtered.map((e) => ({ e, item: toListItem(e) }))
   switch (query.sort) {
     case 'price_asc': items.sort((a, b) => a.e.minPrice - b.e.minPrice); break
     case 'price_desc': items.sort((a, b) => b.e.minPrice - a.e.minPrice); break
     case 'popular': items.sort((a, b) => b.e.reviewCount - a.e.reviewCount); break
     // Ana sayfadaki sabit sıra; browseOrder olmayanlar popülerliğe göre sona eklenir
     case 'featured': items.sort((a, b) => (a.e.browseOrder ?? 999) - (b.e.browseOrder ?? 999) || b.e.reviewCount - a.e.reviewCount); break
+    // "Yeni Satışta": yalnızca newOrder verilmiş etkinlikler, o sırayla
+    case 'new': items = items.filter((x) => x.e.newOrder !== undefined).sort((a, b) => a.e.newOrder! - b.e.newOrder!); break
     default: items.sort((a, b) => a.item.nextSessionAt.localeCompare(b.item.nextSessionAt))
   }
   return items.map((x) => x.item)
