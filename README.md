@@ -6,24 +6,19 @@ Hedef site: biletix.com (etkinlik/bilet). Nuxt 3 · Vue 3 · TypeScript · Pinia
 ```bash
 npm install
 cp .env.example .env     # Firebase değerlerini doldur
-npm run data             # (isteğe bağlı) örnek veriyi yeniden üretir: 100 etkinlik, 10 kategori, 8 mekan
 npm run api              # Express API → http://localhost:3001/api
 npm run dev              # Nuxt → http://localhost:3000
 npm run test             # Vitest birim testleri
 npm run check:atomic     # Atomic Design katman denetimi
 ```
 
-## Durum
-- [x] Nuxt iskeleti, routeRules, 4 layout
-- [x] Express API (16 uç) + örnek JSON veri
-- [x] Merkezi tipler (`types/index.ts`)
-- [x] 18 atom bileşeni + Vitest birim testleri (`npm run test`)
-- [x] 17 molecule bileşeni (46 birim test, `npm run check:atomic` ile katman denetimi)
-- [x] 17 organism, 4 layout, `app.vue` (modal/çekmece/toast), ana sayfa ve kategori sayfası (83 birim test)
-- [ ] Kalan sayfalar: etkinlik detay, arama, mekan, kampanya, koltuk seçimi, sepet, ödeme, giriş/kayıt, hesap, statik, 404
-- [x] Pinia store'ları (5), composable'lar (15), middleware'ler (3), Firebase eklentisi, Firestore kuralları (bkz. `STATE-LAYER.md`)
-- [ ] Sayfalar, Firebase Auth/Firestore, modal ve çekmeceler
-- [ ] README'yi sayfa-render tablosu ve bilinen eksiklerle tamamla
+## Neden Biletix?
+Katalog, filtreleme, bilet seçimi, sepet ve çok adımlı ödeme içerdiği için en az 15 sayfalık bir e-ticaret akışına uygundur.
+
+## Klasör yapısı
+- components/ (atoms, molecules, organisms)
+- layouts/, pages/, stores/, composables/, middleware/, plugins/
+- types/, utils/, server-api/ (Express + JSON), tests/, scripts/
 
 API uçları için `API-ENDPOINTS.md`, ajan kuralları için `AGENTS.md`'ye bak.
 
@@ -41,5 +36,7 @@ Hata sayfası: `error.vue` (404 ve genel hata).
 `bash scripts/paketle.sh isim_soyisim_numara video.mp4 github-adresi`
 
 ## Bilinen eksikler
-- Firebase'li akışlar için `.env` doldurulmalı ve `firestore.rules` yüklenmeli.
-- Görseller tür bazlı çizimlerdir.
+- Firebase akışları için .env doldurulmalı ve firestore.rules yayınlanmalıdır.
+- Görseller temsilidir; hedef sitenin fotoğrafları kullanılmamıştır.
+- "24 Saat İçinde" bölümü, veriler kurgusal olduğu için en yakın tarihli etkinlikleri gösterir.
+- Ödeme ve stok simülasyondur.
