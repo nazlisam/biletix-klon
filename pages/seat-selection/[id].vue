@@ -122,7 +122,7 @@ async function add() {
   for (const [catId, groupSeats] of grouped.entries()) {
     const realCat = categories.find((rc) => rc.id === catId)
     const fallbackCat = DEFAULT_CATEGORIES.find((dc) => dc.id === catId)
-    const unitPrice = realCat?.price ?? fallbackCat?.price ?? groupSeats[0]?.price ?? 0
+    const unitPrice = realCat?.price ?? fallbackCat?.price ?? 0
 
     addToCart(
       {
