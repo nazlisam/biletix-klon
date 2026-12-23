@@ -28,8 +28,10 @@ const soon = await useEventList(computed(() => ({ category: soonTab.value, sort:
 
 <template>
   <div class="home">
-    <DiscoverBar />
-    <HeroCarousel :banners="banners?.data ?? []" />
+    <div class="home__top">
+      <div class="home__discover"><DiscoverBar /></div>
+      <HeroCarousel :banners="banners?.data ?? []" />
+    </div>
 
     <PopularCarousel title="Popüler Etkinlikler" :events="popular.data.value?.data ?? []" />
 
@@ -48,6 +50,8 @@ const soon = await useEventList(computed(() => ({ category: soonTab.value, sort:
 </template>
 
 <style scoped>
-.home { display: flex; flex-direction: column; gap: 32px; }
+.home { --side: clamp(16px, 3.3vw, 63px); display: flex; flex-direction: column; gap: 32px; width: 100vw; margin: -24px 0 0 calc(50% - 50vw); padding-inline: var(--side); }
+.home__top { margin-inline: calc(-1 * var(--side)); }
+.home__discover { padding: 6px 16px 12px; background: var(--color-primary); }
 .home__title { margin: 0 0 16px; font-size: 1.5rem; }
 </style>

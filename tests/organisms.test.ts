@@ -48,7 +48,7 @@ const fullEvent: Event = {
 describe('AppHeader', () => {
   it('çıkış yapılmışken giriş butonu modalı açar', async () => {
     const w = mount(AppHeader, opts())
-    await w.findAll('button').find((b) => b.text() === 'Giriş yap')!.trigger('click')
+    await w.findAll('button').find((b) => b.text() === 'Giriş Yap/Üye Ol')!.trigger('click')
     expect(useUiStore().modal).toBe('login')
   })
   it('sepet rozeti bilet sayısını gösterir, giriş yapınca kullanıcı adı çıkar', async () => {

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { reactive } from 'vue'
+import BaseIcon from '~/components/atoms/BaseIcon.vue'
 import BaseButton from '~/components/atoms/BaseButton.vue'
 import BaseSelect from '~/components/atoms/BaseSelect.vue'
 import { useCatalogStore } from '~/stores/catalog'
@@ -21,14 +22,27 @@ function discover() {
 
 <template>
   <div class="discover">
-    <BaseSelect v-model="form.city" aria-label="Şehir" :options="[{ value: '', label: 'Şehir' }, ...catalog.cities.map((c) => ({ value: c, label: c }))]" />
-    <BaseSelect v-model="form.days" aria-label="Tarih" :options="dates" />
-    <BaseSelect v-model="form.category" aria-label="Kategori" :options="[{ value: '', label: 'Tüm kategoriler' }, ...catalog.categories.map((c) => ({ value: c.slug, label: c.name }))]" />
+    <div class="discover__field">
+      <BaseIcon name="map-pin" />
+      <BaseSelect v-model="form.city" aria-label="Şehir" :options="[{ value: '', label: 'Şehir' }, ...catalog.cities.map((c) => ({ value: c, label: c }))]" />
+    </div>
+    <div class="discover__field">
+      <BaseIcon name="calendar" />
+      <BaseSelect v-model="form.days" aria-label="Tarih" :options="dates" />
+    </div>
+    <div class="discover__field">
+      <BaseIcon name="menu" />
+      <BaseSelect v-model="form.category" aria-label="Kategori" :options="[{ value: '', label: 'Tüm kategoriler' }, ...catalog.categories.map((c) => ({ value: c.slug, label: c.name }))]" />
+    </div>
     <BaseButton @click="discover">Keşfet</BaseButton>
   </div>
 </template>
 
 <style scoped>
-.discover { display: grid; grid-template-columns: repeat(3, 1fr) auto; gap: 8px; max-width: 820px; width: 100%; margin: 0 auto; padding: 6px; background: #fff; border: 2px solid var(--color-primary); border-radius: var(--radius); }
+.discover { display: grid; grid-template-columns: repeat(3, 1fr) auto; gap: 8px; max-width: 1065px; width: 100%; margin: 0 auto; padding: 6px; background: #fff; border: 0; border-radius: var(--radius); }
 @media (max-width: 700px) { .discover { grid-template-columns: 1fr; } }
+.discover__field { display: flex; align-items: center; gap: 4px; padding-left: 14px; color: var(--color-primary); border-right: 1px solid var(--color-border); }
+.discover__field :deep(*:has(select)), .discover__field :deep(select) { flex: 1; min-width: 0; }
+.discover__field :deep(select) { border: 0; color: var(--color-text); }
+@media (max-width: 700px) { .discover__field { border-right: 0; border-bottom: 1px solid var(--color-border); } }
 </style>

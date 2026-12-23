@@ -36,72 +36,71 @@ const onSelect = (s: SearchSuggestion) => navigateTo(s.linkTo)
 
 <template>
   <header class="header">
-    <div class="header__strip"><div class="container header__striprow"><span>Dil: TR · Bölge: Türkiye</span><NuxtLink to="/faq">Yardım</NuxtLink></div></div>
-    <div class="container header__top">
+    <div class="header__top">
       <BaseButton class="header__menu" variant="ghost" aria-label="Menüyü aç" @click="ui.openDrawer('mobile-menu')">
         <BaseIcon name="menu" />
       </BaseButton>
-      <component :is="link" to="/" class="header__logo" aria-label="Ana sayfa"><BaseLogo /></component>
-
+      <component :is="link" to="/" class="header__logo" aria-label="Ana sayfa"><BaseLogo light /></component>
+      <MegaMenu />
       <div class="header__search">
         <SearchBar v-model="query" :suggestions="suggestions" @submit="onSearch" @select="onSelect" />
       </div>
 
       <nav class="header__actions" aria-label="Hesap ve sepet">
-        <component :is="link" to="/favorites" class="header__icon" aria-label="Favorilerim"><BaseIcon name="heart" /></component>
-        <BaseButton class="header__cart" variant="ghost" :aria-label="cartLabel" @click="ui.openDrawer('mini-cart')">
-          <BaseIcon name="cart" />
-          <BaseBadge v-if="cart.totalQuantity > 0" variant="danger" class="header__count">{{ cart.totalQuantity }}</BaseBadge>
-        </BaseButton>
-        <template v-if="auth.user">
-          <component :is="link" to="/account" class="header__user">
-            <BaseAvatar :name="auth.user.displayName" :size="30" />
-            <span class="header__name">{{ auth.user.displayName }}</span>
-          </component>
-          <BaseButton variant="ghost" size="sm" @click="logout">Çıkış</BaseButton>
-        </template>
-        <template v-else>
-          <BaseButton variant="outline" size="sm" @click="ui.openModal('login')">Giriş yap</BaseButton>
-          <BaseButton to="/register" size="sm" class="header__register">Üye ol</BaseButton>
-        </template>
+        <div class="account">
+          <BaseAvatar v-if="auth.user" :name="auth.user.displayName" :size="30" />
+          <BaseIcon v-else name="user" :size="28" />
+          <div class="account__text">
+            <component :is="link" to="/account" class="account__title">Hesabım <BaseIcon name="chevron-down" :size="16" /></component>
+            <span v-if="auth.user" class="account__sub">{{ auth.user.displayName }}</span>
+            <button v-else type="button" class="account__sub" @click="ui.openModal('login')">Giriş Yap/Üye Ol</button>
+          </div>
+          <div class="account__menu">
+            <component :is="link" to="/account">Profilim</component>
+            <component :is="link" to="/account/orders">Siparişlerim</component>
+            <component :is="link" to="/favorites">Favorilerim</component>
+            <button v-if="auth.user" type="button" @click="logout">Çıkış yap</button>
+            <component :is="link" v-else to="/register">Üye ol</component>
+          </div>
+        </div>
+        <button type="button" class="basket" :aria-label="cartLabel" @click="ui.openDrawer('mini-cart')">
+          <span class="basket__icon">
+            <BaseIcon name="cart" :size="28" />
+            <BaseBadge variant="danger" class="basket__count">{{ cart.totalQuantity }}</BaseBadge>
+          </span>
+          <span class="basket__label">Sepetim</span>
+        </button>
       </nav>
     </div>
-
-    <MegaMenu />
   </header>
 </template>
 
 <style scoped>
-.header { position: sticky; top: 0; z-index: 100; background: var(--color-bg); border-bottom: 1px solid var(--color-border); }
-.header__top { display: flex; align-items: center; gap: 16px; padding-block: 10px; }
-.header__logo { flex: none; }
-.header__search { flex: 1; max-width: 560px; }
-.header__actions { display: flex; align-items: center; gap: 6px; margin-left: auto; }
-.header__icon { display: inline-flex; padding: 8px; border-radius: var(--radius); }
-.header__icon:hover { background: var(--color-surface); }
-.header__cart { position: relative; }
-.header__count { position: absolute; top: -2px; right: -2px; }
-.header__user { display: inline-flex; align-items: center; gap: 8px; padding: 4px 8px; border-radius: var(--radius); }
-.header__user:hover { background: var(--color-surface); }
-.header__name { font-size: 0.875rem; font-weight: 600; max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.header__menu { display: none; }
-.header__cats { border-top: 1px solid var(--color-border); background: var(--color-surface); }
-.header__catlist { display: flex; gap: 20px; margin: 0; padding-block: 8px; list-style: none; overflow-x: auto; white-space: nowrap; }
-.header__cat { font-size: 0.875rem; font-weight: 600; }
-.header__cat:hover, .header__cat.router-link-active { color: var(--color-primary); }
-@media (max-width: 860px) {
+.header { position: sticky; top: 0; z-index: 100; background: var(--color-primary); color: #fff; }
+.header__top { display: flex; align-items: center; gap: clamp(12px, 3vw, 56px); min-height: 100px; padding: 8px clamp(16px, 3.3vw, 63px); }
+.header__logo, .header__actions { flex: none; }
+.header__search { flex: 1; max-width: 370px; margin-left: auto; color: var(--color-text); }
+.header__actions { display: flex; align-items: center; gap: 24px; }
+.header__menu { display: none; color: #fff; background: transparent; border-color: transparent; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.account { position: relative; display: flex; align-items: center; gap: 10px; }
+.account__text { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.4; }
+.account__title { display: inline-flex; align-items: center; gap: 6px; }
+.account__menu { display: none; position: absolute; top: 100%; right: 0; min-width: 180px; padding: 8px 0; background: #fff; color: var(--color-text); border-radius: var(--radius); box-shadow: var(--shadow); }
+.account__menu > * { display: block; width: 100%; padding: 8px 16px; text-align: left; }
+.account__menu > *:hover { background: var(--color-surface); }
+.account:hover .account__menu, .account:focus-within .account__menu { display: block; }
+.basket { display: flex; align-items: center; gap: 12px; }
+.basket__icon { position: relative; display: inline-flex; }
+.basket__count { position: absolute; top: -10px; right: -10px; }
+@media (max-width: 1200px) {
   .header__menu { display: inline-flex; }
-  .header__cats, .header__name, .header__register { display: none; }
-  .header__top { flex-wrap: wrap; }
-  .header__search { order: 5; flex-basis: 100%; max-width: none; }
 }
-.header { border-bottom: 0; background: var(--color-primary); color: #fff; }
-.header__strip { background: #1f262d; font-size: 0.75rem; }
-.header__striprow { display: flex; justify-content: space-between; padding-block: 6px; }
-.header__top :deep(a), .header__top > :deep(button), .header__actions :deep(button) { color: #fff; border-color: transparent; background: transparent; }
-.header__search { color: var(--color-text); }
-.header__top .header__logo { background: #fff; border-radius: var(--radius); padding: 2px 8px; }
-.header__logo, .header__logo :deep(*) { color: var(--color-primary); }
-.header__cats { border: 0; background: transparent; }
-.header__cat:hover, .header__cat.router-link-active { color: #fff; text-decoration: underline; text-underline-offset: 6px; }
+@media (max-width: 700px) {
+  .header__top { flex-wrap: wrap; gap: 8px; min-height: 0; }
+  .header__search { order: 5; flex-basis: 100%; max-width: none; }
+  .header__actions { margin-left: auto; gap: 16px; }
+  .account__text, .basket__label { display: none; }
+}
+.header__search :deep(button[type='submit']) { display: none; }
 </style>

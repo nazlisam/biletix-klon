@@ -49,7 +49,12 @@ onBeforeUnmount(() => { if (timer) clearInterval(timer) })
         :aria-hidden="i !== index"
         :tabindex="i === index ? 0 : -1"
       >
-        <BaseImage :src="b.imageUrl" :alt="b.title" ratio="1400 / 450" :lazy="i > 0" />
+        <BaseImage :src="b.imageUrl" :alt="b.title" ratio="1900 / 535" :lazy="i > 0" />
+        <span class="hero__info">
+          <span class="hero__title">{{ b.title }}</span>
+          <span>Çeşitli Mekanlar</span>
+          <span class="hero__cta">Hemen Satın Al</span>
+        </span>
       </component>
     </div>
 
@@ -88,4 +93,11 @@ onBeforeUnmount(() => { if (timer) clearInterval(timer) })
 .hero__dot--on { background: var(--color-primary); }
 .hero__dot:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 @media (prefers-reduced-motion: reduce) { .hero__track { transition: none; } }
+.hero { border-radius: 0; }
+.hero__slide { position: relative; }
+.hero__info { position: absolute; left: clamp(64px, 3.3vw, 63px); bottom: 9%; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; color: #fff; text-shadow: 0 1px 6px rgb(0 0 0 / 0.7); }
+.hero__title { font-size: 1.6rem; }
+.hero__cta { padding: 12px 30px; border-radius: var(--radius-sm); background: var(--color-primary); font-weight: 700; text-shadow: none; }
+.hero__nav { background: rgb(0 0 0 / 0.35); color: #fff; }
+@media (max-width: 700px) { .hero__slide :deep(.img) { aspect-ratio: 4 / 3 !important; } .hero__info { gap: 6px; bottom: 28px; } .hero__title { font-size: 1.1rem; } .hero__cta { padding: 8px 16px; } }
 </style>
