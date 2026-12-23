@@ -1,6 +1,6 @@
 <script setup lang="ts">
 defineOptions({ inheritAttrs: false })
-defineProps<{ value: string | number; disabled?: boolean }>()
+defineProps<{ value: string | number; label?: string; disabled?: boolean }>()
 const model = defineModel<string | number>()
 </script>
 
@@ -8,7 +8,7 @@ const model = defineModel<string | number>()
   <label class="radio" :class="{ 'radio--disabled': disabled }">
     <input v-model="model" v-bind="$attrs" type="radio" class="radio__input" :value="value" :disabled="disabled">
     <span class="radio__dot" aria-hidden="true" />
-    <span><slot /></span>
+    <span><slot>{{ label }}</slot></span>
   </label>
 </template>
 
