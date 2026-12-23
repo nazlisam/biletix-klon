@@ -100,7 +100,7 @@ const onSelect = (s: SearchSuggestion) => navigateTo(s.linkTo)
 .header__striprow { display: flex; justify-content: space-between; padding-block: 6px; }
 .header__top :deep(a), .header__top > :deep(button), .header__actions :deep(button) { color: #fff; border-color: transparent; background: transparent; }
 .header__search { color: var(--color-text); }
-.header__top .header__logo { background: #fff; border-radius: var(--radius); padding: 2px 8px; }.header__logo { background: #fff; border-radius: var(--radius); padding: 2px 8px; }
+.header__top .header__logo { background: #fff; border-radius: var(--radius); padding: 2px 8px; }
 .header__logo, .header__logo :deep(*) { color: var(--color-primary); }
 .header__cats { border: 0; background: transparent; }
 .header__cat:hover, .header__cat.router-link-active { color: #fff; text-decoration: underline; text-underline-offset: 6px; }
