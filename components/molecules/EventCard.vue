@@ -8,8 +8,11 @@ import EventMeta from '~/components/molecules/EventMeta.vue'
 import FavoriteButton from '~/components/molecules/FavoriteButton.vue'
 import type { EventListItem, EventStatus } from '~/types'
 
-const props = defineProps<{ event: EventListItem; isFavorite?: boolean; venueName?: string }>()
+const props = defineProps<{ event: EventListItem; isFavorite?: boolean; venueName?: string; listing?: boolean }>()
 const emit = defineEmits<{ 'toggle-favorite': [eventId: string]; 'quick-view': [eventId: string] }>()
+
+const short = (iso?: string) => (iso ? new Date(iso).toLocaleDateString('tr-TR', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Europe/Istanbul' }) : '')
+const dates = computed(() => [...new Set([short(props.event.nextSessionAt), short(props.event.lastSessionAt)])].filter(Boolean).join(' - '))
 
 const link = resolveComponent('NuxtLink')
 const STATUS: Record<Exclude<EventStatus, 'on_sale'>, { label: string; variant: 'danger' | 'info' | 'warning' }> = {
@@ -21,7 +24,7 @@ const status = computed(() => (props.event.status === 'on_sale' ? null : STATUS[
 </script>
 
 <template>
-  <article class="card">
+  <article class="card" :class="{ 'card--listing': listing }">
     <div class="card__media">
       <BaseImage :src="event.imageUrl" :alt="event.title" ratio="16 / 10" />
       <BaseBadge v-if="status" :variant="status.variant" class="card__status">{{ status.label }}</BaseBadge>
@@ -31,8 +34,12 @@ const status = computed(() => (props.event.status === 'on_sale' ? null : STATUS[
       <h3 class="card__title">
         <component :is="link" :to="`/event/${event.id}`" class="card__link">{{ event.title }}</component>
       </h3>
-      <EventMeta :date="event.nextSessionAt" :venue="venueName" :city="event.city" />
-      <p v-if="event.status === 'on_sale'" class="card__price">
+      <template v-if="listing">
+        <p class="card__venue">{{ venueName ?? event.venueName }}</p>
+        <p class="card__dates">{{ dates }}</p>
+      </template>
+      <EventMeta v-else :date="event.nextSessionAt" :venue="venueName" :city="event.city" />
+      <p v-if="!listing && event.status === 'on_sale'" class="card__price">
         <span class="card__from">Başlangıç</span> <BasePrice :amount="event.minPrice" />
       </p>
       <BaseButton variant="outline" size="sm" class="card__quick" @click="emit('quick-view', event.id)">Hızlı bak</BaseButton>
@@ -59,4 +66,12 @@ const status = computed(() => (props.event.status === 'on_sale' ? null : STATUS[
 .card__title { font-size: 0.95rem; }
 .card__body { padding-inline: 4px; }
 .card__price { color: var(--color-primary); }
+.card.card--listing { padding: 0; border: 1px solid var(--color-border); }
+.card--listing .card__media { border-radius: 0; }
+.card--listing .card__body { padding: 10px; gap: 2px; }
+.card--listing .card__title { font-size: 0.8125rem; min-height: 2.6em; margin-bottom: 8px; }
+.card__venue { margin: 0; font-size: 0.75rem; font-weight: 600; }
+.card__dates { margin: 0; font-size: 0.7rem; color: var(--color-muted); }
+.card--listing .card__quick { position: absolute; right: 8px; bottom: 8px; opacity: 0; }
+.card--listing:hover .card__quick, .card--listing .card__quick:focus-visible { opacity: 1; }
 </style>
