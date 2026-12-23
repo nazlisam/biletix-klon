@@ -5,7 +5,7 @@ withDefaults(defineProps<{ variant?: 'full' | 'mark'; light?: boolean; size?: nu
 
 <template>
   <span class="logo" :class="{ 'logo--light': light }" role="img" aria-label="Biletix Klon">
-    <img src="/img/logo.svg" alt="" :style="{ height: `${Math.round(size * 1.8)}px` }">
+    <img :src="'/img/logo.svg'" alt="" :style="{ height: `${Math.round(size * 1.8)}px` }">
   </span>
 </template>
 
