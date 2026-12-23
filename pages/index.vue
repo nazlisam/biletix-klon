@@ -22,7 +22,7 @@ const tabs = [{ slug: 'muzik,klasik-muzik-ve-opera', label: 'Müzik' }, { slug: 
 const browseTab = ref(tabs[0]!.slug)
 const soonTab = ref(tabs[0]!.slug)
 const today = new Date().toISOString().slice(0, 10)
-const browse = await useEventList(computed(() => ({ category: browseTab.value, sort: 'popular', limit: 30 })))
+const browse = await useEventList(computed(() => ({ category: browseTab.value, sort: 'featured', limit: 30 })))
 const soon = await useEventList(computed(() => ({ category: soonTab.value, sort: 'date', dateFrom: today, limit: 24 })))
 </script>
 

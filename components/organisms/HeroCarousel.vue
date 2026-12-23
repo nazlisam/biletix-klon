@@ -100,4 +100,8 @@ onBeforeUnmount(() => { if (timer) clearInterval(timer) })
 .hero__cta { padding: 12px 30px; border-radius: var(--radius-sm); background: var(--color-primary); font-weight: 700; text-shadow: none; }
 .hero__nav { background: rgb(0 0 0 / 0.35); color: #fff; }
 @media (max-width: 700px) { .hero__slide :deep(.img) { aspect-ratio: 4 / 3 !important; } .hero__info { gap: 6px; bottom: 28px; } .hero__title { font-size: 1.1rem; } .hero__cta { padding: 8px 16px; } }
+.hero__info { right: 0; left: 0; bottom: 0; padding: 70px clamp(64px, 3.3vw, 63px) 28px; gap: 8px; background: linear-gradient(transparent, rgb(0 0 0 / 0.6)); }
+.hero__info > span:not(.hero__cta) { font-size: 0.9rem; }
+.hero__info > .hero__title { font-size: 1.15rem; }
+.hero__cta { padding: 9px 24px; }
 </style>

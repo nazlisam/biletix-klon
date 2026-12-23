@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import BaseImage from '~/components/atoms/BaseImage.vue'
-import BasePrice from '~/components/atoms/BasePrice.vue'
-import EventMeta from '~/components/molecules/EventMeta.vue'
+import EventCard from '~/components/molecules/EventCard.vue'
 import type { EventListItem } from '~/types'
 
 const props = withDefaults(defineProps<{ events: EventListItem[]; tabs: { slug: string; label: string }[]; active: string; perPage?: number }>(), { perPage: 15 })
@@ -21,10 +19,7 @@ watch(() => props.active, () => { page.value = 0 })
     </div>
     <ul class="list">
       <li v-for="e in visible" :key="e.id">
-        <NuxtLink :to="`/event/${e.id}`" class="item">
-          <BaseImage :src="e.imageUrl" :alt="e.title" ratio="16 / 10" />
-          <span><strong>{{ e.title }}</strong><EventMeta :date="e.nextSessionAt" :city="e.city" /><BasePrice :amount="e.minPrice" /></span>
-        </NuxtLink>
+        <EventCard popular row :event="e" />
       </li>
     </ul>
     <div class="pager">
@@ -39,8 +34,7 @@ watch(() => props.active, () => { page.value = 0 })
 .tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 24px; padding: 10px; border-radius: 999px; box-shadow: var(--shadow); }
 .tab { border: 0; background: transparent; padding: 6px 18px; border-radius: 999px; font: inherit; color: var(--color-muted); cursor: pointer; }
 .tab[aria-pressed='true'] { background: var(--color-primary); color: #fff; }
-.list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding: 0; list-style: none; }
-.item { display: grid; grid-template-columns: 110px 1fr; gap: 12px; font-size: 0.85rem; }
+.list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 36px; padding: 16px 0; list-style: none; }
 .pager { display: flex; justify-content: center; align-items: center; gap: 12px; }
 .pager button { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--color-primary); background: #fff; color: var(--color-primary); font-size: 1.25rem; line-height: 1; cursor: pointer; }
 .pager button:disabled { opacity: 0.35; cursor: default; }

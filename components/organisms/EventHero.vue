@@ -20,7 +20,7 @@ const statusBadge = computed(() => ({ sold_out: ['danger', 'Tükendi'], coming_s
 
 <template>
   <section class="hero">
-    <div class="hero__media"><BaseImage :src="event.imageUrl" :alt="event.title" ratio="3 / 4" :lazy="false" /></div>
+    <div class="hero__media"><BaseImage :src="event.imageUrl" :alt="event.title" ratio="16 / 10" :lazy="false" /></div>
     <div class="hero__info">
       <div class="hero__top">
         <BaseBadge v-if="statusBadge" :variant="statusBadge[0]">{{ statusBadge[1] }}</BaseBadge>

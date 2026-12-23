@@ -32,7 +32,7 @@ watch(() => props.events, () => nextTick(update))
       </div>
     </header>
     <div ref="track" class="pop__track" @scroll.passive="update">
-      <EventCard v-for="e in events" :key="e.id" class="pop__card" :event="e" :is-favorite="isFavorite(e.id)" @toggle-favorite="toggleFavorite" />
+      <EventCard popular v-for="e in events" :key="e.id" class="pop__card" :event="e" :is-favorite="isFavorite(e.id)" @toggle-favorite="toggleFavorite" />
     </div>
   </section>
 </template>

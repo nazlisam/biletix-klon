@@ -1,37 +1,44 @@
 [
   {
     "id": "ban-01",
-    "title": "Yeni Yıl Konserleri",
-    "imageUrl": "/img/banners.svg",
-    "linkTo": "/campaigns/yilbasi-konserleri",
+    "title": "The Nutcracker - Fındıkkıran - The Imperial R.B.C.",
+    "imageUrl": "/img/events/01.avif",
+    "linkTo": "/event/evt-081",
     "order": 1
   },
   {
     "id": "ban-02",
-    "title": "Sahnede Yeni Sezon",
-    "imageUrl": "/img/banners.svg",
-    "linkTo": "/campaigns/ogrenciye-ozel-biletler",
+    "title": "Mobile Legends: Bang Bang M8 World Championship 2027",
+    "imageUrl": "/img/events/02.avif",
+    "linkTo": "/event/evt-031",
     "order": 2
   },
   {
     "id": "ban-03",
-    "title": "Büyük Derbi Heyecanı",
-    "imageUrl": "/img/banners.svg",
-    "linkTo": "/campaigns/hafta-sonu-tiyatro-firsati",
+    "title": "Baturay Özdemir - MASKARA",
+    "imageUrl": "/img/events/03.avif",
+    "linkTo": "/event/evt-021",
     "order": 3
   },
   {
     "id": "ban-04",
-    "title": "Festival Zamanı",
-    "imageUrl": "/img/banners.svg",
-    "linkTo": "/campaigns/aile-gunleri",
+    "title": "SLASH Featuring Myles Kennedy And The Conspirators",
+    "imageUrl": "/img/events/04.avif",
+    "linkTo": "/event/evt-001",
     "order": 4
   },
   {
     "id": "ban-05",
-    "title": "Aileyle Eğlence",
-    "imageUrl": "/img/banners.svg",
-    "linkTo": "/event/evt-029",
+    "title": "Oradan Bakınca Mutluyuz",
+    "imageUrl": "/img/events/05.avif",
+    "linkTo": "/event/evt-011",
     "order": 5
+  },
+  {
+    "id": "ban-06",
+    "title": "DARA - ICONACLASSIC TOUR 2027",
+    "imageUrl": "/img/events/06.avif",
+    "linkTo": "/event/evt-002",
+    "order": 6
   }
 ]

@@ -90,6 +90,9 @@ export interface Event {
   reviewCount: number
   sessions: EventSession[]
   tags: string[]
+  venueLabel?: string
+  hidePrice?: boolean
+  browseOrder?: number
 }
 
 export interface EventListItem
@@ -100,6 +103,8 @@ export interface EventListItem
   nextSessionAt: string
   lastSessionAt?: string
   venueName?: string
+  venueLabel?: string
+  hidePrice?: boolean
 }
 
 export interface FacetOption {
@@ -255,7 +260,7 @@ export interface EventQuery {
   dateTo?: string
   minPrice?: number
   maxPrice?: number
-  sort?: 'date' | 'price_asc' | 'price_desc' | 'popular'
+  sort?: 'date' | 'price_asc' | 'price_desc' | 'popular' | 'featured'
   page?: number
   limit?: number
 }
@@ -265,4 +270,4 @@ export type IconName =
   | 'search' | 'cart' | 'heart' | 'heart-filled' | 'user' | 'menu' | 'close'
   | 'chevron-down' | 'chevron-left' | 'chevron-right' | 'star' | 'calendar'
   | 'map-pin' | 'check' | 'alert' | 'info' | 'ticket' | 'trash' | 'plus'
-  | 'minus' | 'filter' | 'music' | 'mic' | 'trophy'
+  | 'minus' | 'filter' | 'music' | 'mic' | 'trophy' | 'tag'

@@ -78,5 +78,85 @@
     "capacity": 1500,
     "imageUrl": "/img/venues.svg",
     "description": "Çınar Kongre ve Gösteri, Ankara şehrinin önemli sahnelerinden biridir (örnek veri)."
+  },
+  {
+    "id": "ven-09",
+    "slug": "zorlu-psm-turkcell-sahnesi",
+    "name": "Zorlu PSM Turkcell Sahnesi",
+    "city": "İstanbul",
+    "address": "Zorlu PSM, İstanbul",
+    "capacity": 2200,
+    "imageUrl": "/img/venues.svg",
+    "description": "Zorlu PSM Turkcell Sahnesi, İstanbul (örnek veri)."
+  },
+  {
+    "id": "ven-10",
+    "slug": "bostanci-gosteri-merkezi",
+    "name": "Bostancı Gösteri Merkezi",
+    "city": "İstanbul",
+    "address": "Bostancı Gösteri Merkezi, İstanbul",
+    "capacity": 2500,
+    "imageUrl": "/img/venues.svg",
+    "description": "Bostancı Gösteri Merkezi, İstanbul (örnek veri)."
+  },
+  {
+    "id": "ven-11",
+    "slug": "congresium-ankara",
+    "name": "Congresium Ankara",
+    "city": "Ankara",
+    "address": "Congresium Ankara, Ankara",
+    "capacity": 2500,
+    "imageUrl": "/img/venues.svg",
+    "description": "Congresium Ankara, Ankara (örnek veri)."
+  },
+  {
+    "id": "ven-12",
+    "slug": "mekan-12",
+    "name": "Volkswagen Arena",
+    "city": "İstanbul",
+    "address": "Volkswagen Arena, İstanbul",
+    "capacity": 3000,
+    "imageUrl": "/img/venues.svg",
+    "description": "Volkswagen Arena, İstanbul (örnek veri)."
+  },
+  {
+    "id": "ven-13",
+    "slug": "mekan-13",
+    "name": "KüçükÇiftlik Park",
+    "city": "İstanbul",
+    "address": "KüçükÇiftlik Park, İstanbul",
+    "capacity": 3000,
+    "imageUrl": "/img/venues.svg",
+    "description": "KüçükÇiftlik Park, İstanbul (örnek veri)."
+  },
+  {
+    "id": "ven-14",
+    "slug": "mekan-14",
+    "name": "Zorlu PSM %100 Studio",
+    "city": "İstanbul",
+    "address": "Zorlu PSM %100 Studio, İstanbul",
+    "capacity": 3000,
+    "imageUrl": "/img/venues.svg",
+    "description": "Zorlu PSM %100 Studio, İstanbul (örnek veri)."
+  },
+  {
+    "id": "ven-15",
+    "slug": "mekan-15",
+    "name": "Ataköy Marina Arena",
+    "city": "İstanbul",
+    "address": "Ataköy Marina Arena, İstanbul",
+    "capacity": 3000,
+    "imageUrl": "/img/venues.svg",
+    "description": "Ataköy Marina Arena, İstanbul (örnek veri)."
+  },
+  {
+    "id": "ven-16",
+    "slug": "mekan-16",
+    "name": "Ülker Spor ve Etkinlik Salonu",
+    "city": "İstanbul",
+    "address": "Ülker Spor ve Etkinlik Salonu, İstanbul",
+    "capacity": 3000,
+    "imageUrl": "/img/venues.svg",
+    "description": "Ülker Spor ve Etkinlik Salonu, İstanbul (örnek veri)."
   }
 ]

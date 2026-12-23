@@ -8,6 +8,7 @@ export function toListItem(e: Event): EventListItem {
     id: e.id, slug: e.slug, title: e.title, imageUrl: e.imageUrl, city: e.city,
     minPrice: e.minPrice, status: e.status, categoryId: e.categoryId, venueId: e.venueId,
     nextSessionAt: next,
+    venueLabel: e.venueLabel, hidePrice: e.hidePrice,
     lastSessionAt: e.sessions.map((s) => s.startsAt).sort().at(-1) ?? '',
     venueName: loadJson<{ id: string; name: string }[]>('venues').find((v) => v.id === e.venueId)?.name
   }
@@ -15,7 +16,7 @@ export function toListItem(e: Event): EventListItem {
 
 export function parseQuery(q: Record<string, unknown>): EventQuery {
   const sortRaw = str(q.sort)
-  const sort = (['date', 'price_asc', 'price_desc', 'popular'] as const).find((s) => s === sortRaw)
+  const sort = (['date', 'price_asc', 'price_desc', 'popular', 'featured'] as const).find((s) => s === sortRaw)
   return {
     q: str(q.q), category: str(q.category), city: str(q.city), venue: str(q.venue),
     dateFrom: str(q.dateFrom), dateTo: str(q.dateTo),
@@ -53,6 +54,8 @@ export function filterEvents(query: EventQuery): EventListItem[] {
     case 'price_asc': items.sort((a, b) => a.e.minPrice - b.e.minPrice); break
     case 'price_desc': items.sort((a, b) => b.e.minPrice - a.e.minPrice); break
     case 'popular': items.sort((a, b) => b.e.reviewCount - a.e.reviewCount); break
+    // Ana sayfadaki sabit sıra; browseOrder olmayanlar popülerliğe göre sona eklenir
+    case 'featured': items.sort((a, b) => (a.e.browseOrder ?? 999) - (b.e.browseOrder ?? 999) || b.e.reviewCount - a.e.reviewCount); break
     default: items.sort((a, b) => a.item.nextSessionAt.localeCompare(b.item.nextSessionAt))
   }
   return items.map((x) => x.item)
