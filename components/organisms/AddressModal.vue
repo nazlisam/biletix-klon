@@ -1,113 +1,342 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
-import BaseButton from '~/components/atoms/BaseButton.vue'
-import BaseIcon from '~/components/atoms/BaseIcon.vue'
-import BaseInput from '~/components/atoms/BaseInput.vue'
-import BaseOverlay from '~/components/atoms/BaseOverlay.vue'
-import BaseSelect from '~/components/atoms/BaseSelect.vue'
-import FormField from '~/components/molecules/FormField.vue'
-import { useAddresses } from '~/composables/useAddresses'
-import { useFormValidation } from '~/composables/useFormValidation'
-import { useUiStore } from '~/stores/ui'
-import { TR_CITIES } from '~/utils/cities'
-import { minLength, phoneTR, required } from '~/utils/validators'
-import type { Address } from '~/types'
+import { computed, reactive, ref, watch } from 'vue'
 
-// ui.openModal('address', { address }) ile açılır; address verilirse düzenleme kipidir.
-const emit = defineEmits<{ saved: [] }>()
-const ui = useUiStore()
-const { add, update } = useAddresses()
-const open = computed(() => ui.modal === 'address')
-const editing = computed(() => (ui.modalPayload?.address as Address | undefined) ?? null)
-const saving = ref(false)
-const serverError = ref('')
-const cityOptions = TR_CITIES.map((c) => ({ value: c, label: c }))
+export interface AddressPayload {
+  type: 'shipping' | 'billing'
+  country: string
+  city: string
+  district: string
+  address: string
+  title: string
+  copyToBilling: boolean
+}
 
-const blank = { title: '', fullName: '', phone: '', city: '', district: '', line: '', postalCode: '' }
-const { values, errors, validate, reset } = useFormValidation(blank, {
-  title: [required()],
-  fullName: [required(), minLength(3)],
-  phone: [required(), phoneTR()],
-  city: [required('Şehir seçin')],
-  district: [required()],
-  line: [required(), minLength(10, 'Adres en az 10 karakter olmalı')]
+const props = withDefaults(
+  defineProps<{
+    open: boolean
+    type?: 'shipping' | 'billing'
+    modalTitle?: string
+  }>(),
+  {
+    type: 'shipping',
+    modalTitle: 'Yeni Adres Ekle',
+  },
+)
+
+const emit = defineEmits<{
+  (e: 'close'): void
+  (e: 'save', payload: AddressPayload): void
+}>()
+
+const locations: Record<string, string[]> = {
+  Bursa: ['Nilüfer', 'Osmangazi', 'Yıldırım', 'Gemlik', 'Mudanya'],
+  Yalova: ['Merkez', 'Çınarcık', 'Termal', 'Altınova'],
+  İstanbul: ['Kadıköy', 'Beşiktaş', 'Şişli', 'Üsküdar', 'Bakırköy'],
+  Ankara: ['Çankaya', 'Yenimahalle', 'Keçiören', 'Gölbaşı'],
+  İzmir: ['Konak', 'Karşıyaka', 'Bornova', 'Buca'],
+}
+
+const form = reactive({
+  country: 'Türkiye',
+  city: '',
+  district: '',
+  address: '',
+  title: '',
+  copyToBilling: false,
 })
 
-watch(open, (isOpen) => {
-  if (!isOpen) return
-  reset()
-  serverError.value = ''
-  const a = editing.value
-  if (a) Object.assign(values, { title: a.title, fullName: a.fullName, phone: a.phone, city: a.city, district: a.district, line: a.line, postalCode: a.postalCode ?? '' })
-}, { immediate: true })
+const validationError = ref('')
 
-async function submit() {
-  serverError.value = ''
-  if (!validate()) return
-  saving.value = true
-  try {
-    const { postalCode, ...rest } = values
-    const input = postalCode.trim() ? { ...rest, postalCode: postalCode.trim() } : rest
-    if (editing.value) await update(editing.value.id, input)
-    else await add(input)
-    ui.pushToast('success', editing.value ? 'Adres güncellendi' : 'Adres eklendi')
-    ui.closeModal()
-    emit('saved')
-  } catch (e) {
-    serverError.value = e instanceof Error ? e.message : 'Adres kaydedilemedi'
-  } finally {
-    saving.value = false
+const cities = computed(() => Object.keys(locations))
+const districts = computed(() => (form.city ? locations[form.city] ?? [] : []))
+
+watch(
+  () => form.city,
+  (val) => {
+    if (!locations[val]?.includes(form.district)) {
+      form.district = ''
+    }
+    validationError.value = ''
+  },
+)
+
+watch(
+  () => props.open,
+  (isOpen) => {
+    if (isOpen) {
+      form.country = 'Türkiye'
+      form.city = ''
+      form.district = ''
+      form.address = ''
+      form.title = ''
+      form.copyToBilling = false
+      validationError.value = ''
+    }
+  },
+)
+
+function submit() {
+  validationError.value = ''
+
+  if (!form.city) {
+    validationError.value = 'Lütfen bir il seçin.'
+    return
   }
+  if (!form.district) {
+    validationError.value = 'Lütfen bir ilçe seçin.'
+    return
+  }
+  if (!form.address.trim()) {
+    validationError.value = 'Lütfen adres detayını girin.'
+    return
+  }
+  if (!form.title.trim()) {
+    validationError.value = 'Lütfen bu adrese bir ad verin.'
+    return
+  }
+
+  emit('save', {
+    type: props.type,
+    country: form.country,
+    city: form.city,
+    district: form.district,
+    address: form.address.trim(),
+    title: form.title.trim(),
+    copyToBilling: form.copyToBilling,
+  })
+  emit('close')
 }
 </script>
 
 <template>
-  <BaseOverlay :open="open" @close="ui.closeModal()">
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="addr-title">
-      <header class="modal__head">
-        <h2 id="addr-title" class="modal__title">{{ editing ? 'Adresi düzenle' : 'Yeni adres ekle' }}</h2>
-        <BaseButton variant="ghost" size="sm" aria-label="Kapat" @click="ui.closeModal()"><BaseIcon name="close" /></BaseButton>
-      </header>
-      <form class="modal__form" novalidate @submit.prevent="submit">
-        <FormField label="Adres başlığı" :error="errors.title" required v-slot="{ id, invalid }">
-          <BaseInput :id="id" v-model="values.title" placeholder="Ev, İş…" :invalid="invalid" />
-        </FormField>
-        <FormField label="Ad soyad" :error="errors.fullName" required v-slot="{ id, invalid }">
-          <BaseInput :id="id" v-model="values.fullName" autocomplete="name" :invalid="invalid" />
-        </FormField>
-        <FormField label="Telefon" :error="errors.phone" required v-slot="{ id, invalid }">
-          <BaseInput :id="id" v-model="values.phone" type="tel" autocomplete="tel" placeholder="05xx xxx xx xx" :invalid="invalid" />
-        </FormField>
-        <div class="modal__row">
-          <FormField label="Şehir" :error="errors.city" required v-slot="{ id, invalid }">
-            <BaseSelect :id="id" v-model="values.city" :options="cityOptions" placeholder="Seçin" :invalid="invalid" />
-          </FormField>
-          <FormField label="İlçe" :error="errors.district" required v-slot="{ id, invalid }">
-            <BaseInput :id="id" v-model="values.district" :invalid="invalid" />
-          </FormField>
+  <Teleport to="body">
+    <div v-if="open" class="addr-backdrop" role="dialog" aria-modal="true" @click.self="emit('close')">
+      <div class="addr-modal">
+        <div class="addr-modal__head">
+          <h2 class="addr-modal__title">{{ modalTitle }}</h2>
+          <button type="button" class="addr-modal__close" aria-label="Kapat" @click="emit('close')">
+            ✕
+          </button>
         </div>
-        <FormField label="Adres" :error="errors.line" required v-slot="{ id, invalid }">
-          <BaseInput :id="id" v-model="values.line" autocomplete="street-address" :invalid="invalid" />
-        </FormField>
-        <FormField label="Posta kodu" v-slot="{ id }">
-          <BaseInput :id="id" v-model="values.postalCode" autocomplete="postal-code" />
-        </FormField>
-        <p v-if="serverError" class="modal__error" role="alert">{{ serverError }}</p>
-        <div class="modal__actions">
-          <BaseButton variant="ghost" @click="ui.closeModal()">Vazgeç</BaseButton>
-          <BaseButton type="submit" :loading="saving">Kaydet</BaseButton>
-        </div>
-      </form>
+
+        <form class="addr-modal__form" novalidate @submit.prevent="submit">
+          <p class="addr-modal__section">Adres Bilgileri</p>
+
+          <div class="addr-grid-2">
+            <label class="addr-field addr-field--select">
+              <span class="addr-field__label addr-field__label--accent">ÜLKE*</span>
+              <select v-model="form.country">
+                <option value="Türkiye">Türkiye</option>
+                <option value="KKTC">KKTC</option>
+              </select>
+            </label>
+
+            <label class="addr-field addr-field--select">
+              <span class="addr-field__label" :class="{ 'addr-field__label--accent': form.city }">İL*</span>
+              <select v-model="form.city">
+                <option value="">Seçiniz</option>
+                <option v-for="c in cities" :key="c" :value="c">{{ c }}</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="addr-field addr-field--select">
+            <span class="addr-field__label" :class="{ 'addr-field__label--accent': form.district }">İLÇE*</span>
+            <select v-model="form.district" :disabled="!form.city">
+              <option value="">{{ form.city ? 'Seçiniz' : 'Önce il seçin' }}</option>
+              <option v-for="d in districts" :key="d" :value="d">{{ d }}</option>
+            </select>
+          </label>
+
+          <div class="addr-textarea-wrap">
+            <label class="addr-field addr-field--textarea">
+              <textarea
+                v-model="form.address"
+                rows="3"
+                maxlength="200"
+                placeholder="Adres*"
+              />
+            </label>
+            <span class="addr-counter">{{ form.address.length }} / 200</span>
+          </div>
+
+          <label class="addr-field">
+            <input v-model="form.title" type="text" placeholder="Bu adrese bir ad verin*">
+          </label>
+
+          <label v-if="type === 'shipping'" class="addr-check">
+            <input v-model="form.copyToBilling" type="checkbox">
+            <span>Bu adresi fatura bilgilerimde de kullan</span>
+          </label>
+
+          <p v-if="validationError" class="addr-error" role="alert">{{ validationError }}</p>
+
+          <button type="submit" class="addr-submit">Kaydet</button>
+        </form>
+      </div>
     </div>
-  </BaseOverlay>
+  </Teleport>
 </template>
 
 <style scoped>
-.modal { width: min(520px, calc(100% - 32px)); max-height: calc(100% - 32px); overflow-y: auto; background: var(--color-bg); border-radius: var(--radius-lg); box-shadow: var(--shadow); }
-.modal__head { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px 0; }
-.modal__title { margin: 0; font-size: 1.25rem; }
-.modal__form { display: flex; flex-direction: column; gap: 14px; padding: 16px 20px 20px; }
-.modal__row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.modal__actions { display: flex; justify-content: flex-end; gap: 8px; }
-.modal__error { margin: 0; padding: 8px 12px; font-size: 0.875rem; color: var(--color-danger); background: var(--color-danger-soft); border-radius: var(--radius); }
+.addr-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: rgba(15, 23, 42, 0.5);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+
+.addr-modal {
+  width: 100%;
+  max-width: 560px;
+  background: #fff;
+  border-radius: 14px;
+  padding: 24px 28px 28px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+}
+
+.addr-modal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.addr-modal__title {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 500;
+  color: #1f2937;
+}
+
+.addr-modal__close {
+  background: none;
+  border: 0;
+  color: #0066e6;
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.addr-modal__form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.addr-modal__section {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #4b5563;
+}
+
+.addr-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.addr-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  border: 1px solid #d4dae3;
+  border-radius: 10px;
+  padding: 9px 14px;
+  background: #fff;
+}
+
+.addr-field__label {
+  font-size: 0.78rem;
+  color: #6b7280;
+}
+
+.addr-field__label--accent {
+  color: #0066e6;
+  font-weight: 600;
+}
+
+.addr-field select,
+.addr-field input,
+.addr-field textarea {
+  width: 100%;
+  border: 0;
+  outline: none;
+  font: inherit;
+  color: #1f2937;
+  background: transparent;
+}
+
+.addr-field input,
+.addr-field select {
+  padding: 2px 0;
+}
+
+.addr-field textarea {
+  resize: none;
+  padding: 6px 0;
+}
+
+.addr-textarea-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.addr-counter {
+  align-self: flex-end;
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+.addr-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.95rem;
+  color: #1f2937;
+  cursor: pointer;
+  margin-top: 4px;
+}
+
+.addr-check input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  accent-color: #0066e6;
+}
+
+.addr-error {
+  margin: 0;
+  color: #dc2626;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.addr-submit {
+  margin-top: 4px;
+  width: 100%;
+  border: 0;
+  border-radius: 10px;
+  padding: 14px 20px;
+  background: #0066e6;
+  color: #fff;
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.addr-submit:hover {
+  background: #0052ba;
+}
+
+@media (max-width: 600px) {
+  .addr-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
 </style>

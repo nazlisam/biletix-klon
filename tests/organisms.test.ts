@@ -303,7 +303,7 @@ describe('SeatMap', () => {
     const w = mount(SeatMap, { props: { seats } })
     expect(w.findAll('.map__section')).toHaveLength(2)
     const taken = w.find('[aria-label="Blok A, sıra 1, koltuk 2, dolu"]')
-    expect(taken.attributes('disabled')).toBeDefined()
+    expect(taken.attributes('aria-disabled')).toBe('true')
     expect(w.find('[aria-label="Blok B, sıra 1, koltuk 1, seçili"]').attributes('aria-pressed')).toBe('true')
   })
   it('boş koltuğa tıklayınca toggle yayar', async () => {

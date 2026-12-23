@@ -26,7 +26,7 @@ useSeoMeta({ title: 'Kayıt – Biletix Klon', description: 'Kayıt sayfası', o
 <FormField v-slot="{ id }" label="E-posta" :error="errors.email"><BaseInput :id="id" v-model="values.email" type="email" :error="!!errors.email" /></FormField>
 <FormField v-slot="{ id }" label="Şifre" :error="errors.password"><BaseInput :id="id" v-model="values.password" type="password" :error="!!errors.password" /></FormField>
 <FormField v-slot="{ id }" label="Şifre tekrar" :error="errors.passwordConfirm"><BaseInput :id="id" v-model="values.passwordConfirm" type="password" /></FormField>
-<BaseCheckbox v-model="values.acceptTerms" label="Kullanım koşullarını kabul ediyorum" />
+<BaseCheckbox v-model="values.acceptTerms">Kullanım koşullarını kabul ediyorum</BaseCheckbox>
 <p v-if="errors.acceptTerms" role="alert">{{ errors.acceptTerms }}</p>
 <p v-if="message" role="alert">{{ message }}</p>
 <BaseButton type="submit" :loading="loading">Kayıt</BaseButton>

@@ -1,5 +1,6 @@
 import { collection, doc, getDoc, getDocs, query, setDoc, where } from 'firebase/firestore'
 import { ref } from 'vue'
+import { generatePnr } from '~/utils/pnr'
 import type { Order, PaymentForm } from '~/types'
 
 const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms))
@@ -21,12 +22,22 @@ export function useOrders() {
 
     const { db } = useFirebase()
     const id = doc(collection(db, 'orders')).id
+    const pnr = generatePnr(id)
+
     const order: Order = {
-      id, userId: auth.user.uid, items: JSON.parse(JSON.stringify(cart.items)) as Order['items'],
-      subtotal: cart.subtotal, serviceFee: cart.serviceFee, total: cart.total,
-      status: 'paid', paymentMethod: 'card', createdAt: new Date().toISOString(),
-      ...(addressId ? { addressId } : {})
+      id,
+      pnr,
+      userId: auth.user.uid,
+      items: JSON.parse(JSON.stringify(cart.items)) as Order['items'],
+      subtotal: cart.subtotal,
+      serviceFee: cart.serviceFee,
+      total: cart.total,
+      status: 'paid',
+      paymentMethod: 'card',
+      createdAt: new Date().toISOString(),
+      ...(addressId ? { addressId } : {}),
     }
+
     await setDoc(doc(db, 'orders', id), order)
     cart.clear()
     return order
@@ -39,7 +50,12 @@ export function useOrders() {
     try {
       const { db } = useFirebase()
       const snap = await getDocs(query(collection(db, 'orders'), where('userId', '==', uid)))
-      orders.value = snap.docs.map((d) => d.data() as Order).sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+      orders.value = snap.docs
+        .map((d) => {
+          const data = d.data() as Order
+          return { ...data, id: d.id, pnr: data.pnr ?? generatePnr(d.id) }
+        })
+        .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
     } finally {
       loading.value = false
     }
@@ -49,8 +65,10 @@ export function useOrders() {
     const uid = useAuthStore().user?.uid
     const { db } = useFirebase()
     const snap = await getDoc(doc(db, 'orders', id))
-    const order = snap.exists() ? (snap.data() as Order) : null
-    return order && order.userId === uid ? order : null
+    if (!snap.exists()) return null
+    const order = snap.data() as Order
+    if (order.userId !== uid) return null
+    return { ...order, id: snap.id, pnr: order.pnr ?? generatePnr(snap.id) }
   }
 
   return { orders, loading, createOrder, fetchMine, fetchOne }

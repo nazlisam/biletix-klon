@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
 import { doc, getDoc, setDoc } from 'firebase/firestore'
+import { useAuthStore } from '~/stores/auth'
 import type { Cart, CartItem } from '~/types'
 
 const LOCAL_KEY = 'biletix-cart'
@@ -62,9 +63,9 @@ export const useCartStore = defineStore('cart', () => {
     void persist()
   }
 
-  function clear() {
+  async function clear() {
     reset()
-    void persist()
+    await persist()
   }
 
   // Yalnızca yerel durumu sıfırlar (çıkış yapınca kullanılır)
@@ -79,7 +80,10 @@ export const useCartStore = defineStore('cart', () => {
   }
 
   function checkExpiry(): boolean {
-    if (isExpired()) { clear(); return true }
+    if (isExpired()) {
+      reset()
+      return true
+    }
     return false
   }
 
@@ -88,9 +92,9 @@ export const useCartStore = defineStore('cart', () => {
     try {
       const raw = localStorage.getItem(LOCAL_KEY)
       if (!raw) return
-      const saved = JSON.parse(raw) as { items: CartItem[]; expiresAt: string | null }
-      items.value = saved.items
-      expiresAt.value = saved.expiresAt
+      const saved = JSON.parse(raw) as Partial<{ items: CartItem[]; expiresAt: string | null }>
+      items.value = Array.isArray(saved.items) ? saved.items : []
+      expiresAt.value = saved.expiresAt ?? null
       checkExpiry()
     } catch {
       localStorage.removeItem(LOCAL_KEY)
@@ -104,7 +108,12 @@ export const useCartStore = defineStore('cart', () => {
     if (!uid) return
     try {
       const { db } = useFirebase()
-      const cart: Cart = { userId: uid, items: items.value, expiresAt: expiresAt.value, updatedAt: new Date().toISOString() }
+      const cart: Cart = {
+        userId: uid,
+        items: items.value,
+        expiresAt: expiresAt.value,
+        updatedAt: new Date().toISOString(),
+      }
       await setDoc(doc(db, 'carts', uid), clean(cart))
     } catch (e) {
       console.error('Sepet kaydedilemedi', e)
@@ -117,13 +126,14 @@ export const useCartStore = defineStore('cart', () => {
       const { db } = useFirebase()
       const snap = await getDoc(doc(db, 'carts', uid))
       if (snap.exists()) {
-        const remote = snap.data() as Cart
-        for (const r of remote.items) {
+        const remote = snap.data() as Partial<Cart>
+        const remoteItems = Array.isArray(remote.items) ? remote.items : []
+        for (const r of remoteItems) {
           const local = items.value.find((i) => i.id === r.id)
           if (local) local.quantity = Math.min(MAX_PER_ITEM, Math.max(local.quantity, r.quantity))
           else items.value.push(r)
         }
-        expiresAt.value = expiresAt.value ?? remote.expiresAt
+        expiresAt.value = expiresAt.value ?? remote.expiresAt ?? null
       }
       touchExpiry()
       if (checkExpiry()) return
@@ -134,7 +144,21 @@ export const useCartStore = defineStore('cart', () => {
   }
 
   return {
-    items, expiresAt, totalQuantity, subtotal, serviceFee, total, isEmpty,
-    addItem, updateQuantity, removeItem, clear, reset, isExpired, checkExpiry, loadLocal, syncWithUser
+    items,
+    expiresAt,
+    totalQuantity,
+    subtotal,
+    serviceFee,
+    total,
+    isEmpty,
+    addItem,
+    updateQuantity,
+    removeItem,
+    clear,
+    reset,
+    isExpired,
+    checkExpiry,
+    loadLocal,
+    syncWithUser,
   }
 })

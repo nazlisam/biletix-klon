@@ -175,6 +175,7 @@ export type OrderStatus = 'pending' | 'paid' | 'cancelled' | 'refunded'
 
 export interface Order {
   id: string
+  pnr?: string
   userId: string
   items: CartItem[]
   addressId?: string
