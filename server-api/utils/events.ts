@@ -7,7 +7,9 @@ export function toListItem(e: Event): EventListItem {
   return {
     id: e.id, slug: e.slug, title: e.title, imageUrl: e.imageUrl, city: e.city,
     minPrice: e.minPrice, status: e.status, categoryId: e.categoryId, venueId: e.venueId,
-    nextSessionAt: next
+    nextSessionAt: next,
+    lastSessionAt: e.sessions.map((s) => s.startsAt).sort().at(-1) ?? '',
+    venueName: loadJson<{ id: string; name: string }[]>('venues').find((v) => v.id === e.venueId)?.name
   }
 }
 
@@ -32,8 +34,8 @@ export function filterEvents(query: EventQuery): EventListItem[] {
 
   const filtered = events.filter((e) => {
     if (catIds && !catIds.includes(e.categoryId)) return false
-    if (query.city && norm(e.city) !== norm(query.city)) return false
-    if (query.venue && e.venueId !== query.venue) return false
+    if (query.city && !query.city.split(',').some((c) => norm(c) === norm(e.city))) return false
+    if (query.venue && !query.venue.split(',').includes(e.venueId)) return false
     if (query.minPrice !== undefined && e.minPrice < query.minPrice) return false
     if (query.maxPrice !== undefined && e.minPrice > query.maxPrice) return false
     const dates = e.sessions.map((s) => s.startsAt)

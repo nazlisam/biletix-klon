@@ -98,6 +98,14 @@ export interface EventListItem
     'id' | 'slug' | 'title' | 'imageUrl' | 'city' | 'minPrice' | 'status' | 'categoryId' | 'venueId'
   > {
   nextSessionAt: string
+  lastSessionAt?: string
+  venueName?: string
+}
+
+export interface FacetOption {
+  value: string
+  label: string
+  count?: number
 }
 
 export interface Campaign {

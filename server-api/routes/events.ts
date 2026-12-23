@@ -13,6 +13,26 @@ router.get('/', (req, res) => {
   okPaged(res, data, meta)
 })
 
+// Filtre panelindeki şehir/mekan sayıları (şehir ve mekan seçimi hariç diğer filtrelere göre)
+router.get('/facets', (req, res) => {
+  const items = filterEvents({ ...parseQuery(req.query), city: undefined, venue: undefined })
+  const count = (values: (string | undefined)[], ids: (string | undefined)[]) => {
+    const map = new Map<string, { value: string; label: string; count: number }>()
+    values.forEach((label, i) => {
+      const value = ids[i]
+      if (!value || !label) return
+      const row = map.get(value) ?? { value, label, count: 0 }
+      row.count++
+      map.set(value, row)
+    })
+    return [...map.values()].sort((a, b) => b.count - a.count)
+  }
+  ok(res, {
+    cities: count(items.map((e) => e.city), items.map((e) => e.city)),
+    venues: count(items.map((e) => e.venueName), items.map((e) => e.venueId))
+  })
+})
+
 // 2) Detay
 router.get('/:id', (req, res) => {
   const ev = loadJson<Event[]>('events').find((e) => e.id === req.params.id || e.slug === req.params.id)
