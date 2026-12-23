@@ -136,7 +136,7 @@ export const useCartStore = defineStore('cart', () => {
         expiresAt.value = expiresAt.value ?? remote.expiresAt ?? null
       }
       touchExpiry()
-      if (checkExpiry()) return
+      checkExpiry()
       await persist()
     } catch (e) {
       console.error('Sepet senkronlanamadı', e)
