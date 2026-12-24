@@ -48,6 +48,7 @@ const STAR = 'M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14
 .rating { display: inline-flex; align-items: center; gap: 6px; }
 .rating__stars { position: relative; display: inline-block; line-height: 0; }
 .rating__row { display: inline-flex; white-space: nowrap; }
+.rating__row svg { flex: none; }
 .rating__row--full { position: absolute; inset: 0 auto 0 0; overflow: hidden; }
 .rating__row--empty path { fill: var(--color-border); }
 .rating__row--full path { fill: var(--color-accent); }
