@@ -12,16 +12,17 @@ const emit = defineEmits<{ toggle: [] }>()
     size="sm"
     :disabled="disabled"
     :aria-pressed="active"
-    :aria-label="active ? 'Favorilerden çıkar' : 'Favorilere ekle'"
+    :aria-label="active ? 'Takibi bırak' : 'Takip et'"
     class="fav"
     :class="{ 'fav--active': active }"
     @click.stop.prevent="emit('toggle')"
   >
-    <BaseIcon :name="active ? 'heart-filled' : 'heart'" :size="20" />
+    <BaseIcon :name="'star'" :size="20" />
   </BaseButton>
 </template>
 
 <style scoped>
 .fav { color: var(--color-text); background: rgb(255 255 255 / 0.9); border-radius: 50%; padding: 6px; }
-.fav--active { color: var(--color-danger); }
+.fav--active { color: #f5a623; }
+.fav--active :deep(svg) { fill: currentColor; }
 </style>

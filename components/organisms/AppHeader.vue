@@ -36,6 +36,7 @@ const accountItems = [
   { key: 'profile', label: 'Profilim', to: '/account?tab=profile', icon: 'user' },
   { key: 'addresses', label: 'Adreslerim', to: '/account?tab=addresses', icon: 'home' },
   { key: 'tickets', label: 'Biletlerim', to: '/account?tab=orders', icon: 'ticket' },
+  { key: 'favorites', label: 'Takip Ettiklerim', to: '/favorites', icon: 'ticket' },
   { key: 'fan', label: 'Taraftar Bilgileri', to: '/account?tab=fan', icon: 'ticket' },
 ] as const
 

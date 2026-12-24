@@ -44,7 +44,7 @@ async function signOut() {
       <BaseDivider />
       <ul class="menu__list">
         <li><component :is="link" to="/campaigns" class="menu__link" @click="ui.closeDrawer()">Kampanyalar</component></li>
-        <li><component :is="link" to="/favorites" class="menu__link" @click="ui.closeDrawer()">Favorilerim</component></li>
+        <li><component :is="link" to="/favorites" class="menu__link" @click="ui.closeDrawer()">Takip Ettiklerim</component></li>
         <li v-if="auth.user"><component :is="link" to="/account" class="menu__link" @click="ui.closeDrawer()">Hesabım</component></li>
         <li><component :is="link" to="/faq" class="menu__link" @click="ui.closeDrawer()">Yardım</component></li>
       </ul>

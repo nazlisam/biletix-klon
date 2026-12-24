@@ -32,7 +32,8 @@ const groups: NavGroup[] = [
       { label: 'Gelecek Etkinlikler', to: '/account/tickets/upcoming' },
       { label: 'Geçmiş Etkinlikler', to: '/account/tickets/past' },
       { label: 'Sezonluk Biletlerim', to: '/account/tickets/seasonal' },
-      { label: 'Tüm Siparişler', to: '/account/orders' },
+      { label: 'Tüm Siparişler', to: '/account?tab=orders' },
+      { label: 'Takip Ettiklerim', to: '/favorites' },
     ],
   },
   {
@@ -66,6 +67,10 @@ const openGroups = ref<Record<string, boolean>>({
 })
 
 function toggle(key: string) {
+  if (key === 'tickets' && route.fullPath !== '/account?tab=orders') {
+    openGroups.value[key] = true
+    return navigateTo('/account?tab=orders')
+  }
   openGroups.value[key] = !openGroups.value[key]
 }
 

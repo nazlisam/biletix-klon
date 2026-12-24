@@ -18,7 +18,7 @@ watch(() => store.ids.join(), async () => {
 
 <template>
   <div class="page">
-<h1>Favorilerim</h1>
-<EventGrid :events="events" :loading="loading" empty-title="Favori yok" />
+<h1>Takip Ettiklerim</h1>
+<EventGrid :events="events" :loading="loading" empty-title="Henüz takip ettiğiniz etkinlik yok" />
   </div>
 </template>

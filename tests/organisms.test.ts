@@ -372,7 +372,7 @@ describe('AccountSidebar', () => {
     await nextTick()
 
     const hrefs = w.findAll('a').map((a) => a.attributes('href'))
-    expect(hrefs).toContain('/account/orders')
+    expect(hrefs).toContain('/account?tab=orders')
   })
 })
 

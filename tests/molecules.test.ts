@@ -108,7 +108,7 @@ describe('SortSelect / EventMeta / Breadcrumb', () => {
 describe('FavoriteButton', () => {
   it('durum etiketi ve toggle olayı', async () => {
     const w = mount(FavoriteButton, { props: { active: true } })
-    expect(w.attributes('aria-label')).toBe('Favorilerden çıkar')
+    expect(w.attributes('aria-label')).toBe('Takibi bırak')
     expect(w.attributes('aria-pressed')).toBe('true')
     await w.trigger('click')
     expect(w.emitted('toggle')).toHaveLength(1)
