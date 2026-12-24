@@ -5,8 +5,9 @@
 //  - organism: atom, molecule ve diğer organism'leri import edebilir; page import etmez
 import { readdirSync, readFileSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 
-const root = new URL('..', import.meta.url).pathname
+const root = fileURLToPath(new URL('..', import.meta.url))
 const LAYERS = ['atoms', 'molecules', 'organisms']
 const ALLOWED = { atoms: [], molecules: ['atoms', 'molecules'], organisms: ['atoms', 'molecules', 'organisms'] }
 const FORBIDDEN = {
