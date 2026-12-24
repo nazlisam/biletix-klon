@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, reactive, ref, watch } from 'vue'
+import { doc, getDoc, setDoc } from 'firebase/firestore'
 import AddressModal, { type AddressPayload } from '~/components/organisms/AddressModal.vue'
 import { useAuthStore } from '~/stores/auth'
 import { generatePnr } from '~/utils/pnr'
@@ -17,6 +18,14 @@ interface AddressItem {
   address: string
 }
 
+interface UserProfileDoc {
+  displayName?: string
+  email?: string
+  birthDate?: string
+  gender?: string
+  phone?: string
+}
+
 const validTabs: TabKey[] = ['profile', 'password', 'addresses', 'orders', 'notifications']
 
 function parseTab(val: unknown): TabKey {
@@ -32,6 +41,7 @@ const { orders, loading: ordersLoading, fetchMine } = useOrders()
 const activeTab = ref<TabKey>(parseTab(route.query.tab))
 const savedMessage = ref('')
 const errorMessage = ref('')
+const savingProfile = ref(false)
 
 watch(
   () => route.query.tab,
@@ -56,36 +66,97 @@ watch(
   { immediate: true },
 )
 
-// 1. Kişisel Bilgilerim
+// 1. Kişisel Bilgilerim (yeni üyede boş başlar; Firestore'da varsa yüklenir)
 const parts = (auth.user?.displayName ?? '').trim().split(/\s+/)
 const profileForm = reactive({
   firstName: parts[0] ?? '',
   lastName: parts.slice(1).join(' ') ?? '',
-  birthDate: '2005-02-22',
-  gender: 'Kadın',
-  phone: '(552) 499 38 36',
+  birthDate: '',
+  gender: '',
+  phone: '',
   email: auth.user?.email ?? '',
 })
 
 watch(
   () => auth.user,
-  (u) => {
-    if (!u) return
+  async (u) => {
+    if (!u) {
+      profileForm.firstName = ''
+      profileForm.lastName = ''
+      profileForm.birthDate = ''
+      profileForm.gender = ''
+      profileForm.phone = ''
+      profileForm.email = ''
+      return
+    }
+
     const split = (u.displayName ?? '').trim().split(/\s+/)
     profileForm.firstName = split[0] ?? ''
     profileForm.lastName = split.slice(1).join(' ') ?? ''
     profileForm.email = u.email ?? ''
+    profileForm.phone = u.phone ?? ''
+    profileForm.birthDate = ''
+    profileForm.gender = ''
+
+    try {
+      const { db } = useFirebase()
+      const snap = await getDoc(doc(db, 'users', u.uid))
+      if (!snap.exists()) return
+
+      const data = snap.data() as UserProfileDoc
+      if (data.displayName) {
+        const dSplit = data.displayName.trim().split(/\s+/)
+        profileForm.firstName = dSplit[0] ?? ''
+        profileForm.lastName = dSplit.slice(1).join(' ') ?? ''
+      }
+      profileForm.birthDate = data.birthDate ?? ''
+      profileForm.gender = data.gender ?? ''
+      profileForm.phone = data.phone ?? profileForm.phone
+      profileForm.email = data.email ?? profileForm.email
+    } catch {
+      // Profil dokümanı yoksa mevcut oturum alanları korunur
+    }
   },
   { immediate: true },
 )
 
-function saveProfile() {
+async function saveProfile() {
   errorMessage.value = ''
-  if (auth.user) {
-    auth.user.displayName = `${profileForm.firstName} ${profileForm.lastName}`.trim()
-    auth.user.email = profileForm.email
+  savedMessage.value = ''
+
+  if (!auth.user) return
+
+  const fullName = `${profileForm.firstName} ${profileForm.lastName}`.trim()
+  const normalizedPhone = profileForm.phone.trim()
+  const normalizedBirthDate = profileForm.birthDate.trim()
+  const normalizedGender = profileForm.gender.trim()
+
+  savingProfile.value = true
+  try {
+    const { db } = useFirebase()
+    await setDoc(
+      doc(db, 'users', auth.user.uid),
+      {
+        uid: auth.user.uid,
+        displayName: fullName,
+        email: profileForm.email.trim(),
+        birthDate: normalizedBirthDate || null,
+        gender: normalizedGender || null,
+        phone: normalizedPhone || null,
+        updatedAt: new Date().toISOString(),
+      },
+      { merge: true },
+    )
+
+    auth.user.displayName = fullName
+    auth.user.email = profileForm.email.trim()
+    auth.user.phone = normalizedPhone || undefined
+    savedMessage.value = 'Değişiklikler kaydedildi.'
+  } catch (e) {
+    errorMessage.value = e instanceof Error ? e.message : 'Profil bilgileri kaydedilemedi.'
+  } finally {
+    savingProfile.value = false
   }
-  savedMessage.value = 'Değişiklikler kaydedildi.'
 }
 
 // 2. Şifre Değişikliği
@@ -217,12 +288,13 @@ function selectTab(tab: TabKey) {
 
       <div class="grid-2">
         <label class="field">
-          <span class="field__label">Doğum Tarihi*</span>
-          <input v-model="profileForm.birthDate" type="date" required>
+          <span class="field__label">Doğum Tarihi</span>
+          <input v-model="profileForm.birthDate" type="date">
         </label>
         <label class="field">
-          <span class="field__label field__label--accent">CİNSİYET*</span>
+          <span class="field__label field__label--accent">CİNSİYET</span>
           <select v-model="profileForm.gender">
+            <option value="">Seçiniz (opsiyonel)</option>
             <option value="Kadın">Kadın</option>
             <option value="Erkek">Erkek</option>
             <option value="Belirtmek istemiyorum">Belirtmek istemiyorum</option>
@@ -243,8 +315,8 @@ function selectTab(tab: TabKey) {
           </svg>
           <span class="code">+90</span>
           <label class="phone-field">
-            <span class="field__label field__label--accent">TELEFON NUMARASI*</span>
-            <input v-model="profileForm.phone" type="tel" required>
+            <span class="field__label field__label--accent">TELEFON NUMARASI</span>
+            <input v-model="profileForm.phone" type="tel" placeholder="(5xx) xxx xx xx">
           </label>
         </div>
 
@@ -254,8 +326,11 @@ function selectTab(tab: TabKey) {
         </label>
       </div>
 
+      <p v-if="errorMessage" class="error-msg" role="alert">{{ errorMessage }}</p>
       <p v-if="savedMessage" class="saved-msg" role="status">{{ savedMessage }}</p>
-      <button type="submit" class="primary-btn">Değişiklikleri Kaydet</button>
+      <button type="submit" class="primary-btn" :disabled="savingProfile">
+        {{ savingProfile ? 'Kaydediliyor...' : 'Değişiklikleri Kaydet' }}
+      </button>
     </form>
 
     <!-- 2. ŞİFRE DEĞİŞİKLİĞİ -->
@@ -476,7 +551,8 @@ function selectTab(tab: TabKey) {
 .notif-row { display: flex; align-items: center; gap: 12px; font-size: 0.95rem; color: #222; cursor: pointer; }
 .notif-row input[type='checkbox'] { width: 18px; height: 18px; accent-color: #0066e6; flex: none; }
 .primary-btn { align-self: flex-start; background: #0066e6; color: #fff; border: 0; border-radius: 8px; padding: 12px 22px; font: inherit; font-weight: 600; cursor: pointer; }
-.primary-btn:hover { background: #0052ba; }
+.primary-btn:hover:not(:disabled) { background: #0052ba; }
+.primary-btn:disabled { opacity: 0.65; cursor: not-allowed; }
 .primary-btn--full { width: 100%; align-self: stretch; text-align: center; }
 .saved-msg { margin: 0; color: #0a7a3e; font-weight: 600; }
 .error-msg { margin: 0; color: #dc2626; font-weight: 600; }
