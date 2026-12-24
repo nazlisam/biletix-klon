@@ -34,6 +34,7 @@ const groups: NavGroup[] = [
       { label: 'Sezonluk Biletlerim', to: '/account/tickets/seasonal' },
       { label: 'Tüm Siparişler', to: '/account?tab=orders' },
       { label: 'Takip Ettiklerim', to: '/favorites' },
+      { label: 'Yorumlarım', to: '/account/reviews' },
     ],
   },
   {

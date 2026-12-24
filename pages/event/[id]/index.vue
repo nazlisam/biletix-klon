@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import EventGrid from '~/components/organisms/EventGrid.vue'
+import ReviewList from '~/components/organisms/ReviewList.vue'
 import BaseButton from '~/components/atoms/BaseButton.vue'
 
 import { computed, ref } from 'vue'
@@ -80,17 +81,18 @@ const minPrice = computed(() => {
   return Math.min(...prices).toLocaleString('tr-TR')
 })
 
-const activeTab = ref<'about' | 'sessions' | 'rules'>('about')
+const activeTab = ref<'about' | 'sessions' | 'rules' | 'reviews'>('about')
 const showFullDesc = ref(false)
 const copied = ref(false)
 
 const tabs = [
   { id: 'about', label: 'Etkinliğe Dair' },
   { id: 'sessions', label: 'Etkinlikleri Listele' },
-  { id: 'rules', label: 'Etkinlik Kuralları' }
+  { id: 'rules', label: 'Etkinlik Kuralları' },
+  { id: 'reviews', label: 'Yorumlar' }
 ] as const
 
-function scrollToSection(sectionId: 'about' | 'sessions' | 'rules') {
+function scrollToSection(sectionId: 'about' | 'sessions' | 'rules' | 'reviews') {
   activeTab.value = sectionId
   if (import.meta.client) {
     document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
@@ -239,6 +241,10 @@ useSeoMeta({
             <li>Etkinlik biletleri devredilemez ve iade edilemez; kayıp biletler için yenisi basılmayacaktır.</li>
           </ul>
         </section>
+
+        <section id="reviews" class="detail__section">
+          <ReviewList :event-id="id" />
+        </section>
       </main>
 
       <aside class="detail__sidebar">
@@ -368,7 +374,7 @@ useSeoMeta({
 
 .detail__section {
   margin-bottom: 28px;
-  scroll-margin-top: 20px;
+  scroll-margin-top: 120px;
 }
 
 .detail__section h2 {
