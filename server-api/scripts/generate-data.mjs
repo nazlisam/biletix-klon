@@ -1,11 +1,18 @@
 // Örnek veri üretici: 100 etkinlik, 10 kategori, 8 mekan, 20 sanatçı, 4 kampanya, 5 banner.
 // Tüm isimler ve görseller kurgusal/yer tutucudur (gerçek Biletix içeriği kopyalanmaz).
-import { writeFileSync, mkdirSync } from 'node:fs'
+import { existsSync, writeFileSync, mkdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
 
 const out = join(dirname(fileURLToPath(import.meta.url)), '..', 'data')
 mkdirSync(out, { recursive: true })
+
+// KORUMA: Bu betik tüm veriyi SIFIRDAN üretir ve elle seçilmiş gerçek görselleri rastgele (picsum) görsellerle ezer.
+// Yanlışlıkla çalıştırılmasın diye mevcut veri varsa --force olmadan durur.
+if (existsSync(join(out, 'events.json')) && !process.argv.includes('--force')) {
+  console.error('✗ server-api/data/events.json zaten var. Bu komut elle seçilen görselleri SİLER (rastgele picsum görselleri koyar).\n  Gerçekten sıfırlamak için: node server-api/scripts/generate-data.mjs --force')
+  process.exit(1)
+}
 
 let seed = 20270101
 const rnd = () => (seed = (seed * 1664525 + 1013904223) % 4294967296) / 4294967296
