@@ -21,7 +21,8 @@ export function useSimilarEvents(id: MaybeRefOrGetter<string>, limit = 4) {
 
 export function useSearchResults(query: MaybeRefOrGetter<EventQuery>) {
   const { public: { apiBase } } = useRuntimeConfig()
-  return useFetch<PaginatedResponse<EventListItem>>(`${apiBase}/search`, {
+  // /search arama kelimesi ister; yalnızca filtre seçildiyse /events kullanılır
+  return useFetch<PaginatedResponse<EventListItem>>(() => `${apiBase}/${toValue(query).q ? 'search' : 'events'}`, {
     query: computed(() => toValue(query))
   })
 }
