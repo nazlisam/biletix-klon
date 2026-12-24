@@ -21,3 +21,4 @@ Araçlar: Claude, Gemini (2026-12-24 itibarıyla güncellendi)
 | 15 | 2026-12 | Prerender ve `generate` hatası | `/search` ve `/search/**` için `prerender: false` ve `nitro.prerender.crawlLinks: false` eklenerek `npm run generate` 500 hataları giderildi |
 | 16 | 2026-12-24 | Organism birim testleri | `AddressModal` (select/textarea/`save` emit) ve `AccountSidebar` (açılır grup ve rota) testleri güncellendi; Vitest 85/85 geçti |
 | 17 | 2026-12-24 | Sipariş & sepet Firestore senkronu | `useOrders.ts` içinde `await cart.clear()` eklendi; `stores/cart.ts` `syncWithUser` süreli sepet temizliğinde Firestore güncellemesi sağlandı; `plugins/firebase.client.ts` eksik config uyarısı eklendi |
+| 18 | Teslim öncesi denetim: `npm run check:atomic` | Windows'ta yanlış klasör yolu yüzünden 0 dosya tarayıp "uygun" diyordu. `fileURLToPath` ile düzeltildi, hiç bileşen bulunamazsa hata verecek şekilde güncellendi |
