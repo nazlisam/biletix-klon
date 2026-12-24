@@ -57,7 +57,7 @@ const canDelete = (r: Review) => props.mine || r.userId === auth.user?.uid
 
     <form v-if="eventId && !mine" class="reviews__form" novalidate @submit.prevent="submit">
       <template v-if="auth.user">
-        <FormField label="Puanınız" v-slot="{ describedBy }"><BaseRating :value="rating" :readonly="false" :size="24" :aria-describedby="describedBy" @update:value="rating = $event" /></FormField>
+        <div class="reviews__rating"><span>Puanınız</span><BaseRating :value="rating" :readonly="false" :size="24" @update:value="rating = $event" /></div>
         <FormField label="Yorumunuz" :error="formError" v-slot="{ id, invalid }"><BaseTextarea :id="id" v-model="comment" :rows="3" :invalid="invalid" /></FormField>
         <BaseButton type="submit" :loading="saving">Gönder</BaseButton>
       </template>
@@ -75,5 +75,6 @@ const canDelete = (r: Review) => props.mine || r.userId === auth.user?.uid
 .reviews__title { margin: 0; font-size: 1.375rem; }
 .reviews__form { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin: 16px 0; padding: 16px; background: var(--color-surface); border-radius: var(--radius-lg); }
 .reviews__form :deep(.field) { width: 100%; }
+.reviews__rating { display: grid; gap: 4px; justify-items: start; }
 .reviews__skel { margin-bottom: 8px; }
 </style>
