@@ -45,6 +45,6 @@ watch(() => props.events, () => nextTick(update))
 .pop__nav button:disabled { opacity: 0.35; cursor: default; }
 .pop__track { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 64px) / 5); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .pop__card { scroll-snap-align: start; }
-.pop__card :deep(.card__quick), .pop__card :deep(.card__fav) { display: none; }
+.pop__card :deep(.card__quick) { display: none; }
 @media (max-width: 860px) { .pop__track { grid-auto-columns: calc((100% - 16px) / 2); } }
 </style>

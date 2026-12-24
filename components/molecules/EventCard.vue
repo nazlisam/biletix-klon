@@ -98,5 +98,7 @@ const status = computed(() => (props.event.status === 'on_sale' ? null : STATUS[
 .card--row .card__body { padding: 0; gap: 4px; }
 .card--row .card__title { font-size: 0.95rem; font-weight: 500; }
 .card--row .card__info { gap: 4px; font-size: 0.8125rem; }
-.card--row .card__fav, .card--row .card__quick { display: none; }
+.card--row .card__quick { display: none; }
+.card--row .card__fav { right: 4px; top: 4px; padding: 2px; }
+.card--popular .card__fav { padding: 4px; }
 </style>

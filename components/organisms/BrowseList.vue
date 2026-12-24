@@ -5,6 +5,7 @@ import type { EventListItem } from '~/types'
 
 const props = withDefaults(defineProps<{ events: EventListItem[]; tabs: { slug: string; label: string }[]; active: string; perPage?: number }>(), { perPage: 15 })
 const emit = defineEmits<{ select: [slug: string] }>()
+const { toggleFavorite, isFavorite } = useFavoriteToggle()
 
 const page = ref(0)
 const pages = computed(() => Math.max(1, Math.ceil(props.events.length / props.perPage)))
@@ -19,7 +20,7 @@ watch(() => props.active, () => { page.value = 0 })
     </div>
     <ul class="list">
       <li v-for="e in visible" :key="e.id">
-        <EventCard popular row :event="e" />
+        <EventCard popular row :event="e" :is-favorite="isFavorite(e.id)" @toggle-favorite="toggleFavorite" />
       </li>
     </ul>
     <div class="pager">

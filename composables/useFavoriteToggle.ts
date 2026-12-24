@@ -10,10 +10,10 @@ export function useFavoriteToggle() {
     try {
       const result = await favorites.toggle(eventId)
       if (result === 'login-required') {
-        ui.pushToast('info', 'Favorilere eklemek için giriş yapın')
+        ui.pushToast('info', 'Takip etmek için giriş yapın')
         ui.openModal('login')
       } else {
-        ui.pushToast('success', result === 'added' ? 'Favorilere eklendi' : 'Favorilerden çıkarıldı')
+        ui.pushToast('success', result === 'added' ? 'Takip ettiklerinize eklendi' : 'Takip bırakıldı')
       }
     } catch {
       ui.pushToast('error', 'İşlem tamamlanamadı, tekrar deneyin')
